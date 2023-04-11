@@ -1,0 +1,25 @@
+{
+  "type": "hints",
+  "page-location": "/group/patient-portal/health-record",
+  "start-element-click": "#hintStart",
+  "hints-description": "Hints for the health record",
+  "hints": [
+    {
+      // If the filter selection is collapsed or unselectable, the user can click on the title to expand it. We might have to do this programmatically. (https://introjs.com/docs/intro/api#introjsonchangeprovidedcallback)
+      "element-selector": ".has-left-icon",
+      "title": {},
+      "description": {
+        "en": "Click here to enter a search term to filter the list of documents.",
+        "de": "Klicken Sie hier, um einen Suchbegriff einzugeben, um die Liste der Dokumente zu filtern.",
+        "it": "Click qui per inserire un termine di ricerca per filtrare l'elenco dei documenti."
+      },
+      "position": "middle-right",
+      // optional
+      "step": 0
+      // optional
+      // introjs-hint introjs-fixedhint z index 99999
+    }
+    // { ... }
+  ]
+}
+// we could also use https://popper.js.org/ to add additional help text to the elements

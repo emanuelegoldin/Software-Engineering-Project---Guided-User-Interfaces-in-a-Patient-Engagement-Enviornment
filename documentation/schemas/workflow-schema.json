@@ -1,0 +1,51 @@
+{
+  "_id": "some-mongo-id",
+  "id": {
+    "page-location": "/group/patient-portal/health-record",
+    "start-element-click": "#guidanceStart"
+  },
+  "item-type": "workflow-guidance",
+  // enum ItemType {HelpBox, Guidance, Hint}
+  "workflow-name": "Document Filter",
+  "workflow-description": "Uploading a document. Martin: “When I am at the document tab, I, as a user, want to know what kind of documents I can see, because there is a list of documents, and I might not know why they are here. I also want to know how I can filter them and how I could import a document”. Martin also said that there are some very complex workflows, for example if a user has DICOM images, he might not know what they are (not everyone has those images). For that kind of things, we can just add a help button next to the image in case the user wants to have an information on how he can do stuff (scroll, etc.). If it is too complex, we do not have to do this.",
+  "steps": [
+    {
+      // If the filter selection is collapsed or unselectable, the user can click on the title to expand it. We might have to do this programmatically. (https://introjs.com/docs/intro/api#introjsonchangeprovidedcallback)
+      "on-change": "// some javascript code",
+      "element-selector": "some css selector",
+      "title": title-1-id,
+      "description": description-1-id,
+      "position": "right", // enum Position
+      "step": 1,
+      // optional since auto detection if not set
+      "labels": {
+        "next": ">",
+        "prev": "<",
+      } // optional with default values if not set
+    }
+    // { ... }
+  ]
+}
+// --- 
+
+// spererate document
+title-1-id = {
+  "en": "Click here to enter a search term to filter the list of documents.",
+  "de": "Klicken Sie hier, um einen Suchbegriff einzugeben, um die Liste der Dokumente zu filtern.",
+  "it": "Clicca qui per inserire un termine di ricerca per filtrare l'elenco dei documenti.",
+  "default": "Click here to enter a search term to filter the list of documents."
+}
+
+description-1-id = {
+  "en": "Click here to enter a search term to filter the list of documents.",
+  "de": "Klicken Sie hier, um einen Suchbegriff einzugeben, um die Liste der Dokumente zu filtern.",
+  "it": "Clicca qui per inserire un termine di ricerca per filtrare l'elenco dei documenti."
+},
+
+_id
+page: "url"
+steps[]
+- element id
+- msg
+hints
+- hint 1
