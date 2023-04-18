@@ -1,6 +1,10 @@
 package main
 
-import "fmt"
+import (
+	"encoding/json"
+	"fmt"
+	"strings"
+)
 
 type Position string
 
@@ -26,6 +30,57 @@ type Workflow struct {
 	Description string
 	Steps       []Step
 }
+
+// GenerateIntroJSCode returns JavaScript code for the workflow
+// that is compatible with intro.js.
+func (w *Workflow) GenerateIntroJSCode() string {
+	// Define a struct to represent a step in intro.js format
+	type IntroJSStep struct {
+		Intro        string   `json:"intro"`
+		Element      string   `json:"element"`
+		Position     Position `json:"position"`
+		Step         int      `json:"step"`
+		TooltipClass string   `json:"tooltipClass"`
+	}
+
+	// Create a slice to hold the intro.js steps
+	var introJSSteps []IntroJSStep
+
+	// Convert each workflow step to an intro.js step
+	for _, step := range w.Steps {
+		introJSStep := IntroJSStep{
+			Intro:    step.Description,
+			Element:  step.ElementSelector,
+			Position: step.Position,
+			Step:     step.Step,
+		}
+
+		// Add labels to tooltipClass if they are defined
+		if len(step.Labels) > 0 {
+			var labels []string
+			for key, value := range step.Labels {
+				labels = append(labels, fmt.Sprintf("%s:%s", key, value))
+			}
+			introJSStep.TooltipClass = strings.Join(labels, " ")
+		}
+
+		introJSSteps = append(introJSSteps, introJSStep)
+	}
+
+	// Encode the intro.js steps as JSON
+	stepsJSON, _ := json.Marshal(introJSSteps)
+
+	// Generate the JavaScript code for intro.js
+	jsCode := fmt.Sprintf(`var intro = introJs();
+    intro.setOptions({
+        steps: %s
+    });
+    intro.start();`, string(stepsJSON))
+
+	return jsCode
+}
+
+// can be tested here: http://jsfiddle.net/umi/woxewfag/
 
 func main() {
 	// Create a test workflow
@@ -58,7 +113,9 @@ func main() {
 	}
 
 	// Do something with the Workflow variable
-	fmt.Printf("Workflow name: %s\n", workflow.Name)
-	fmt.Printf("Workflow description: %s\n", workflow.Description)
-	fmt.Printf("Number of steps: %d\n", len(workflow.Steps))
+	// generate intro.js code for the workflow
+	introJSCode := workflow.GenerateIntroJSCode()
+
+	// print the intro.js code
+	fmt.Println(introJSCode)
 }
