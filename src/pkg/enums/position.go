@@ -1,9 +1,5 @@
 package enums
 
-import (
-	"fmt"
-)
-
 type Position string
 
 const (

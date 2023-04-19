@@ -1,10 +1,15 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
-	"strings"
+	. "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/enums"
+	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
+	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/utils"
 )
+
+type Workflow = structs.Workflow
+
+type Step = structs.Step
 
 func main() {
 	// Create a test workflow
@@ -38,7 +43,7 @@ func main() {
 
 	// Do something with the Workflow variable
 	// generate intro.js code for the workflow
-	introJSCode := workflow.GenerateIntroJSCode()
+	introJSCode := utils.GenerateIntroJSCode(&workflow)
 
 	// print the intro.js code
 	fmt.Println(introJSCode)
