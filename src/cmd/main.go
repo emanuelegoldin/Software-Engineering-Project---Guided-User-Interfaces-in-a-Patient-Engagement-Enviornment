@@ -9,11 +9,57 @@ import (
 )
 
 type Workflow = structs.Workflow
-
 type Step = structs.Step
+type Hint = structs.Hint
+type HintElement = structs.HintElement
 
 func main() {
 	// Create a test workflow
+
+	hint := createTestHint()
+	hintJSCode := utils.GenerateIntroJSCodeForHint(&hint)
+	// Do something with the Workflow variable
+	// generate intro.js code for the workflow
+	// workflow := createTestWorkflow()
+	// introJSCode := utils.GenerateIntroJSCodeForWorkflow(&workflow)
+
+	// print the intro.js code
+	fmt.Println(hintJSCode)
+}
+
+func createTestHint() Hint {
+	hint := Hint{
+		Hints: []HintElement{
+			{
+				PageLocation:    "/path/to/page1",
+				ElementSelector: "#test1",
+				Title:           "Hint 1",
+				Description:     "This is hint 1",
+				Position:        BottomLeft,
+				Step:            1,
+			},
+			{
+				PageLocation:    "/path/to/page2",
+				ElementSelector: "#test2",
+				Title:           "Hint 2",
+				Description:     "This is hint 2",
+				Position:        BottomLeft,
+				Step:            2,
+			},
+			{
+				PageLocation:    "/path/to/page2",
+				ElementSelector: "#test3",
+				Title:           "Hint 3",
+				Description:     "This is hint 3",
+				Position:        TopLeft,
+				Step:            3,
+			},
+		},
+	}
+	return hint
+}
+
+func createTestWorkflow() Workflow {
 	workflow := Workflow{
 		Name:        "Some Workflow",
 		Description: "Communication is key",
@@ -41,11 +87,5 @@ func main() {
 			},
 		},
 	}
-
-	// Do something with the Workflow variable
-	// generate intro.js code for the workflow
-	introJSCode := utils.GenerateIntroJSCodeForWorkflow(&workflow)
-
-	// print the intro.js code
-	fmt.Println(introJSCode)
+	return workflow
 }
