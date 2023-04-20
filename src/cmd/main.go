@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+
 	. "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/enums"
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/utils"
@@ -43,7 +44,7 @@ func main() {
 
 	// Do something with the Workflow variable
 	// generate intro.js code for the workflow
-	introJSCode := utils.GenerateIntroJSCode(&workflow)
+	introJSCode := utils.GenerateIntroJSCodeForWorkflow(&workflow)
 
 	// print the intro.js code
 	fmt.Println(introJSCode)
