@@ -7,7 +7,7 @@ type Step struct {
 	ElementSelector string
 	Title           string
 	Description     string
-	Position        enums.Position
+	Position        enums.TooltipPosition
 	Step            int
 	Labels          map[string]string
 }

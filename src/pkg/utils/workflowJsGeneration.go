@@ -3,29 +3,21 @@ package utils
 import (
 	"encoding/json"
 	"fmt"
-	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/enums"
-	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 	"strings"
+
+	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 )
 
 // GenerateIntroJSCode returns JavaScript code for the workflow
 // that is compatible with intro.js.
-func GenerateIntroJSCode(workflow *structs.Workflow) string {
-	// Define a struct to represent a step in intro.js format
-	type IntroJSStep struct {
-		Intro        string         `json:"intro"`
-		Element      string         `json:"element"`
-		Position     enums.Position `json:"position"`
-		Step         int            `json:"step"`
-		TooltipClass string         `json:"tooltipClass"`
-	}
+func GenerateIntroJSCodeForWorkflow(workflow *structs.Workflow) string {
 
 	// Create a slice to hold the intro.js steps
-	var introJSSteps []IntroJSStep
+	var introJSSteps []structs.IntroJSStep
 
 	// Convert each workflow step to an intro.js step
 	for _, step := range workflow.Steps {
-		introJSStep := IntroJSStep{
+		introJSStep := structs.IntroJSStep{
 			Intro:    step.Description,
 			Element:  step.ElementSelector,
 			Position: step.Position,
