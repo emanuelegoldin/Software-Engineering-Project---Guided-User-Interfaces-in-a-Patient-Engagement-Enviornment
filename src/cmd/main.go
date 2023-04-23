@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"io/ioutil"
+	"os"
+	"path/filepath"
 
 	. "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/enums"
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
@@ -17,7 +19,14 @@ type HintElement = structs.HintElement
 func main() {
 	// Create a test workflow
 
-	jsonFilePath := "/home/default/Dokumente/T1PE/guided-ui-patient-portal-1/src/tests/workflows/testhint.json"
+	mainDir, err := filepath.Abs(filepath.Dir(os.Args[0]))
+	if err != nil {
+		panic(err)
+	}
+
+	// Create a relative path from the main file to the file
+	jsonFilePath := filepath.Join(mainDir, "../tests/workflows/testhint.json")
+
 	jsonBytes, err := ioutil.ReadFile(jsonFilePath)
 	if err != nil {
 		panic(err)
