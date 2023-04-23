@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"io/ioutil"
 
 	. "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/enums"
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
@@ -16,7 +17,13 @@ type HintElement = structs.HintElement
 func main() {
 	// Create a test workflow
 
-	hint := createTestHint()
+	jsonFilePath := "/home/default/Dokumente/T1PE/guided-ui-patient-portal-1/src/tests/workflows/testhint.json"
+	jsonBytes, err := ioutil.ReadFile(jsonFilePath)
+	if err != nil {
+		panic(err)
+	}
+	jsonString := string(jsonBytes)
+	hint := utils.GenerateHintFromJson(jsonString)
 	hintJSCode := utils.GenerateIntroJSCodeForHint(&hint)
 	// Do something with the Workflow variable
 	// generate intro.js code for the workflow

@@ -1,0 +1,28 @@
+{
+    "hints": [
+        {
+            "page-location": "/path/to/page1",
+            "element-selector": "#test1",
+            "title": "Hint 1",
+            "description": "This is hint 1",
+            "position": "bottom_left",
+            "step": 1
+        },
+        {
+            "page-location": "/path/to/page2",
+            "element-selector": "#test2",
+            "title": "Hint 2",
+            "description": "This is hint 2",
+            "position": "bottom_left",
+            "step": 2
+        },
+        {
+            "page-location": "/path/to/page2",
+            "element-selector": "#test3",
+            "title": "Hint 3",
+            "description": "This is hint 3",
+            "position": "top_left",
+            "step": 3
+        }
+    ]
+}
