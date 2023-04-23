@@ -1,0 +1,71 @@
+{
+  "_id": "some-id",
+  "type": "hints",
+  "id": {
+    "page-location": "/group/patient-portal/health-record",
+    "start-element-click": "on-load"
+  },
+  "hints-description": "Hints for the health record",
+  "hints": [
+    {
+      "element-selector": ".color1",
+      "title": {
+        "en": "This field denotes a group of documents.",
+        "it": "Questo campo indica un gruppo di documenti."
+      },
+      "description": {
+        "en": "Documents in the same group are related to each other.",
+        "it": "I documenti del medesimo gruppo sono correlati tra loro."
+      },
+      "position": "middle-right"
+    },
+    {
+      "element-selector": "div.ehs-encounter-documents-container:nth-child(1) > div:nth-child(1) > div:nth-child(1)",
+      "title": {
+        "en": "This rectangle represents a document. Click on it to view it.",
+        "it": "Questo rettangolo rappresenta un documento. Clicca su di esso per aprirlo."
+      },
+      "description": {
+        "en": "Documents can be printed when opened.",
+        "it": "I documenti possono essere stampati quando sono aperti."
+      },
+      "position": "middle-right"
+    },
+    {
+      "element-selector": "div.ehs-encounter-documents-container:nth-child(1) > div:nth-child(1) > div:nth-child(1) > button:nth-child(3) > div:nth-child(1)",
+      "title": {
+        "en": "The eye icon opens the document.",
+        "it": "L'icona dell'occhio apre il documento."
+      },
+      "description": {
+        "en": "Documents can be printed when opened.",
+        "it": "I documenti possono essere stampati quando sono aperti."
+      },
+      "position": "bottom-middle (IDK if this is valid)"
+    },
+    {
+      "element-selector": "div.ehs-encounter-documents-container:nth-child(1) > div:nth-child(1) > div:nth-child(1) > button:nth-child(4)",
+      "title": {
+        "en": "More functions are available for the document when clicking on these three dots.",
+        "it": "Più funzioni sono disponibili per il documento cliccando su questi tre puntini."
+      },
+      "description": {
+        "en": "Additional functionality includes downloading the document, sharing it with practioners, and more.",
+        "it": "Le funzionalità aggiuntive includono il download del documento, la condivisione con i professionisti sanitari e altro."
+      },
+      "position": "bottom-middle (IDK if this is valid)"
+    },
+    {
+      "element-selector": ".trigger-container",
+      "title": {
+        "en": "Within this filter section you can filter the documents by date, document class, and more.",
+        "it": "In questa sezione di filtro è possibile filtrare i documenti per data, classe di documento e altro."
+      },
+      "description": {
+        "en": "You can also search for a specific document by typing in the search bar.",
+        "it": "È anche possibile cercare un documento specifico digitando nella barra di ricerca."
+      },
+      "position": "middle-right"
+    }
+  ]
+}
