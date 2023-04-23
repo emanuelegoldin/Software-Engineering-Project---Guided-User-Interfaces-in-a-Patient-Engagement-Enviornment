@@ -19,7 +19,7 @@ func GenerateHintFromJson(content string) structs.Hint {
 	return hint
 }
 
-func GenerateIntroJSCodeForHint(Hint *structs.Hint) string {
+func GenerateIntroJSCodeForHint(Hint *structs.Hint, languageCode string) string {
 
 	// Create a slice to hold the intro.js steps
 	var introJSHints []structs.IntroJSHint
@@ -29,7 +29,7 @@ func GenerateIntroJSCodeForHint(Hint *structs.Hint) string {
 		introJSHint := structs.IntroJSHint{
 			Element:  hint.ElementSelector,
 			Position: hint.Position,
-			Hint:     hint.Description,
+			Hint:     hint.Description[languageCode],
 		}
 
 		introJSHints = append(introJSHints, introJSHint)

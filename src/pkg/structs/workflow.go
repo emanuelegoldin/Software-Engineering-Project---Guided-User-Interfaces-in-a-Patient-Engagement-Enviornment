@@ -1,8 +1,8 @@
 package structs
 
 type Workflow struct {
-	WorkflowId  WorkflowId
-	Name        string
-	Description string
-	Steps       []Step
+	WorkflowId  WorkflowId        `json:"workflow-id"`
+	Name        string            `json:"name"`
+	Description map[string]string `json:"description"`
+	Steps       []Step            `json:"steps"`
 }
