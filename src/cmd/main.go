@@ -23,9 +23,8 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-
 	// Create a relative path from the main file to the file
-	jsonFilePath := filepath.Join(mainDir, "../tests/workflows/testhint.json")
+	jsonFilePath := filepath.Join(mainDir, "../tests/workflows/patient-documents-hints.json")
 
 	jsonBytes, err := ioutil.ReadFile(jsonFilePath)
 	if err != nil {
