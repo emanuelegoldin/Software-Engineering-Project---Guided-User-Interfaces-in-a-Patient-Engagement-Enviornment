@@ -1,0 +1,17 @@
+API end points
+
+1. GetAllWorkflows()
+2. GetAllHints()
+--> should we instead of 1. and 2. add GetAllByType(type)?
+3. GetWorkflowForPage(url, language)
+4. GetHintsForPage(url, language)
+5. GetWorkflowForByStartElement(url, startElement, language)
+6. GetHintByStartElement(startElement, language)
+7. CreateWorkflow(string jsonContent)
+8. CreateHint(string jsonContent)
+9. UpdateWorkflow(string jsonContent)
+10. UpdateHint(string jsonContent)
+--> should we also add a CreateOrUpdate()?
+
+11. DeleteWorkflow(url, startElement)
+12. DeleteHint(startElement)
