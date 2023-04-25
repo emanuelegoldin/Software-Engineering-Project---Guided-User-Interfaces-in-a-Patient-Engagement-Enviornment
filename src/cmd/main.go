@@ -1,8 +1,10 @@
 package main
 
 import (
+	"context"
 	"fmt"
 
+	mongodb "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/database"
 	. "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/enums"
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/utils"
@@ -25,6 +27,18 @@ func main() {
 
 	// print the intro.js code
 	fmt.Println(hintJSCode)
+
+	// test db connection
+	c := mongodb.NewClient()
+	if err := c.Connect(); err != nil {
+		panic(fmt.Sprintf("Connection failed: %v\n", err))
+	}
+	fmt.Println("Connected to MongoDB")
+	err := c.Ping(context.TODO(), nil)
+	if err != nil {
+		panic(fmt.Sprintf("Ping failed: %v\n", err))
+	}
+	fmt.Println("Ping successful")
 }
 
 func createTestHint() Hint {
