@@ -1,22 +1,33 @@
 version: '3.7'
 services:
-  guided-portal-ui:
-#    depends_on:
-#      - mongodb
+  js-generator:
+    depends_on:
+      mongodb:
+        condition: service_healthy
     build:
       context: .
       dockerfile: Dockerfile
     environment:
-      - CONN_STR=mongodb://user:password@mongodb
-  #mongodb:
-  #  image: ${DB_IMAGE}
-  #  ports:
-  #    - ${DB_PORT}:27017
-  #  environment:
-  #    - MONGODB_INITDB_ROOT_USERNAME=${DB_USER}
-  #    - MONGODB_INITDB_ROOT_PASSWORD=${DB_PASSWORD}
-  #  volumes:
-  #    - type: bind
-  #      source: ./data
-  #      target: /data/db
-  #    - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+      - CONN_STR=${CONN_STR}
+    networks:
+      - mongodb
+  mongodb:
+    image: mongodb/mongodb-community-server:6.0-ubi8
+    ports:
+      - 27017:27017
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${DB_ADMIN_USER}
+      - MONGO_INITDB_ROOT_PASSWORD=${DB_ADMIN_PASSWORD}
+      #- MONGO_INITDB_DATABASE=${DB_NAME}
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    volumes:
+      - ${PWD}/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js
+    networks:
+      - mongodb
+networks:
+  mongodb:
