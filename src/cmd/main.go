@@ -50,7 +50,7 @@ func main() {
 		panic(fmt.Sprintf("Connection failed: %v\n", err))
 	}
 	fmt.Println("Connected to MongoDB")
-	err := c.Ping(context.TODO(), nil)
+	err = c.Ping(context.TODO(), nil)
 	if err != nil {
 		panic(fmt.Sprintf("Ping failed: %v\n", err))
 	}
