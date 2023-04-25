@@ -1,0 +1,14 @@
+API end points
+
+1. GetAllWorkflows()
+2. GetAllHints()
+3. GetWorkflowsForPage(url, language)
+4. GetHintsForPage(url, language)
+5. GetWorkflowByStartElement(url, startElement, language)
+6. GetHintByStartElement(url, startElement, language)
+7. CreateWorkflow(string jsonContent) --> not overwritting
+8. CreateHint(string jsonContent) --> not overwritting
+9. OverwriteWorkflow(string jsonContent) --> return error if the workflow does not exist
+10. OverwriteHint(string jsonContent) --> return error if the hint does not exist
+11. DeleteWorkflow(url, startElement)
+12. DeleteHint(url, startElement)

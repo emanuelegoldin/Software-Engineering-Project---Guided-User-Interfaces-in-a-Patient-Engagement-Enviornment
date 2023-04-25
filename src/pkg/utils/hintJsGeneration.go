@@ -7,7 +7,19 @@ import (
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 )
 
-func GenerateIntroJSCodeForHint(Hint *structs.Hint) string {
+type Hint = structs.Hint
+type HintElement = structs.HintElement
+
+func GenerateHintFromJson(content string) structs.Hint {
+	var hint Hint
+	err := json.Unmarshal([]byte(content), &hint)
+	if err != nil {
+		panic(err)
+	}
+	return hint
+}
+
+func GenerateIntroJSCodeForHint(Hint *structs.Hint, languageCode string) string {
 
 	// Create a slice to hold the intro.js steps
 	var introJSHints []structs.IntroJSHint
@@ -17,7 +29,7 @@ func GenerateIntroJSCodeForHint(Hint *structs.Hint) string {
 		introJSHint := structs.IntroJSHint{
 			Element:  hint.ElementSelector,
 			Position: hint.Position,
-			Hint:     hint.Description,
+			Hint:     hint.Description[languageCode],
 		}
 
 		introJSHints = append(introJSHints, introJSHint)

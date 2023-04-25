@@ -8,9 +8,18 @@ import (
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 )
 
+func GenerateWorkflowFromJson(content string) structs.Workflow {
+	var workflow structs.Workflow
+	err := json.Unmarshal([]byte(content), &workflow)
+	if err != nil {
+		panic(err)
+	}
+	return workflow
+}
+
 // GenerateIntroJSCode returns JavaScript code for the workflow
 // that is compatible with intro.js.
-func GenerateIntroJSCodeForWorkflow(workflow *structs.Workflow) string {
+func GenerateIntroJSCodeForWorkflow(workflow *structs.Workflow, languageCode string) string {
 
 	// Create a slice to hold the intro.js steps
 	var introJSSteps []structs.IntroJSStep
@@ -18,7 +27,7 @@ func GenerateIntroJSCodeForWorkflow(workflow *structs.Workflow) string {
 	// Convert each workflow step to an intro.js step
 	for _, step := range workflow.Steps {
 		introJSStep := structs.IntroJSStep{
-			Intro:    step.Description,
+			Intro:    step.Description[languageCode],
 			Element:  step.ElementSelector,
 			Position: step.Position,
 			Step:     step.Step,

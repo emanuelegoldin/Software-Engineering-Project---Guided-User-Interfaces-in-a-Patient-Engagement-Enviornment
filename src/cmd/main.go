@@ -3,6 +3,9 @@ package main
 import (
 	"context"
 	"fmt"
+	"io/ioutil"
+	"os"
+	"path/filepath"
 
 	mongodb "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/database"
 	. "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/enums"
@@ -18,12 +21,25 @@ type HintElement = structs.HintElement
 func main() {
 	// Create a test workflow
 
-	hint := createTestHint()
-	hintJSCode := utils.GenerateIntroJSCodeForHint(&hint)
+	mainDir, err := filepath.Abs(filepath.Dir(os.Args[0]))
+	if err != nil {
+		panic(err)
+	}
+	// Create a relative path from the main file to the file
+	jsonFilePath := filepath.Join(mainDir, "../tests/workflows/patient-documents-hints.json")
+
+	jsonBytes, err := ioutil.ReadFile(jsonFilePath)
+	if err != nil {
+		panic(err)
+	}
+	jsonString := string(jsonBytes)
+	hint := utils.GenerateHintFromJson(jsonString)
+	// hint := createTestHint()
+	hintJSCode := utils.GenerateIntroJSCodeForHint(&hint, "en")
 	// Do something with the Workflow variable
 	// generate intro.js code for the workflow
 	// workflow := createTestWorkflow()
-	// introJSCode := utils.GenerateIntroJSCodeForWorkflow(&workflow)
+	// introJSCode := utils.GenerateIntroJSCodeForWorkflow(&workflow, "de")
 
 	// print the intro.js code
 	fmt.Println(hintJSCode)
@@ -47,26 +63,50 @@ func createTestHint() Hint {
 			{
 				PageLocation:    "/path/to/page1",
 				ElementSelector: "#test1",
-				Title:           "Hint 1",
-				Description:     "This is hint 1",
-				Position:        BottomLeft,
-				Step:            1,
+				Title: map[string]string{
+					"en": "English",
+					"it": "Italian",
+					"de": "German",
+				},
+				Description: map[string]string{
+					"en": "English",
+					"it": "Italian",
+					"de": "German",
+				},
+				Position: BottomLeft,
+				Step:     1,
 			},
 			{
 				PageLocation:    "/path/to/page2",
 				ElementSelector: "#test2",
-				Title:           "Hint 2",
-				Description:     "This is hint 2",
-				Position:        BottomLeft,
-				Step:            2,
+				Title: map[string]string{
+					"en": "English",
+					"it": "Italian",
+					"de": "German",
+				},
+				Description: map[string]string{
+					"en": "English",
+					"it": "Italian",
+					"de": "German",
+				},
+				Position: BottomLeft,
+				Step:     2,
 			},
 			{
 				PageLocation:    "/path/to/page2",
 				ElementSelector: "#test3",
-				Title:           "Hint 3",
-				Description:     "This is hint 3",
-				Position:        TopLeft,
-				Step:            3,
+				Title: map[string]string{
+					"en": "English",
+					"it": "Italian",
+					"de": "German",
+				},
+				Description: map[string]string{
+					"en": "English",
+					"it": "Italian",
+					"de": "German",
+				},
+				Position: TopLeft,
+				Step:     3,
 			},
 		},
 	}
@@ -75,16 +115,28 @@ func createTestHint() Hint {
 
 func createTestWorkflow() Workflow {
 	workflow := Workflow{
-		Name:        "Some Workflow",
-		Description: "Communication is key",
+		Name: "Some Workflow",
+		Description: map[string]string{
+			"en": "English",
+			"it": "Italian",
+			"de": "German",
+		},
 		Steps: []Step{
 			{
 				OnChange:        "some onchange event",
 				ElementSelector: "#some-element",
-				Title:           "Step 1",
-				Description:     "Description of step 1",
-				Position:        Right,
-				Step:            1,
+				Title: map[string]string{
+					"en": "English",
+					"it": "Italian",
+					"de": "German",
+				},
+				Description: map[string]string{
+					"en": "English",
+					"it": "Italian",
+					"de": "German",
+				},
+				Position: Right,
+				Step:     1,
 				Labels: map[string]string{
 					"next":     ">",
 					"previous": "<",
@@ -93,11 +145,19 @@ func createTestWorkflow() Workflow {
 			{
 				OnChange:        "some other onchange event",
 				ElementSelector: "#another-element",
-				Title:           "Step 2",
-				Description:     "Description of step 2",
-				Position:        Bottom,
-				Step:            2,
-				Labels:          nil,
+				Title: map[string]string{
+					"en": "English",
+					"it": "Italian",
+					"de": "German",
+				},
+				Description: map[string]string{
+					"en": "English",
+					"it": "Italian",
+					"de": "German",
+				},
+				Position: Bottom,
+				Step:     2,
+				Labels:   nil,
 			},
 		},
 	}
