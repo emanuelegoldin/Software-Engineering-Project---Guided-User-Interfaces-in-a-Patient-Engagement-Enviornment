@@ -2,13 +2,10 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
-	"os"
-	"path/filepath"
-
 	. "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/enums"
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/utils"
+	"io/ioutil"
 )
 
 type Workflow = structs.Workflow
@@ -19,28 +16,28 @@ type HintElement = structs.HintElement
 func main() {
 	// Create a test workflow
 
-	mainDir, err := filepath.Abs(filepath.Dir(os.Args[0]))
-	if err != nil {
-		panic(err)
-	}
+	//mainDir, err := filepath.Abs(filepath.Dir(os.Args[0]))
+	//if err != nil {
+	//	panic(err)
+	//}
 	// Create a relative path from the main file to the file
-	jsonFilePath := filepath.Join(mainDir, "../tests/workflows/patient-documents-hints.json")
+	jsonFilePath := "src/tests/workflows/physician-overview-search-criteria.json"
 
 	jsonBytes, err := ioutil.ReadFile(jsonFilePath)
 	if err != nil {
 		panic(err)
 	}
 	jsonString := string(jsonBytes)
-	hint := utils.GenerateHintFromJson(jsonString)
+	//hint := utils.GenerateHintFromJson(jsonString)
 	// hint := createTestHint()
-	hintJSCode := utils.GenerateIntroJSCodeForHint(&hint, "en")
+	// hintJSCode := utils.GenerateIntroJSCodeForHint(&hint, "en")
 	// Do something with the Workflow variable
 	// generate intro.js code for the workflow
-	// workflow := createTestWorkflow()
-	// introJSCode := utils.GenerateIntroJSCodeForWorkflow(&workflow, "de")
+	workflow := utils.GenerateWorkflowFromJson(jsonString)
+	introJSCode := utils.GenerateIntroJSCodeForWorkflow(&workflow, "en")
 
 	// print the intro.js code
-	fmt.Println(hintJSCode)
+	fmt.Println(introJSCode)
 }
 
 func createTestHint() Hint {
@@ -107,6 +104,11 @@ func createTestWorkflow() Workflow {
 			"it": "Italian",
 			"de": "German",
 		},
+		Labels: structs.Labels{
+			NextLabel: "Next",
+			PrevLabel: "Previous",
+			DoneLabel: "Done",
+		},
 		Steps: []Step{
 			{
 				OnChange:        "some onchange event",
@@ -123,10 +125,6 @@ func createTestWorkflow() Workflow {
 				},
 				Position: Right,
 				Step:     1,
-				Labels: map[string]string{
-					"next":     ">",
-					"previous": "<",
-				},
 			},
 			{
 				OnChange:        "some other onchange event",
@@ -143,7 +141,6 @@ func createTestWorkflow() Workflow {
 				},
 				Position: Bottom,
 				Step:     2,
-				Labels:   nil,
 			},
 		},
 	}

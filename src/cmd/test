@@ -1,0 +1,15 @@
+intro.setOptions({
+    steps: [
+        {
+            "intro": "\u003c",
+            "element": "#ext-modern-element-533",
+            "position": "right",
+            "step":  1 ,
+            "tooltipClass": ""
+            "nextLabel": "",
+            "prevLabel": "",
+        }
+    ]
+});
+intro.start();
+</script>

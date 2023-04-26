@@ -1,11 +1,10 @@
 package utils
 
 import (
+	"bytes"
 	"encoding/json"
-	"fmt"
-	"strings"
-
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
+	"html/template"
 )
 
 func GenerateWorkflowFromJson(content string) structs.Workflow {
@@ -21,10 +20,54 @@ func GenerateWorkflowFromJson(content string) structs.Workflow {
 // that is compatible with intro.js.
 func GenerateIntroJSCodeForWorkflow(workflow *structs.Workflow, languageCode string) string {
 
+	// Convert each workflow step to an intro.js step
+	introJSSteps := getIntroJSStepsFromWorkflow(workflow, languageCode)
+
+	introJsWorkflow := generateInternalIntroJSWorkflowRepresentation(workflow, introJSSteps)
+
+	// Generate the JavaScript code using a template
+	tmpl, _ := loadIntroJSGenerationTemplate()
+
+	jsCode := executeIntroJSTemplate(tmpl, introJsWorkflow)
+
+	return jsCode.String()
+}
+
+func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow structs.IntroJsWorkflow) bytes.Buffer {
+	var jsCode bytes.Buffer
+	err := tmpl.Execute(&jsCode, introJsWorkflow)
+	if err != nil {
+		panic(err)
+	}
+	return jsCode
+}
+
+func loadIntroJSGenerationTemplate() (*template.Template, error) {
+	// TODO: Make this path relative to the main.go file
+	tmpl, err := template.ParseFiles("src/pkg/utils/introjs-workflow.tmpl")
+	if err != nil {
+		panic(err)
+	}
+	return tmpl, err
+}
+
+func generateInternalIntroJSWorkflowRepresentation(workflow *structs.Workflow, introJSSteps []structs.IntroJSStep) structs.IntroJsWorkflow {
+	introJsWorkflow := structs.IntroJsWorkflow{
+		Steps:       introJSSteps,
+		NextLabel:   workflow.Labels.NextLabel,
+		PrevLabel:   workflow.Labels.PrevLabel,
+		DoneLabel:   workflow.Labels.DoneLabel,
+		Name:        workflow.Name,
+		Description: workflow.Description,
+		WorkflowId:  workflow.WorkflowId,
+	}
+	return introJsWorkflow
+}
+
+func getIntroJSStepsFromWorkflow(workflow *structs.Workflow, languageCode string) []structs.IntroJSStep {
 	// Create a slice to hold the intro.js steps
 	var introJSSteps []structs.IntroJSStep
 
-	// Convert each workflow step to an intro.js step
 	for _, step := range workflow.Steps {
 		introJSStep := structs.IntroJSStep{
 			Intro:    step.Description[languageCode],
@@ -32,29 +75,7 @@ func GenerateIntroJSCodeForWorkflow(workflow *structs.Workflow, languageCode str
 			Position: step.Position,
 			Step:     step.Step,
 		}
-
-		// Add labels to tooltipClass if they are defined
-		if len(step.Labels) > 0 {
-			var labels []string
-			for key, value := range step.Labels {
-				labels = append(labels, fmt.Sprintf("%s:%s", key, value))
-			}
-			introJSStep.TooltipClass = strings.Join(labels, " ")
-		}
-
 		introJSSteps = append(introJSSteps, introJSStep)
 	}
-
-	// Encode the intro.js steps as JSON
-	stepsJSON, _ := json.Marshal(introJSSteps)
-
-	// Generate the JavaScript code for intro.js
-	jsCode := fmt.Sprintf(`var intro = introJs();
-    intro.setOptions({
-        steps:
-        %s
-    });
-    intro.start();`, string(stepsJSON))
-
-	return jsCode
+	return introJSSteps
 }

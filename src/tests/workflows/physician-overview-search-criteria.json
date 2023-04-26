@@ -7,6 +7,11 @@
   "item-type": "workflow-guidance",
   "workflow-name": "Overview Search Criteria",
   "workflow-description": "Guide users through the search criteria for the Overview page",
+  "labels": {
+    "next": ">",
+    "prev": "<",
+    "done": "Finish"
+  },
   "steps": [
     {
       "on-change": "",
@@ -20,11 +25,7 @@
         "it": "Inserisci il nome del medico che stai cercando"
       },
       "position": "right",
-      "step": 1,
-      "labels": {
-        "next": ">",
-        "prev": "<"
-      }
+      "step": 1
     },
     {
       "on-change": "",
@@ -38,11 +39,7 @@
         "it": "Inserisci il cognome del medico che stai cercando"
       },
       "position": "right",
-      "step": 2,
-      "labels": {
-        "next": ">",
-        "prev": "<"
-      }
+      "step": 2
     },
     {
       "on-change": "",
@@ -56,11 +53,7 @@
         "it": "Cerca per genere del medico che stai cercando"
       },
       "position": "right",
-      "step": 3,
-      "labels": {
-        "next": ">",
-        "prev": "<"
-      }
+      "step": 3
     },
     {
       "on-change": "",
@@ -74,11 +67,7 @@
         "it": "Cerca per data di nascita del medico che stai cercando"
       },
       "position": "right",
-      "step": 4,
-      "labels": {
-        "next": ">",
-        "prev": "<"
-      }
+      "step": 4
     },
     {
       "on-change": "",
@@ -92,11 +81,7 @@
         "it": "Clicca per inviare la tua ricerca"
       },
       "position": "right",
-      "step": 5,
-      "labels": {
-        "next": "Finish",
-        "prev": "<"
-      }
+      "step": 5
     }
   ]
 }

@@ -5,4 +5,5 @@ type Workflow struct {
 	Name        string            `json:"name"`
 	Description map[string]string `json:"description"`
 	Steps       []Step            `json:"steps"`
+	Labels      Labels            `json:"labels"`
 }
