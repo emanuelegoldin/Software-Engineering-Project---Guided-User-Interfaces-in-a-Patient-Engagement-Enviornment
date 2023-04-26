@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
+	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs/introJS"
 	"html/template"
 )
 
@@ -33,7 +34,7 @@ func GenerateIntroJSCodeForWorkflow(workflow *structs.Workflow, languageCode str
 	return jsCode.String()
 }
 
-func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow structs.IntroJsWorkflow) bytes.Buffer {
+func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow introJS.IntroJsWorkflow) bytes.Buffer {
 	var jsCode bytes.Buffer
 	err := tmpl.Execute(&jsCode, introJsWorkflow)
 	if err != nil {
@@ -51,8 +52,8 @@ func loadIntroJSGenerationTemplate() (*template.Template, error) {
 	return tmpl, err
 }
 
-func generateInternalIntroJSWorkflowRepresentation(workflow *structs.Workflow, introJSSteps []structs.IntroJSStep) structs.IntroJsWorkflow {
-	introJsWorkflow := structs.IntroJsWorkflow{
+func generateInternalIntroJSWorkflowRepresentation(workflow *structs.Workflow, introJSSteps []introJS.IntroJSStep) introJS.IntroJsWorkflow {
+	introJsWorkflow := introJS.IntroJsWorkflow{
 		Steps:       introJSSteps,
 		NextLabel:   workflow.Labels.NextLabel,
 		PrevLabel:   workflow.Labels.PrevLabel,
@@ -64,12 +65,12 @@ func generateInternalIntroJSWorkflowRepresentation(workflow *structs.Workflow, i
 	return introJsWorkflow
 }
 
-func getIntroJSStepsFromWorkflow(workflow *structs.Workflow, languageCode string) []structs.IntroJSStep {
+func getIntroJSStepsFromWorkflow(workflow *structs.Workflow, languageCode string) []introJS.IntroJSStep {
 	// Create a slice to hold the intro.js steps
-	var introJSSteps []structs.IntroJSStep
+	var introJSSteps []introJS.IntroJSStep
 
 	for _, step := range workflow.Steps {
-		introJSStep := structs.IntroJSStep{
+		introJSStep := introJS.IntroJSStep{
 			Intro:    step.Description[languageCode],
 			Element:  step.ElementSelector,
 			Position: step.Position,

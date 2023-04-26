@@ -3,6 +3,7 @@ package utils
 import (
 	"encoding/json"
 	"fmt"
+	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs/introJS"
 
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 )
@@ -22,11 +23,11 @@ func GenerateHintFromJson(content string) structs.Hint {
 func GenerateIntroJSCodeForHint(Hint *structs.Hint, languageCode string) string {
 
 	// Create a slice to hold the intro.js steps
-	var introJSHints []structs.IntroJSHint
+	var introJSHints []introJS.IntroJSHint
 
 	// Convert each workflow step to an intro.js step
 	for _, hint := range Hint.Hints {
-		introJSHint := structs.IntroJSHint{
+		introJSHint := introJS.IntroJSHint{
 			Element:  hint.ElementSelector,
 			Position: hint.Position,
 			Hint:     hint.Description[languageCode],
