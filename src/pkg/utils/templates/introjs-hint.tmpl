@@ -1,0 +1,13 @@
+<script>
+    var intro = introJs();
+    intro.setOptions({
+        hints: [{{range .}}
+            {
+                "hint": "{{.Hint}}",
+                "element": "{{.Element}}",
+                "hintPosition": "{{.Position}}"
+            },{{end}}
+        ]
+    });
+    intro.addHints();
+</script>

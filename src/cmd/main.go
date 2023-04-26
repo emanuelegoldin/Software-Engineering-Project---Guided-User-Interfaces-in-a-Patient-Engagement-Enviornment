@@ -21,23 +21,23 @@ func main() {
 	//	panic(err)
 	//}
 	// Create a relative path from the main file to the file
-	jsonFilePath := "src/tests/workflows/physician-overview-search-criteria.json"
+	jsonFilePath := "src/tests/workflows/patient-documents-hints.json"
 
 	jsonBytes, err := ioutil.ReadFile(jsonFilePath)
 	if err != nil {
 		panic(err)
 	}
 	jsonString := string(jsonBytes)
-	//hint := utils.GenerateHintFromJson(jsonString)
-	// hint := createTestHint()
-	// hintJSCode := utils.GenerateIntroJSCodeForHint(&hint, "en")
+	hint := utils.GenerateHintFromJson(jsonString)
+	//hint := createTestHint()
+	hintJSCode := utils.GenerateIntroJSCodeForHint(&hint, "en")
 	// Do something with the Workflow variable
 	// generate intro.js code for the workflow
-	workflow := utils.GenerateWorkflowFromJson(jsonString)
-	introJSCode := utils.GenerateIntroJSCodeForWorkflow(&workflow, "en")
+	//workflow := utils.GenerateWorkflowFromJson(jsonString)
+	//introJSCode := utils.GenerateIntroJSCodeForWorkflow(&workflow, "en")
 
 	// print the intro.js code
-	fmt.Println(introJSCode)
+	fmt.Println(hintJSCode)
 }
 
 func createTestHint() Hint {

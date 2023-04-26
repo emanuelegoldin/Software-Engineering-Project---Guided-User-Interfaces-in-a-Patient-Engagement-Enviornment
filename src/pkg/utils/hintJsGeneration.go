@@ -1,9 +1,10 @@
 package utils
 
 import (
+	"bytes"
 	"encoding/json"
-	"fmt"
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs/introJS"
+	"html/template"
 
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 )
@@ -22,6 +23,35 @@ func GenerateHintFromJson(content string) structs.Hint {
 
 func GenerateIntroJSCodeForHint(Hint *structs.Hint, languageCode string) string {
 
+	introJSHints := generateIntroJsHints(Hint, languageCode)
+
+	// Generate the JavaScript code for intro.js
+	tmpl, _ := loadIntroJSGenerationHintTemplate()
+
+	jsCode := executeIntroJSHintTemplate(tmpl, introJSHints)
+
+	return jsCode.String()
+}
+
+func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []introJS.IntroJSHint) bytes.Buffer {
+	var jsCode bytes.Buffer
+	err := tmpl.Execute(&jsCode, introJSHints)
+	if err != nil {
+		panic(err)
+	}
+	return jsCode
+}
+
+func loadIntroJSGenerationHintTemplate() (*template.Template, error) {
+	// TODO: Make this path relative to the main.go file
+	tmpl, err := template.ParseFiles("src/pkg/utils/templates/introjs-hint.tmpl")
+	if err != nil {
+		panic(err)
+	}
+	return tmpl, err
+}
+
+func generateIntroJsHints(Hint *structs.Hint, languageCode string) []introJS.IntroJSHint {
 	// Create a slice to hold the intro.js steps
 	var introJSHints []introJS.IntroJSHint
 
@@ -35,17 +65,5 @@ func GenerateIntroJSCodeForHint(Hint *structs.Hint, languageCode string) string 
 
 		introJSHints = append(introJSHints, introJSHint)
 	}
-
-	// Encode the intro.js steps as JSON
-	stepsJSON, _ := json.Marshal(introJSHints)
-
-	// Generate the JavaScript code for intro.js
-	jsCode := fmt.Sprintf(`var intro = introJs();
-    intro.setOptions({
-        hints:
-        %s
-    });
-    intro.addHints();`, string(stepsJSON))
-
-	return jsCode
+	return introJSHints
 }

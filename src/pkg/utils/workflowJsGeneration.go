@@ -45,7 +45,7 @@ func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow introJS.Int
 
 func loadIntroJSGenerationTemplate() (*template.Template, error) {
 	// TODO: Make this path relative to the main.go file
-	tmpl, err := template.ParseFiles("src/pkg/utils/introjs-workflow.tmpl")
+	tmpl, err := template.ParseFiles("src/pkg/utils/templates/introjs-workflow.tmpl")
 	if err != nil {
 		panic(err)
 	}
