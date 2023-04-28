@@ -9,8 +9,6 @@ services:
       dockerfile: Dockerfile
     environment:
       - CONN_STR=${CONN_STR}
-    networks:
-      - mongodb
   mongodb:
     image: mongodb/mongodb-community-server:6.0-ubi8
     ports:
@@ -18,7 +16,7 @@ services:
     environment:
       - MONGO_INITDB_ROOT_USERNAME=${DB_ADMIN_USER}
       - MONGO_INITDB_ROOT_PASSWORD=${DB_ADMIN_PASSWORD}
-      #- MONGO_INITDB_DATABASE=${DB_NAME}
+      - MONGO_INITDB_DATABASE=root-db
     healthcheck:
       test: echo 'db.runCommand("ping").ok' | mongosh
       interval: 10s
@@ -26,8 +24,4 @@ services:
       retries: 5
       start_period: 40s
     volumes:
-      - ${PWD}/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js
-    networks:
-      - mongodb
-networks:
-  mongodb:
+      - ${PWD}/docker-entrypoint-initdb.d/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
