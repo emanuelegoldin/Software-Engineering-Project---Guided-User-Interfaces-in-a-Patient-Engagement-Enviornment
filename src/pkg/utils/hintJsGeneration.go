@@ -3,7 +3,6 @@ package utils
 import (
 	"bytes"
 	"encoding/json"
-	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs/introJS"
 	"html/template"
 
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
@@ -33,7 +32,7 @@ func GenerateIntroJSCodeForHint(Hint *structs.Hint, languageCode string) string 
 	return jsCode.String()
 }
 
-func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []introJS.IntroJSHint) bytes.Buffer {
+func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []structs.IntroJSHint) bytes.Buffer {
 	var jsCode bytes.Buffer
 	err := tmpl.Execute(&jsCode, introJSHints)
 	if err != nil {
@@ -51,13 +50,13 @@ func loadIntroJSGenerationHintTemplate() (*template.Template, error) {
 	return tmpl, err
 }
 
-func generateIntroJsHints(Hint *structs.Hint, languageCode string) []introJS.IntroJSHint {
+func generateIntroJsHints(Hint *structs.Hint, languageCode string) []structs.IntroJSHint {
 	// Create a slice to hold the intro.js steps
-	var introJSHints []introJS.IntroJSHint
+	var introJSHints []structs.IntroJSHint
 
 	// Convert each workflow step to an intro.js step
 	for _, hint := range Hint.Hints {
-		introJSHint := introJS.IntroJSHint{
+		introJSHint := structs.IntroJSHint{
 			Element:  hint.ElementSelector,
 			Position: hint.Position,
 			Hint:     hint.Description[languageCode],

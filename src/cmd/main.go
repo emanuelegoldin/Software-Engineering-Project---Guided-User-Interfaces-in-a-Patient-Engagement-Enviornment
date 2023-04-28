@@ -4,12 +4,10 @@ import (
 	"fmt"
 	. "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/enums"
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
-	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/utils"
-	"io/ioutil"
+	Workflow "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/workflow"
 )
 
-type Workflow = structs.Workflow
-type Step = structs.Step
+type Step = Workflow.Step
 type Hint = structs.Hint
 type HintElement = structs.HintElement
 
@@ -21,23 +19,17 @@ func main() {
 	//	panic(err)
 	//}
 	// Create a relative path from the main file to the file
-	jsonFilePath := "src/tests/workflows/patient-documents-hints.json"
 
-	jsonBytes, err := ioutil.ReadFile(jsonFilePath)
-	if err != nil {
-		panic(err)
-	}
-	jsonString := string(jsonBytes)
-	hint := utils.GenerateHintFromJson(jsonString)
-	//hint := createTestHint()
-	hintJSCode := utils.GenerateIntroJSCodeForHint(&hint, "en")
+	//hint := utils.GenerateHintFromJson(jsonString)
+	////hint := createTestHint()
+	//hintJSCode := utils.GenerateIntroJSCodeForHint(&hint, "en")
 	// Do something with the Workflow variable
 	// generate intro.js code for the workflow
-	//workflow := utils.GenerateWorkflowFromJson(jsonString)
-	//introJSCode := utils.GenerateIntroJSCodeForWorkflow(&workflow, "en")
+	workflow := Workflow.FromFile("src/tests/workflows/physician-overview-search-criteria.json")
+	introJSCode := workflow.GenerateIntroJSCode("en")
 
 	// print the intro.js code
-	fmt.Println(hintJSCode)
+	fmt.Println(introJSCode)
 }
 
 func createTestHint() Hint {
@@ -96,8 +88,8 @@ func createTestHint() Hint {
 	return hint
 }
 
-func createTestWorkflow() Workflow {
-	workflow := Workflow{
+func createTestWorkflow() Workflow.Workflow {
+	workflow := Workflow.Workflow{
 		Name: "Some Workflow",
 		Description: map[string]string{
 			"en": "English",

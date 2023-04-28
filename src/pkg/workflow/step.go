@@ -1,4 +1,4 @@
-package structs
+package workflow
 
 import "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/enums"
 
