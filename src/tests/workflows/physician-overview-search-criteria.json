@@ -17,7 +17,7 @@
       "on-change": "",
       "element-selector": "div.ehs-input-field-wrapper:nth-child(1)",
       "title": {
-        "en": "Search by first Name",
+        "en": "Search by first name",
         "it": "Cerca per nome"
       },
       "description": {
@@ -73,7 +73,7 @@
       "on-change": "",
       "element-selector": "form.ehs-panel > div:nth-child(3) > button:nth-child(1)",
       "title": {
-        "en": "Submit Search",
+        "en": "Submit search",
         "it": "Invia Ricerca"
       },
       "description": {

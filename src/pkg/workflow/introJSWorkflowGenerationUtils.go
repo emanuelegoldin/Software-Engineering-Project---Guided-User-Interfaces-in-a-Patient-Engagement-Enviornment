@@ -2,6 +2,7 @@ package workflow
 
 import (
 	"bytes"
+	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/utils"
 	"html/template"
 )
 
@@ -15,8 +16,8 @@ func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow IntroJSWork
 }
 
 func loadIntroJSGenerationTemplate() (*template.Template, error) {
-	// TODO: Make this path relative to the main.go file
-	tmpl, err := template.ParseFiles("src/pkg/utils/templates/introjs-workflow.tmpl")
+
+	tmpl, err := template.ParseFiles(utils.AbsoluteFromRelativePath("../utils/templates/introjs-workflow.tmpl"))
 	if err != nil {
 		panic(err)
 	}
@@ -42,6 +43,7 @@ func getIntroJSStepsFromWorkflow(workflow *Workflow, languageCode string) []Intr
 
 	for _, step := range workflow.Steps {
 		introJSStep := IntroJSStep{
+			Title:    step.Title[languageCode],
 			Intro:    step.Description[languageCode],
 			Element:  step.ElementSelector,
 			Position: step.Position,

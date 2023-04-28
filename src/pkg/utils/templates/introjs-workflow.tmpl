@@ -1,9 +1,9 @@
 <script>
     var intro = introJs();
     intro.setOptions({
-        steps: [
-            {{range .Steps}}
+        steps: [{{range .Steps}}
             {
+                "title": "{{.Title}}",
                 "intro": "{{.Intro}}",
                 "element": "{{.Element}}",
                 "position": "{{.Position}}",
