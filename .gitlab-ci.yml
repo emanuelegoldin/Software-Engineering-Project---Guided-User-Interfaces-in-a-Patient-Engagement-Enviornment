@@ -1,3 +1,7 @@
+stages:
+  - test
+  - sonarqube-check
+
 sonarqube-check:
   image: 
     name: sonarsource/sonar-scanner-cli:latest
@@ -10,5 +14,23 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script: 
-    - sonar-scanner
+    - sonar-scanner -Dsonar.go.coverage.reportPaths=coverage.out -Dsonar.go.tests.reportPaths=report.json
+  dependencies:
+    - test
   allow_failure: true
+golang:
+  stage: test
+  script:
+    - go install gotest.tools/gotestsum@latest
+    - gotestsum --junitfile report.xml --format testname
+    - go test -coverprofile=coverage.out ./...
+    - go test -json ./... > report.json
+  artifacts:
+    when: always
+    paths:
+      - report.xml
+      - coverage.out
+      - report.json
+    expire_in: 1 week
+    reports:
+      junit: report.xml
