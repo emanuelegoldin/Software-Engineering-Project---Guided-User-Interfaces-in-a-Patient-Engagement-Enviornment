@@ -1,8 +1,9 @@
-package workflow
+package tests
 
 import (
-	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/utils"
+	workflow2 "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/workflow"
 	"os"
+	"path"
 	"strings"
 	"testing"
 )
@@ -25,13 +26,15 @@ func firstDifference(s1, s2 string) int {
 
 	return -1
 }
+
 func TestJavaScriptGeneration(t *testing.T) {
-	workflow := FromFile(utils.AbsoluteFromRelativePath("../../tests/workflows/physician-overview-search-criteria.json"))
+	wd, _ := os.Getwd()
+	workflow := workflow2.FromFile(path.Join(wd, "workflows/physician-overview-search-criteria.json"))
 	// Do something with the CustomWorkflow variable
 	// generate intro.js code for the workflow
 	introJSCode := strings.TrimSpace(workflow.GenerateIntroJSCode("en"))
 
-	comparisonBytes, err := os.ReadFile(utils.AbsoluteFromRelativePath("../../tests/GeneratedIntroJS/physician-laboratory-hints.html"))
+	comparisonBytes, err := os.ReadFile("GeneratedIntroJS/physician-laboratory-hints.html")
 	if err != nil {
 		panic(err)
 	}

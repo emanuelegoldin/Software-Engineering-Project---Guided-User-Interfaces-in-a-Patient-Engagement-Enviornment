@@ -25,7 +25,7 @@ func main() {
 	//hintJSCode := utils.GenerateIntroJSCodeForHint(&hint, "en")
 	// Do something with the Workflow variable
 	// generate intro.js code for the workflow
-	workflow := Workflow.FromFile("src/tests/workflows/physician-overview-search-criteria.json")
+	workflow := Workflow.FromFile("../tests/workflows/physician-overview-search-criteria.json")
 	introJSCode := workflow.GenerateIntroJSCode("en")
 
 	// print the intro.js code

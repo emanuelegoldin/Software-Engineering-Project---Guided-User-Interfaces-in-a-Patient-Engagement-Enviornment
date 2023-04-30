@@ -2,7 +2,6 @@ package workflow
 
 import (
 	"bytes"
-	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/utils"
 	"html/template"
 )
 
@@ -17,7 +16,7 @@ func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow IntroJSWork
 
 func loadIntroJSGenerationTemplate() (*template.Template, error) {
 
-	tmpl, err := template.ParseFiles(utils.AbsoluteFromRelativePath("../utils/templates/introjs-workflow.tmpl"))
+	tmpl, err := template.ParseFiles("../resources/templates/introjs-workflow.tmpl")
 	if err != nil {
 		panic(err)
 	}
