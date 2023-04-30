@@ -14,7 +14,7 @@ test:
   artifacts:
     when: always
     paths:
-      - coverage.out
+      - coverage.cov
       - report.json
     expire_in: 1 week
 
@@ -31,7 +31,7 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - sonar-scanner -Dsonar.go.coverage.reportPaths=coverage.out -Dsonar.go.tests.reportPaths=report.json
+    - sonar-scanner -Dsonar.go.coverage.reportPaths=coverage.cov -Dsonar.go.tests.reportPaths=report.json
   dependencies:
     - test
   allow_failure: true
