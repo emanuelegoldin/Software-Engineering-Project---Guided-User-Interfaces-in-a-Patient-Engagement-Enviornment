@@ -6,6 +6,7 @@ test:
   image: golang:1.20
   stage: test
   script:
+    - cd src
     - echo "Installing dependencies..."
     - go mod download
     - go install gotest.tools/gotestsum@latest
