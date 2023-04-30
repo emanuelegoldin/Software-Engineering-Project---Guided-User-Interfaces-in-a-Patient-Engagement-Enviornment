@@ -2,7 +2,9 @@
 
 ## Run (docker-compose)
 
-A `.env` file in the project root directory is required (see `.env.example`)
+A `.env` file in the project root directory is required (see `.env.example`).
+Note that the `docker-compose` file creates a volume for the database, so the
+database will persist between runs. For more information see https://docs.docker.com/storage/volumes/.
 
 Run
 
