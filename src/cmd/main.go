@@ -19,7 +19,10 @@ func main() {
 	// generate intro.js code for the hint
 	fmt.Println("*********** HINT ***********")
 	hint := Hint.FromFile("../tests/hints/physician-laboratory-hints.json")
-	introJSHint := Hint.GenerateIntroJSCodeForHint(&hint, "en")
+	introJSHint, err := Hint.GenerateIntroJSCodeForHint(&hint, "en")
+	if err != nil {
+		panic(err)
+	}
 	fmt.Println(introJSHint)
 
 }
