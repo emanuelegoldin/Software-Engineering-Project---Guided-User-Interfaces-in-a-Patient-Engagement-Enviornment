@@ -1,17 +1,12 @@
-package utils
+package hint
 
 import (
 	"bytes"
 	"encoding/json"
 	"html/template"
-
-	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 )
 
-type Hint = structs.Hint
-type HintElement = structs.HintElement
-
-func GenerateHintFromJson(content string) structs.Hint {
+func GenerateHintFromJson(content string) Hint {
 	var hint Hint
 	err := json.Unmarshal([]byte(content), &hint)
 	if err != nil {
@@ -20,7 +15,7 @@ func GenerateHintFromJson(content string) structs.Hint {
 	return hint
 }
 
-func GenerateIntroJSCodeForHint(Hint *structs.Hint, languageCode string) string {
+func GenerateIntroJSCodeForHint(Hint *Hint, languageCode string) string {
 
 	introJSHints := generateIntroJsHints(Hint, languageCode)
 
@@ -32,7 +27,7 @@ func GenerateIntroJSCodeForHint(Hint *structs.Hint, languageCode string) string 
 	return jsCode.String()
 }
 
-func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []structs.IntroJSHint) bytes.Buffer {
+func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []IntroJSHint) bytes.Buffer {
 	var jsCode bytes.Buffer
 	err := tmpl.Execute(&jsCode, introJSHints)
 	if err != nil {
@@ -43,20 +38,20 @@ func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []structs.
 
 func loadIntroJSGenerationHintTemplate() (*template.Template, error) {
 	// TODO: Make this path relative to the main.go file
-	tmpl, err := template.ParseFiles("src/pkg/utils/templates/introjs-hint.tmpl")
+	tmpl, err := template.ParseFiles("../resources/templates/introjs-hint.tmpl")
 	if err != nil {
 		panic(err)
 	}
 	return tmpl, err
 }
 
-func generateIntroJsHints(Hint *structs.Hint, languageCode string) []structs.IntroJSHint {
+func generateIntroJsHints(Hint *Hint, languageCode string) []IntroJSHint {
 	// Create a slice to hold the intro.js steps
-	var introJSHints []structs.IntroJSHint
+	var introJSHints []IntroJSHint
 
 	// Convert each workflow step to an intro.js step
 	for _, hint := range Hint.Hints {
-		introJSHint := structs.IntroJSHint{
+		introJSHint := IntroJSHint{
 			Element:  hint.ElementSelector,
 			Position: hint.Position,
 			Hint:     hint.Description[languageCode],

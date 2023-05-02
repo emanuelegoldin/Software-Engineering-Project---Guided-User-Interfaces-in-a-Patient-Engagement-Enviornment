@@ -1,4 +1,4 @@
-package enums
+package hint
 
 type HintPosition string
 
