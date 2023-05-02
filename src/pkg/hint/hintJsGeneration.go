@@ -3,6 +3,7 @@ package hint
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"html/template"
 )
 
@@ -15,16 +16,19 @@ func GenerateHintFromJson(content string) Hint {
 	return hint
 }
 
-func GenerateIntroJSCodeForHint(Hint *Hint, languageCode string) string {
+func GenerateIntroJSCodeForHint(Hint *Hint, languageCode string) (string, error) {
 
-	introJSHints := generateIntroJsHints(Hint, languageCode)
+	introJSHints, err := generateIntroJsHints(Hint, languageCode)
 
-	// Generate the JavaScript code for intro.js
-	tmpl, _ := loadIntroJSGenerationHintTemplate()
+	if err == nil {
+		// Generate the JavaScript code for intro.js
+		tmpl, _ := loadIntroJSGenerationHintTemplate()
 
-	jsCode := executeIntroJSHintTemplate(tmpl, introJSHints)
+		jsCode := executeIntroJSHintTemplate(tmpl, introJSHints)
 
-	return jsCode.String()
+		return jsCode.String(), nil
+	}
+	return "", err
 }
 
 func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []IntroJSHint) bytes.Buffer {
@@ -45,7 +49,16 @@ func loadIntroJSGenerationHintTemplate() (*template.Template, error) {
 	return tmpl, err
 }
 
-func generateIntroJsHints(Hint *Hint, languageCode string) []IntroJSHint {
+func generateIntroJsHints(Hint *Hint, languageCode string) ([]IntroJSHint, error) {
+
+	if Hint == nil {
+		return nil, errors.New("the hint is nil")
+	}
+
+	if len(Hint.Hints) == 0 {
+		return nil, errors.New("no hint in list")
+	}
+
 	// Create a slice to hold the intro.js steps
 	var introJSHints []IntroJSHint
 
@@ -59,5 +72,5 @@ func generateIntroJsHints(Hint *Hint, languageCode string) []IntroJSHint {
 
 		introJSHints = append(introJSHints, introJSHint)
 	}
-	return introJSHints
+	return introJSHints, nil
 }
