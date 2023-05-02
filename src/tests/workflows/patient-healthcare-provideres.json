@@ -1,108 +1,89 @@
 {
-    "_id": "some-mongo-id",
-    "id": {
-      "page-location": "group/patient-portal/providers",
-      "start-element-click": "on-load"
+  "_id": "some-mongo-id",
+  "id": {
+    "page-location": "group/patient-portal/providers",
+    "start-element-click": "on-load"
+  },
+  "item-type": "workflow-guidance",
+  "workflow-name": "Healthcare Providers",
+  "workflow-description": "Guide users through the search for healthcare providers",
+  "labels": {
+    "next": ">",
+    "prev": "<",
+    "done": "Finish"
+  },
+  "steps": [
+    {
+      "on-change": "",
+      "element-selector": "#ext-modern-element-533",
+      "title": {
+        "en": "Search for a provider by name"
+      },
+      "description": {
+        "en": "Enter the name of the provider"
+      },
+      "position": "right",
+      "step": 1
     },
-    "item-type": "workflow-guidance",
-    "workflow-name": "Healthcare Providers",
-    "workflow-description": "Guide users through the search for healthcare providers",
-    "steps": [
-      {
-        "on-change": "",
-        "element-selector": "#ext-modern-element-533",
-        "title": {
-          "en": "Search for a provider by name"
-        },
-        "description": {
-          "en": "Enter the name of the provider"
-        },
-        "position": "right",
-        "step": 1,
-        "labels": {
-          "next": ">",
-          "prev": "<"
-        }
+    {
+      "on-change": "",
+      "element-selector": "#ext-modern-element-669",
+      "title": {
+        "en": "Individual provider"
       },
-      {
-        "on-change": "",
-        "element-selector": "#ext-modern-element-669",
-        "title": {
-          "en": "Individual provider"
-        },
-        "description": {
-          "en": "Select this, if you would only like to see individual provider"
-        },
-        "position": "right",
-        "step": 2,
-        "labels": {
-          "next": ">",
-          "prev": "<"
-        }
+      "description": {
+        "en": "Select this, if you would only like to see individual provider"
       },
-      {
-        "on-change": "",
-        "element-selector": "#ext-modern-element-673",
-        "title": {
-          "en": "Organizations only"
-        },
-        "description": {
-          "en": "Click here, if you would like to see organizaitons"
-        },
-        "position": "right",
-        "step": 3,
-        "labels": {
-          "next": ">",
-          "prev": "<"
-        }
+      "position": "right",
+      "step": 2
+    },
+    {
+      "on-change": "",
+      "element-selector": "#ext-modern-element-673",
+      "title": {
+        "en": "Organizations only"
       },
-      {
-        "on-change": "",
-        "element-selector": "#ext-modern-element-588",
-        "title": {
-          "en": "Advanced settings"
-        },
-        "description": {
-          "en": "Here are some advanced settings, where you can set the address and the provider/organization type"
-        },
-        "position": "right",
-        "step": 4,
-        "labels": {
-          "next": ">",
-          "prev": "<"
-        }
+      "description": {
+        "en": "Click here, if you would like to see organizaitons"
       },
-      {
-        "on-change": "",
-        "element-selector": "#ext-modern-element-543",
-        "title": {
-          "en": "Address"
-        },
-        "description": {
-          "en": "Here you can define the address of the provider"
-        },
-        "position": "right",
-        "step": 5,
-        "labels": {
-          "next": ">",
-          "prev": "<"
-        }
+      "position": "right",
+      "step": 3
+    },
+    {
+      "on-change": "",
+      "element-selector": "#ext-modern-element-588",
+      "title": {
+        "en": "Advanced settings"
       },
-      {
-        "on-change": "",
-        "element-selector": "#ext-modern-element-549",
-        "title": {
-          "en": "Definition of type"
-        },
-        "description": {
-          "en": "Here you can define the type of the provider/organization"
-        },
-        "position": "right",
-        "step": 6,
-        "labels": {
-          "next": "Finish",
-          "prev": "<"
-        }
-      }
-    ]
-  }
+      "description": {
+        "en": "Here are some advanced settings, where you can set the address and the provider/organization type"
+      },
+      "position": "right",
+      "step": 4
+    },
+    {
+      "on-change": "",
+      "element-selector": "#ext-modern-element-543",
+      "title": {
+        "en": "Address"
+      },
+      "description": {
+        "en": "Here you can define the address of the provider"
+      },
+      "position": "right",
+      "step": 5
+    },
+    {
+      "on-change": "",
+      "element-selector": "#ext-modern-element-549",
+      "title": {
+        "en": "Definition of type"
+      },
+      "description": {
+        "en": "Here you can define the type of the provider/organization"
+      },
+      "position": "right",
+      "step": 6
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<script>
+    var intro = introJs();
+    intro.setOptions({
+        hints: [
+            {
+                "hint": "Documents in the same group are related to each other.",
+                "element": ".color1",
+                "hintPosition": "middle-right"
+            },
+            {
+                "hint": "Documents can be printed when opened.",
+                "element": "div.ehs-encounter-documents-container:nth-child(1) \u003e div:nth-child(1) \u003e div:nth-child(1)",
+                "hintPosition": "middle-right"
+            },
+            {
+                "hint": "Documents can be printed when opened.",
+                "element": "div.ehs-encounter-documents-container:nth-child(1) \u003e div:nth-child(1) \u003e div:nth-child(1) \u003e button:nth-child(3) \u003e div:nth-child(1)",
+                "hintPosition": "bottom-middle (IDK if this is valid)"
+            },
+            {
+                "hint": "Additional functionality includes downloading the document, sharing it with practioners, and more.",
+                "element": "div.ehs-encounter-documents-container:nth-child(1) \u003e div:nth-child(1) \u003e div:nth-child(1) \u003e button:nth-child(4)",
+                "hintPosition": "bottom-middle (IDK if this is valid)"
+            },
+            {
+                "hint": "You can also search for a specific document by typing in the search bar.",
+                "element": ".trigger-container",
+                "hintPosition": "middle-right"
+            },
+        ]
+    });
+    intro.addHints();
+</script>

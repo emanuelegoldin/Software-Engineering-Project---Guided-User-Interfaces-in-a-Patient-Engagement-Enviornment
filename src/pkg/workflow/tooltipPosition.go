@@ -1,4 +1,4 @@
-package enums
+package workflow
 
 type TooltipPosition string
 
