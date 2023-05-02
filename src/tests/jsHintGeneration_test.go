@@ -16,12 +16,11 @@ import (
 
 func TestJavaScriptGenerationForHint(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint := Hint.FromFile(path.Join(wd, "hints/physician-laboratory-hints.json"))
-	// Do something with the CustomWorkflow variable
-	// generate intro.js code for the workflow
+	hint := Hint.FromFile(path.Join(wd, "hints/patient-documents-hints.json"))
+
 	introJSCode := strings.TrimSpace(Hint.GenerateIntroJSCodeForHint(&hint, "en"))
 
-	comparisonBytes, err := os.ReadFile("GeneratedIntroJS/physician-laboratory-hints.html")
+	comparisonBytes, err := os.ReadFile("GeneratedIntroJS/patient-documents-hints.html")
 	if err != nil {
 		panic(err)
 	}
