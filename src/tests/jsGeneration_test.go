@@ -1,11 +1,12 @@
 package tests
 
 import (
-	workflow2 "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/workflow"
 	"os"
 	"path"
 	"strings"
 	"testing"
+
+	workflow2 "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/workflow"
 )
 
 func firstDifference(s1, s2 string) int {
@@ -34,7 +35,7 @@ func TestJavaScriptGeneration(t *testing.T) {
 	// generate intro.js code for the workflow
 	introJSCode := strings.TrimSpace(workflow.GenerateIntroJSCode("en"))
 
-	comparisonBytes, err := os.ReadFile("GeneratedIntroJS/physician-laboratory-hints.html")
+	comparisonBytes, err := os.ReadFile("GeneratedIntroJS/physician-overview-search-criteria.html")
 	if err != nil {
 		panic(err)
 	}
