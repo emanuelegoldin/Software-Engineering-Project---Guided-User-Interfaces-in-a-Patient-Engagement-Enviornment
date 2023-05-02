@@ -43,6 +43,8 @@ For instance:
       "Output": "<...> Using Mongosh:\t\t1.8.0\n\nFor mongosh info see: https://docs.mongodb.com/mongodb-shell/\n\ntest> 1\ntest> "  # test> 1 is the relevant part: it means the test passed
     },
     #...
+  ]
+  #...
 }
 ```
 

@@ -5,7 +5,7 @@ app_user = {
     pwd: 'app1234',
     roles: [{role: 'readWrite', db: 'development_db'}],
 }
-// TODO: add extra validator, e.g. type == workflow-guidance
+
 workflow_options = {
     validator: {
         $jsonSchema: {
@@ -41,6 +41,23 @@ workflow_options = {
                     bsonType: "string",
                     description: "brief description of the workflow"
                 },
+                labels:{
+                    bsonType: "object",
+                    properties: {
+                        next:{
+                            bsonType: "string",
+                            description: "next button label"
+                        },
+                        previous:{
+                            bsonType: "string",
+                            description: "previous button label"
+                        },
+                        done:{
+                            bsonType: "string",
+                            description: "done button label"
+                        }
+                    }
+                },
                 steps: {
                     bsonType: "array",
                     items: {
@@ -61,12 +78,12 @@ workflow_options = {
                                 description: "css selector of the element this step is for"
                             },
                             title:{
-                                bsonType: "string",
-                                description: "meaningful title for the step"
+                                bsonType: "objectId",
+                                description: "reference to title document"
                             },
                             description:{
-                                bsonType: "string",
-                                description: "description of what the user needs to do"
+                                bsonType: "objectId",
+                                description: "reference to description document"
                             },
                             position:{
                                 enum: ["left", "right", "top", "bottom"],
@@ -75,19 +92,6 @@ workflow_options = {
                             step:{
                                 bsonType: "int",
                                 description: "step position in the workflow"
-                            },
-                            labels:{
-                                bsonType: "object",
-                                properties: {
-                                    next:{
-                                        bsonType: "string",
-                                        description: "next button label"
-                                    },
-                                    previous:{
-                                        bsonType: "string",
-                                        description: "previous button label"
-                                    }
-                                }
                             }
                         }
                     },
@@ -124,8 +128,8 @@ hints_options = {
                     description: "element that triggers the hints"
                 },
                 description: {
-                    bsonType: "string",
-                    description: "brief description of the hints (as a whole)"
+                    bsonType: "objectId",
+                    description: "reference to description document"
                 },
                 hints: {
                     bsonType: "array",
@@ -167,11 +171,44 @@ hints_options = {
     }
 }
 print('Initialized options for collection hints #################################################################');
+
+multilanguage_validator = {
+    validator: {
+        $jsonSchema: {
+            bsonType: "object",
+            properties: {
+                languages:{
+                    bsonType: "array",
+                    items:{
+                        bsonType: "object",
+                        required: [
+                            "language",
+                            "content"
+                        ],
+                        properties: {
+                            language: {
+                                bsonType: "string",
+                                description: "language"
+                            },
+                            content: {
+                                bsonType: "string",
+                                description: "Actual content"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 // Development DB
 db = db.getSiblingDB("development_db");
 db.createUser(app_user);
 db.createCollection("workflows", workflow_options);
 db.createCollection("hints", hints_options);
+db.createCollection("titles", multilanguage_validator);
+db.createCollection("descriptions", multilanguage_validator);
 print('Initialized development_db #################################################################')
 
 // Production DB
@@ -179,6 +216,8 @@ db = db.getSiblingDB("production_db");
 db.createUser(app_user);
 db.createCollection("workflows", workflow_options);
 db.createCollection("hints", hints_options);
+db.createCollection("titles", multilanguage_validator);
+db.createCollection("descriptions", multilanguage_validator);
 print('Initialized production_db #################################################################')
 
 print('END #################################################################');

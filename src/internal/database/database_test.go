@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	. "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/database"
+	. "git.uibk.ac.at/c7031416/guided-ui-patient-portal/internal/database"
 )
 
 func TestConnection(t *testing.T) {
@@ -12,8 +12,16 @@ func TestConnection(t *testing.T) {
 	if err := c.Connect(); err != nil {
 		t.Errorf("Connection failed: %v", err)
 	}
-	err := c.Ping(context.TODO(), nil)
+	err := c.MongoClient.Ping(context.TODO(), nil)
 	if err != nil {
 		t.Errorf("Ping failed: %v", err)
 	}
+}
+
+func TestReadDocumentFromDb(t *testing.T) {
+
+}
+
+func TestStoreValidDocumentIntoDb(t *testing.T) {
+
 }
