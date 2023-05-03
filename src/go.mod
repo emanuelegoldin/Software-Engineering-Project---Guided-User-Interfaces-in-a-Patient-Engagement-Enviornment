@@ -1,4 +1,3 @@
-module git.uibk.ac.at/c7031416/guided-ui-patient-portal
-
+module src
 
 go 1.20

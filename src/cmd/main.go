@@ -6,8 +6,8 @@ import (
 	"log"
 	"net/http"
 
-	Hint "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/hint"
-	Workflow "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/workflow"
+	Hint "src/pkg/hint"
+	Workflow "src/pkg/workflow"
 )
 
 func main() {

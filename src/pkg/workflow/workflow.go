@@ -4,8 +4,8 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 	"os"
+	"src/pkg/structs"
 )
 
 // Workflow is a struct that contains the information from a user generated custom workflow.

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	Workflow "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/workflow"
+	Workflow "src/pkg/workflow"
 )
 
 func firstDifference(s1, s2 string) int {

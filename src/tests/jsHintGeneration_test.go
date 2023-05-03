@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	Hint "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/hint"
+	Hint "src/pkg/hint"
 )
 
 func TestJavaScriptGenerationForHint(t *testing.T) {
