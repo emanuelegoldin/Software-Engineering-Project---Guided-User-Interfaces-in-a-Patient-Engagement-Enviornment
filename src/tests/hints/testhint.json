@@ -1,7 +1,10 @@
 {
+  "id": {
+    "page-location": "/group/patient-portal/health-record",
+    "start-element-click": "on-load"
+  },
     "hints": [
         {
-            "page-location": "/path/to/page1",
             "element-selector": "#test1",
             "title": {
                 "en": "This field denotes a group of documents.",
@@ -15,7 +18,6 @@
             "step": 1
         },
         {
-            "page-location": "/path/to/page2",
             "element-selector": "#test2",
             "title": {
                 "en": "This field denotes a group of documents.",
@@ -29,7 +31,6 @@
             "step": 2
         },
         {
-            "page-location": "/path/to/page2",
             "element-selector": "#test3",
             "title": {
                 "en": "This field denotes a group of documents.",

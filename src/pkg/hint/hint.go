@@ -6,7 +6,8 @@ import (
 )
 
 type Hint struct {
-	Hints []HintElement
+	Hints  []HintElement
+	HintId HintId `json:"id"`
 }
 
 func FromFile(filePath string) Hint {

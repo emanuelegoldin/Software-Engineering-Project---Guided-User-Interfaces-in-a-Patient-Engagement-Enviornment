@@ -41,7 +41,6 @@ func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []IntroJSH
 }
 
 func loadIntroJSGenerationHintTemplate() (*template.Template, error) {
-	// TODO: Make this path relative to the main.go file
 	tmpl, err := template.ParseFiles("../resources/templates/introjs-hint.tmpl")
 	if err != nil {
 		panic(err)
@@ -59,18 +58,36 @@ func generateIntroJsHints(Hint *Hint, languageCode string) ([]IntroJSHint, error
 		return nil, errors.New("no hint in list")
 	}
 
+	if Hint.HintId.PageLocation == "" {
+		return nil, errors.New("the page location of the hint should not be null")
+	}
 	// Create a slice to hold the intro.js steps
 	var introJSHints []IntroJSHint
 
 	// Convert each workflow step to an intro.js step
 	for _, hint := range Hint.Hints {
+
+		err := validateHint(&hint)
+		if err != nil {
+			return nil, err
+		}
+
 		introJSHint := IntroJSHint{
 			Element:  hint.ElementSelector,
 			Position: hint.Position,
 			Hint:     hint.Description[languageCode],
 		}
-
 		introJSHints = append(introJSHints, introJSHint)
 	}
 	return introJSHints, nil
+}
+
+func validateHint(HintElement *HintElement) error {
+	if HintElement.Title == nil {
+		return errors.New("the map of titles of the hint should not be null")
+	}
+	if HintElement.ElementSelector == "" {
+		return errors.New("the element selector of the hint should not be null")
+	}
+	return nil
 }

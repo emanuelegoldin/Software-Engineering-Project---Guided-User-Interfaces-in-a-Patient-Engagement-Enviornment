@@ -79,3 +79,55 @@ func TestJavaScriptGeneratedCodeForEmptyHintList(t *testing.T) {
 		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
 	}
 }
+
+func TestJavaScriptGeneratedCodeForEmptyPageLocation(t *testing.T) {
+	wd, _ := os.Getwd()
+	hint := Hint.FromFile(path.Join(wd, "hints/empty-page-location.json"))
+
+	introJsCode, err := Hint.GenerateIntroJSCodeForHint(&hint, "en")
+	if introJsCode != "" {
+		t.Errorf("empty page location not handled properly")
+	}
+	expectedError := "The page location of the hint should not be null"
+	if err.Error() != expectedError {
+		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
+	}
+}
+
+func TestJavaScriptGeneratedCodeForEmptyTitle(t *testing.T) {
+	wd, _ := os.Getwd()
+	hint := Hint.FromFile(path.Join(wd, "hints/empty-titles.json"))
+
+	introJsCode, err := Hint.GenerateIntroJSCodeForHint(&hint, "en")
+	if introJsCode != "" {
+		t.Errorf("empty titles not handled properly")
+	}
+	expectedError := "The map of titles of the hint should not be null"
+	if err.Error() != expectedError {
+		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
+	}
+}
+
+func TestJavaScriptGeneratedCodeForEmptyElementSelector(t *testing.T) {
+	wd, _ := os.Getwd()
+	hint := Hint.FromFile(path.Join(wd, "hints/empty-element-selector.json"))
+
+	introJsCode, err := Hint.GenerateIntroJSCodeForHint(&hint, "en")
+	if introJsCode != "" {
+		t.Errorf("empty element selector not handled properly")
+	}
+	expectedError := "The element selector of the hint should not be null"
+	if err.Error() != expectedError {
+		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
+	}
+}
+
+func TestJavaScriptGeneratedCodeForHintWithInvalidLanguage(t *testing.T) {
+	wd, _ := os.Getwd()
+	hint := Hint.FromFile(path.Join(wd, "hints/invalid-language-code.json"))
+
+	introJsCode, _ := Hint.GenerateIntroJSCodeForHint(&hint, "someInvalidLanguageCodee")
+	if introJsCode == "" {
+		t.Errorf("invalid language code not handled properly")
+	}
+}
