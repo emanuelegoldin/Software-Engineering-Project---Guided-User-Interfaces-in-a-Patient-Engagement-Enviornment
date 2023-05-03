@@ -7,13 +7,17 @@ import (
 	Workflow "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/workflow"
 )
 
-type Step = Workflow.Step
-
 func main() {
 	// generate intro.js code for the workflow
 	fmt.Println("*********** WORKFLOW ***********")
-	workflow := Workflow.FromFile("../tests/workflows/physician-overview-search-criteria.json")
-	introJSCode := workflow.GenerateIntroJSCode("en")
+	workflow, err := Workflow.FromFile("../tests/workflows/physician-overview-search-criteria.json")
+	if err != nil {
+		panic(err)
+	}
+	introJSCode, err := workflow.GenerateIntroJSCode("en")
+	if err != nil {
+		panic(err)
+	}
 	fmt.Println(introJSCode)
 
 	// generate intro.js code for the hint

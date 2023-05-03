@@ -2,16 +2,15 @@ package workflow
 
 import (
 	"bytes"
+	"errors"
 	"html/template"
 )
 
-func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow IntroJSWorkflow) bytes.Buffer {
+func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow IntroJSWorkflow) (bytes.Buffer, error) {
 	var jsCode bytes.Buffer
 	err := tmpl.Execute(&jsCode, introJsWorkflow)
-	if err != nil {
-		panic(err)
-	}
-	return jsCode
+
+	return jsCode, err
 }
 
 func loadIntroJSGenerationTemplate() (*template.Template, error) {
@@ -36,9 +35,17 @@ func generateInternalIntroJSWorkflowRepresentation(workflow *Workflow, introJSSt
 	return introJsWorkflow
 }
 
-func getIntroJSStepsFromWorkflow(workflow *Workflow, languageCode string) []IntroJSStep {
+func getIntroJSStepsFromWorkflow(workflow *Workflow, languageCode string) ([]IntroJSStep, error) {
 	// Create a slice to hold the intro.js steps
 	var introJSSteps []IntroJSStep
+
+	if workflow == nil {
+		return introJSSteps, errors.New("the workflow is nil")
+	}
+
+	if len(workflow.Steps) == 0 {
+		return introJSSteps, errors.New("no steps in given workflow")
+	}
 
 	for _, step := range workflow.Steps {
 		introJSStep := IntroJSStep{
@@ -50,5 +57,5 @@ func getIntroJSStepsFromWorkflow(workflow *Workflow, languageCode string) []Intr
 		}
 		introJSSteps = append(introJSSteps, introJSStep)
 	}
-	return introJSSteps
+	return introJSSteps, nil
 }
