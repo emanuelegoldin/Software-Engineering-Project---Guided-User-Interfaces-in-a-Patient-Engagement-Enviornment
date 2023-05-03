@@ -12,7 +12,7 @@ test:
     - go mod download
     - gotestsum --junitfile ../report.xml --format testname
     - go test -coverprofile=../coverage.cov  ./... -coverpkg=./...
-    - go test -json ./... > ../report.json
+    - go test -coverpkg=./... -json ./... > ../report.json
   artifacts:
     when: always
     paths:
