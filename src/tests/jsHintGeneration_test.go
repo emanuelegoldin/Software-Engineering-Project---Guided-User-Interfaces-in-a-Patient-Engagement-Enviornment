@@ -88,7 +88,7 @@ func TestJavaScriptGeneratedCodeForEmptyPageLocation(t *testing.T) {
 	if introJsCode != "" {
 		t.Errorf("empty page location not handled properly")
 	}
-	expectedError := "The page location of the hint should not be null"
+	expectedError := "the page location of the hint should not be null"
 	if err.Error() != expectedError {
 		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
 	}
@@ -102,7 +102,7 @@ func TestJavaScriptGeneratedCodeForEmptyTitle(t *testing.T) {
 	if introJsCode != "" {
 		t.Errorf("empty titles not handled properly")
 	}
-	expectedError := "The map of titles of the hint should not be null"
+	expectedError := "the map of titles of the hint should not be null"
 	if err.Error() != expectedError {
 		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
 	}
@@ -116,7 +116,7 @@ func TestJavaScriptGeneratedCodeForEmptyElementSelector(t *testing.T) {
 	if introJsCode != "" {
 		t.Errorf("empty element selector not handled properly")
 	}
-	expectedError := "The element selector of the hint should not be null"
+	expectedError := "the element selector of the hint should not be null"
 	if err.Error() != expectedError {
 		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
 	}
