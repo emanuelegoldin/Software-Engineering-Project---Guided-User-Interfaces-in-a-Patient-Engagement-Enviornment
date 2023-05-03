@@ -71,6 +71,20 @@ func FromJson(content string) (Workflow, error) {
 }
 
 func checkRequiredFields(workflow Workflow) error {
+	err2 := checkRequiredFieldsInJsonRoot(workflow)
+	if err2 != nil {
+		return err2
+	}
+
+	err := checkWorkflowSteps(workflow)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func checkRequiredFieldsInJsonRoot(workflow Workflow) error {
 	// check that the workflow contains all required fields
 	if workflow.WorkflowId.PageLocation == "" || workflow.WorkflowId.StartElementClick == "" {
 		return fmt.Errorf("malformed workflow: workflow is missing information in field 'id'")
@@ -94,6 +108,32 @@ func checkRequiredFields(workflow Workflow) error {
 
 	if workflow.Labels.NextLabel == "" || workflow.Labels.PrevLabel == "" || workflow.Labels.DoneLabel == "" {
 		return fmt.Errorf("malformed workflow: workflow is missing information in field 'labels'")
+	}
+	return nil
+}
+
+func checkWorkflowSteps(workflow Workflow) error {
+	// for step in workflow steps
+	for _, step := range workflow.Steps {
+		if step.Title == nil || len(step.Title) == 0 {
+			return fmt.Errorf("malformed workflow: workflow is missing information in field 'title'")
+		}
+
+		if step.Description == nil || len(step.Description) == 0 {
+			return fmt.Errorf("malformed workflow: workflow is missing information in field 'description'")
+		}
+
+		if step.ElementSelector == "" {
+			return fmt.Errorf("malformed workflow: workflow is missing information in field 'elementSelector'")
+		}
+
+		if step.Position == "" {
+			return fmt.Errorf("malformed workflow: workflow is missing information in field 'position'")
+		}
+
+		if step.Step == 0 {
+			return fmt.Errorf("malformed workflow: workflow is missing information in field 'step'")
+		}
 	}
 	return nil
 }

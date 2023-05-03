@@ -34,6 +34,7 @@ func TestJavaScriptGeneration(t *testing.T) {
 
 	if err != nil {
 		t.Errorf("Error while parsing json: %s", err)
+		panic(err)
 	}
 
 	// Do something with the CustomWorkflow variable
@@ -143,5 +144,16 @@ func TestJavaScriptGeneratedCodeForGarbageInputWorkflow(t *testing.T) {
 
 	if err == nil {
 		t.Error("Error expected!", err.Error())
+	}
+}
+
+// Malformed root element (garbage input)
+func TestJavaScriptGeneratedCodeForMissingStepTitleWorkflow(t *testing.T) {
+	wd, _ := os.Getwd()
+	_, err := Workflow.FromFile(path.Join(wd, "workflows/empty-titles-workflow.json"))
+
+	expectedError := "malformed workflow: workflow is missing information in field 'title'"
+	if err.Error() != expectedError {
+		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
 	}
 }
