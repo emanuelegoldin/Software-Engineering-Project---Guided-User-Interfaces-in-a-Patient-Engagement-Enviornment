@@ -6,6 +6,24 @@ app_user = {
     roles: [{role: 'readWrite', db: 'development_db'}],
 }
 
+custom_id = {
+    bsonType: "object",
+    required: [
+        "pageLocation",
+        "startElement"
+    ],
+    properties: {
+        pageLocation: {
+            bsonType: "string",
+            description: "page the workflow is for"
+        },
+        startElement: {
+            bsonType: "string",
+            description: "start element for the workflow"
+        }
+    }
+}
+
 workflow_options = {
     validator: {
         $jsonSchema: {
@@ -17,19 +35,7 @@ workflow_options = {
                 "steps"
             ],
             properties: {
-                id: {
-                    bsonType: "object",
-                    properties: {
-                        pageLocation: {
-                            bsonType: "string",
-                            description: "page the workflow is for"
-                        },
-                        startElement: {
-                            bsonType: "string",
-                            description: "start element for the workflow"
-                        }
-                    }
-                },
+                id: custom_id,
                 itemType: {
                     enum: ["workflow-guidance"]
                 },
@@ -70,7 +76,7 @@ workflow_options = {
                         ],
                         properties: {
                             onChange: {
-                                bsonType: "javascript",
+                                bsonType: "string",
                                 description: "javascript function called when the element changes"
                             },
                             elementSelector: {
@@ -110,26 +116,18 @@ hints_options = {
             bsonType: "object",
             required: [
                 "itemType",
-                "pageLocation",
-                "startElementClick",
+                "id",
                 "description",
                 "hints"
             ],
             properties: {
+                id: custom_id,
                 itemType: {
                     enum: ["hints"]
                 },
-                pageLocation: {
-                    bsonType: "string",
-                    description: "page the hints are for"
-                },
-                startElementClick: {
-                    bsonType: "string",
-                    description: "element that triggers the hints"
-                },
                 description: {
-                    bsonType: "objectId",
-                    description: "reference to description document"
+                    bsonType: "string",
+                    description: "description of the hints as a whole"
                 },
                 hints: {
                     bsonType: "array",
@@ -148,12 +146,12 @@ hints_options = {
                                 description: "css selector of the element this hint is for"
                             },
                             title:{
-                                bsonType: "string",
-                                description: "meaningful title for the hint"
+                                bsonType: "objectId",
+                                description: "reference to the title for the hint"
                             },
                             description:{
-                                bsonType: "string",
-                                description: "description of this specific hint"
+                                bsonType: "objectId",
+                                description: "reference to the description of this specific hint"
                             },
                             position:{
                                 enum: ["left", "right", "top", "bottom"],

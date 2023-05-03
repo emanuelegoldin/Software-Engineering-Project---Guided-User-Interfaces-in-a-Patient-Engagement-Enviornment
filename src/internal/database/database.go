@@ -6,8 +6,6 @@ import (
 	"os"
 	"time"
 
-	"go.mongodb.org/mongo-driver/bson"
-	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 
@@ -23,54 +21,6 @@ type (
 			Workflows *mongo.Collection
 			Hints     *mongo.Collection
 		}
-	}
-
-	LanguageMap struct {
-		Lang    string `bson:"lang"`
-		Content string `bson:"content"`
-	}
-
-	Title       []LanguageMap
-	Description []LanguageMap
-
-	ID struct {
-		PageLocation string `bson:"pageLocation"`
-		StartElement string `bson:"startElement"`
-	}
-
-	WorkflowDocument struct {
-		MongoID     primitive.ObjectID `bson:"_id"`
-		WorkflowID  ID                 `bson:"id"`
-		ItemType    string             `bson:"itemType"`
-		Name        string             `bson:"name"`
-		Description Description        `bson:"description"`
-		Labels      struct {
-			Next     string `bson:"next"`
-			Previous string `bson:"previous"`
-			Done     string `bson:"done"`
-		} `bson:"labels"`
-		Steps []struct {
-			Step            int64  `bson:"step"`
-			ElementSelector string `bson:"elementSelector"`
-			Title           Title  `bson:"title"`
-			Description     string `bson:"description"`
-			Position        string `bson:"position"`
-		} `bson:"steps"`
-	}
-
-	HintDoc struct {
-		ElementSelector string `bson:"elementSelector"`
-		Title           Title  `bson:"title"`
-		Description     string `bson:"description"`
-		Position        string `bson:"position"`
-	}
-
-	HintsDocument struct {
-		MongoID     primitive.ObjectID `bson:"_id"`
-		HintID      ID                 `bson:"id"`
-		Type        string             `bson:"type"`
-		Description Description        `bson:"description"`
-		Hints       []HintDoc          `bson:"hints"`
 	}
 )
 
@@ -109,14 +59,13 @@ func NewClient() *Client {
 
 func (c *Client) LoadWorkflow(pageLocation string, startElement string) (workflow WorkflowDocument, err error) {
 	ctx, _ := context.WithTimeout(context.Background(), 10*time.Second)
-	filter := bson.D{{Key: "pageLocation", Value: pageLocation}, {Key: "startElement", Value: startElement}}
-	cursor, err := c.Collections.Workflows.Find(ctx, filter)
+	aggCursor, err := c.Collections.Workflows.Aggregate(ctx, searchWorkflowPipeline(pageLocation, startElement))
 	if err != nil {
 		return
 	}
-	defer cursor.Close(ctx)
-	for cursor.Next(ctx) {
-		err = cursor.Decode(&workflow)
+	defer aggCursor.Close(ctx)
+	for aggCursor.Next(ctx) {
+		err = aggCursor.Decode(&workflow)
 		if err != nil {
 			return
 		}
@@ -126,9 +75,7 @@ func (c *Client) LoadWorkflow(pageLocation string, startElement string) (workflo
 
 func (c *Client) LoadHints(pageLocation string, startElement string) (hints HintsDocument, err error) {
 	ctx, _ := context.WithTimeout(context.Background(), 10*time.Second)
-	filter := bson.D{{Key: "pageLocation", Value: pageLocation}, {Key: "startElement", Value: startElement}}
-	opts := options.Find().SetProjection(bson.D{{Key: "itemType", Value: 0}})
-	cursor, err := c.Collections.Hints.Find(ctx, filter, opts)
+	cursor, err := c.Collections.Hints.Aggregate(ctx, searchHintPipeline(pageLocation, startElement))
 	if err != nil {
 		return
 	}
@@ -139,6 +86,7 @@ func (c *Client) LoadHints(pageLocation string, startElement string) (hints Hint
 			return
 		}
 	}
+	fmt.Println(hints)
 	return
 }
 
