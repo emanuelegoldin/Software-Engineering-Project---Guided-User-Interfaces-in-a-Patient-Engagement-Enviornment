@@ -1,0 +1,47 @@
+{
+  "id": {
+    "page-location": "/group/patient-portal/health-record",
+    "start-element-click": "on-load"
+  },
+    "hints": [
+        {
+            "element-selector": "#test1",
+            "title": {
+                "en": "This field denotes a group of documents.",
+                "it": "Questo campo indica un gruppo di documenti."
+              },
+            "description": {
+                "en": "This field denotes a group of documents.",
+                "it": "Questo campo indica un gruppo di documenti."
+              },
+            "position": "bottom_left",
+            "step": 1
+        },
+        {
+            "element-selector": "#test2",
+            "title": {
+                "en": "This field denotes a group of documents.",
+                "it": "Questo campo indica un gruppo di documenti."
+              },
+            "description": {
+                "en": "This field denotes a group of documents.",
+                "it": "Questo campo indica un gruppo di documenti."
+              },
+            "position": "bottom_left",
+            "step": 2
+        },
+        {
+            "element-selector": "#test3",
+            "title": {
+                "en": "This field denotes a group of documents.",
+                "it": "Questo campo indica un gruppo di documenti."
+              },
+            "description": {
+                "en": "This field denotes a group of documents.",
+                "it": "Questo campo indica un gruppo di documenti."
+              },
+            "position": "top_left",
+            "step": 3
+        }
+    ]
+}
