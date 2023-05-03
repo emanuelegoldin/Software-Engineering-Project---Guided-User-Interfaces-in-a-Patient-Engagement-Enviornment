@@ -11,12 +11,12 @@ test:
     - echo "Installing dependencies..."
     - go mod download
     - gotestsum --junitfile ../report.xml --format testname
-    - go test -coverprofile=../coverage.cov  ./... -coverpkg=./...
+    - go test -coverprofile=../coverage.out  ./... -coverpkg=./...
     - go test -coverpkg=./... -json ./... > ../report.json
   artifacts:
     when: always
     paths:
-      - coverage.cov
+      - coverage.out
       - report.json
       - report.xml
     expire_in: 1 week
@@ -36,7 +36,7 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - sonar-scanner -Dsonar.go.coverage.reportPaths=coverage.cov -Dsonar.go.tests.reportPaths=report.json -Dsonar.scm.forceReloadAll=true
+    - sonar-scanner
   dependencies:
     - test
   allow_failure: true
