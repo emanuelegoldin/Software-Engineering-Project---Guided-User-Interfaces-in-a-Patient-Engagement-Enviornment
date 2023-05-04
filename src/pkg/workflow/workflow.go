@@ -1,10 +1,8 @@
 package workflow
 
 import (
-	"encoding/json"
-	"os"
-
 	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
+	load "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/utils"
 )
 
 // Workflow is a struct that contains the information from a user generated custom workflow.
@@ -30,18 +28,5 @@ func (workflow Workflow) GenerateIntroJSCode(languageCode string) string {
 }
 
 func FromFile(filePath string) Workflow {
-	jsonBytes, err := os.ReadFile(filePath)
-	if err != nil {
-		panic(err)
-	}
-	return FromJson(string(jsonBytes))
-}
-
-func FromJson(content string) Workflow {
-	var workflow Workflow
-	err := json.Unmarshal([]byte(content), &workflow)
-	if err != nil {
-		panic(err)
-	}
-	return workflow
+	return load.FromFile[Workflow](filePath)
 }

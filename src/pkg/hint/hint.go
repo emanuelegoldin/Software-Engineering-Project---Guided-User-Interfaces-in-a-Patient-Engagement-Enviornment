@@ -1,8 +1,7 @@
 package hint
 
 import (
-	"encoding/json"
-	"os"
+	load "git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/utils"
 )
 
 type Hint struct {
@@ -14,18 +13,5 @@ type Hint struct {
 }
 
 func FromFile(filePath string) Hint {
-	jsonBytes, err := os.ReadFile(filePath)
-	if err != nil {
-		panic(err)
-	}
-	return FromJson(string(jsonBytes))
-}
-
-func FromJson(content string) Hint {
-	var hint Hint
-	err := json.Unmarshal([]byte(content), &hint)
-	if err != nil {
-		panic(err)
-	}
-	return hint
+	return load.FromFile[Hint](filePath)
 }
