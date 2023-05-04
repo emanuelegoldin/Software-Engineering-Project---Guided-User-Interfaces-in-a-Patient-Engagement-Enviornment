@@ -6,6 +6,10 @@ import (
 )
 
 type Hint struct {
+	HintId struct {
+		PageLocation      string `json:"page-location"`
+		StartElementClick string `json:"start-element-click"`
+	} `json:"id"`
 	Hints []HintElement
 }
 
