@@ -2,17 +2,18 @@ package workflow
 
 import (
 	"encoding/json"
-	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 	"os"
+
+	"git.uibk.ac.at/c7031416/guided-ui-patient-portal/pkg/structs"
 )
 
 // Workflow is a struct that contains the information from a user generated custom workflow.
 type Workflow struct {
-	WorkflowId  WorkflowId        `json:"workflow-id"`
-	Name        string            `json:"name"`
-	Description map[string]string `json:"description"`
-	Steps       []Step            `json:"steps"`
-	Labels      structs.Labels    `json:"labels"`
+	WorkflowId  WorkflowId     `json:"id"`
+	Name        string         `json:"workflow-name"`
+	Description string         `json:"workflow-description"`
+	Steps       []Step         `json:"steps"`
+	Labels      structs.Labels `json:"labels"`
 }
 
 func (workflow Workflow) GenerateIntroJSCode(languageCode string) string {
