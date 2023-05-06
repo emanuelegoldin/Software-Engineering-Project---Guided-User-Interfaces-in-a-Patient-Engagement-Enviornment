@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 
+	"src/pkg/apis"
 	Hint "src/pkg/hint"
 	Workflow "src/pkg/workflow"
 )
@@ -32,13 +33,21 @@ func main() {
 	}
 	fmt.Println(introJSHint)
 
-	startServer := false
+	startServer := true
 
 	if startServer {
 		http.HandleFunc("/hello", helloHandler)
 		http.HandleFunc("/generateWorkflow", generateWorkflow)
+
+		addEndpoints()
+
 		log.Fatal(http.ListenAndServe(":8080", nil))
 	}
+}
+
+func addEndpoints() {
+	apis.AddHintEndpoints()
+	apis.AddWorkflowEndpoints()
 }
 
 func helloHandler(w http.ResponseWriter, r *http.Request) {
