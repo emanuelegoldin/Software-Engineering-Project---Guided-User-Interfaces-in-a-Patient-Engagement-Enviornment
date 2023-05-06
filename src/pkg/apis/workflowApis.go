@@ -21,7 +21,12 @@ func AddWorkflowEndpoints() {
 
 func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
 
-	workflows := make([]Workflow.Workflow, 0)
+	workflows, err := Workflow.GetAllWorkflows()
+
+	if err != nil {
+		http.Error(w, "Error: could not retrieve information from database: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
 
 	// Convert the workflows to a JSON string
 	jsonData, err := json.Marshal(workflows)

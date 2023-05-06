@@ -21,7 +21,12 @@ func AddHintEndpoints() {
 
 func getAllHints(w http.ResponseWriter, r *http.Request) {
 
-	hints := make([]Hint.Hint, 0)
+	hints, err := Hint.GetAllHints()
+
+	if err != nil {
+		http.Error(w, "Error: could not retrieve information from database: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
 
 	// Convert the hints to a JSON string
 	jsonData, err := json.Marshal(hints)
