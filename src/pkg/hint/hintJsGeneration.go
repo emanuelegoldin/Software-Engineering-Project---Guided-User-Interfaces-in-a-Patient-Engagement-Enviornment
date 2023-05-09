@@ -3,6 +3,7 @@ package hint
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"html/template"
 )
 
@@ -15,16 +16,19 @@ func GenerateHintFromJson(content string) Hint {
 	return hint
 }
 
-func GenerateIntroJSCodeForHint(Hint *Hint, languageCode string) string {
+func GenerateIntroJSCodeForHint(Hint *Hint, languageCode string) (string, error) {
 
-	introJSHints := generateIntroJsHints(Hint, languageCode)
+	introJSHints, err := generateIntroJsHints(Hint, languageCode)
 
-	// Generate the JavaScript code for intro.js
-	tmpl, _ := loadIntroJSGenerationHintTemplate()
+	if err == nil {
+		// Generate the JavaScript code for intro.js
+		tmpl, _ := loadIntroJSGenerationHintTemplate()
 
-	jsCode := executeIntroJSHintTemplate(tmpl, introJSHints)
+		jsCode := executeIntroJSHintTemplate(tmpl, introJSHints)
 
-	return jsCode.String()
+		return jsCode.String(), nil
+	}
+	return "", err
 }
 
 func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []IntroJSHint) bytes.Buffer {
@@ -37,7 +41,6 @@ func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []IntroJSH
 }
 
 func loadIntroJSGenerationHintTemplate() (*template.Template, error) {
-	// TODO: Make this path relative to the main.go file
 	tmpl, err := template.ParseFiles("../resources/templates/introjs-hint.tmpl")
 	if err != nil {
 		panic(err)
@@ -45,19 +48,46 @@ func loadIntroJSGenerationHintTemplate() (*template.Template, error) {
 	return tmpl, err
 }
 
-func generateIntroJsHints(Hint *Hint, languageCode string) []IntroJSHint {
+func generateIntroJsHints(Hint *Hint, languageCode string) ([]IntroJSHint, error) {
+
+	if Hint == nil {
+		return nil, errors.New("the hint is nil")
+	}
+
+	if len(Hint.Hints) == 0 {
+		return nil, errors.New("no hint in list")
+	}
+
+	if Hint.HintId.PageLocation == "" {
+		return nil, errors.New("the page location of the hint should not be null")
+	}
 	// Create a slice to hold the intro.js steps
 	var introJSHints []IntroJSHint
 
 	// Convert each workflow step to an intro.js step
 	for _, hint := range Hint.Hints {
+
+		err := validateHint(&hint)
+		if err != nil {
+			return nil, err
+		}
+
 		introJSHint := IntroJSHint{
 			Element:  hint.ElementSelector,
 			Position: hint.Position,
 			Hint:     hint.Description[languageCode],
 		}
-
 		introJSHints = append(introJSHints, introJSHint)
 	}
-	return introJSHints
+	return introJSHints, nil
+}
+
+func validateHint(HintElement *HintElement) error {
+	if HintElement.Title == nil {
+		return errors.New("the map of titles of the hint should not be null")
+	}
+	if HintElement.ElementSelector == "" {
+		return errors.New("the element selector of the hint should not be null")
+	}
+	return nil
 }

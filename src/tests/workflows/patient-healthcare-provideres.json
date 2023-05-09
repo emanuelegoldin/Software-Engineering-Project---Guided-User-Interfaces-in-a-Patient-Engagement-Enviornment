@@ -4,9 +4,11 @@
     "page-location": "group/patient-portal/providers",
     "start-element-click": "on-load"
   },
-  "item-type": "workflow-guidance",
-  "workflow-name": "Healthcare Providers",
-  "workflow-description": "Guide users through the search for healthcare providers",
+  "type": "workflow-guidance",
+  "name": "Healthcare Providers",
+  "description": {
+    "en": "Guide users through the search for healthcare providers"
+  },
   "labels": {
     "next": ">",
     "prev": "<",
@@ -14,7 +16,6 @@
   },
   "steps": [
     {
-      "on-change": "",
       "element-selector": "#ext-modern-element-533",
       "title": {
         "en": "Search for a provider by name"
@@ -26,7 +27,6 @@
       "step": 1
     },
     {
-      "on-change": "",
       "element-selector": "#ext-modern-element-669",
       "title": {
         "en": "Individual provider"
@@ -38,7 +38,6 @@
       "step": 2
     },
     {
-      "on-change": "",
       "element-selector": "#ext-modern-element-673",
       "title": {
         "en": "Organizations only"
@@ -50,7 +49,6 @@
       "step": 3
     },
     {
-      "on-change": "",
       "element-selector": "#ext-modern-element-588",
       "title": {
         "en": "Advanced settings"
@@ -62,7 +60,6 @@
       "step": 4
     },
     {
-      "on-change": "",
       "element-selector": "#ext-modern-element-543",
       "title": {
         "en": "Address"
@@ -74,7 +71,6 @@
       "step": 5
     },
     {
-      "on-change": "",
       "element-selector": "#ext-modern-element-549",
       "title": {
         "en": "Definition of type"
