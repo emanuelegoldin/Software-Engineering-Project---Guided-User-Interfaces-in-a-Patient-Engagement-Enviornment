@@ -1,0 +1,53 @@
+{
+  "_id": {
+    "$oid": "645207a60ad61b62073b1e33"
+  },
+  "id": {
+    "pageLocation": "/group/patient-portal/health-record",
+    "startElement": "#guidanceStart"
+  },
+  "itemType": "workflow-guidance",
+  "name": {
+    "en": "Workflow's name",
+    "it": "Nome della guida"
+  },
+  "description": {
+    "en": "Description of workflow",
+    "it": "Descrizione della guida"
+  },
+  "labels": {
+    "next": ">",
+    "previous": "<",
+    "done": "done"
+  },
+  "steps": [
+    {
+      "onChange": "alert('ehi')",
+      "elementSelector": ".duv.element",
+      "title": {
+        "en": "Title of Step 1",
+        "it": "Titolo del primo step"
+      },
+      "description": {
+        "en": "Description of Step 1",
+        "it": "Descrizione del primo step"
+      },
+      "position": "right",
+      "step": 1
+    },
+    {
+      "onChange": "alert('ehi')",
+      "elementSelector": ".duv.element",
+      "title": {
+        "en": "Title of Step 2",
+        "it": "Titolo del secondo step"
+      },
+      "description": {
+        "en": "Description of Step 2",
+        "it": "Descrizione del secondo step"
+      },
+      "position": "right",
+      "step": 2
+    }
+  ]
+}

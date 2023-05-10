@@ -1,0 +1,23 @@
+{
+    "_id": "64520d650ad61b62073b1e48",
+    "id": {
+      "page-location": "location",
+      "start-element-click": "start-element"
+    },
+    "hints-description": {
+      "en": "Hints description"
+    },
+    "type": "hints",
+    "hints": [
+      {
+        "element-selector": "selectro",
+        "title": {
+          "en": "First hint"
+        },
+        "description": {
+          "en":"First hint description"
+        },
+        "position": "top-left"
+      }
+    ]
+  }
