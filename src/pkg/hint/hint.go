@@ -19,6 +19,10 @@ func FromFile(filePath string) (Hint, error) {
 	return load.FromFile[Hint](filePath)
 }
 
+func FromJson(content []byte) (Hint, error) {
+	return load.FromJson[Hint](content)
+}
+
 func (h Hint) CheckRequiredFields() error {
 	var missingFields []string
 	if h.HintId.PageLocation == "" {

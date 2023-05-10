@@ -46,6 +46,10 @@ func FromFile(filePath string) (Workflow, error) {
 	return load.FromFile[Workflow](filePath)
 }
 
+func FromJson(content []byte) (Workflow, error) {
+	return load.FromJson[Workflow](content)
+}
+
 func (w Workflow) CheckRequiredFields() error {
 	err2 := checkRequiredFieldsInJsonRoot(w)
 	if err2 != nil {
