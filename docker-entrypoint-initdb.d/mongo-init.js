@@ -6,6 +6,13 @@ app_user = {
     roles: [{role: 'readWrite', db: 'development_db'}],
 }
 
+multilanguage_map_items = {
+    bsonType: 'object',
+    additionalProperties: {
+        bsonType: 'string'
+    }
+}
+
 custom_id = {
     bsonType: "object",
     required: [
@@ -24,6 +31,28 @@ custom_id = {
     }
 }
 
+workflow_positions = [
+    "top",
+	"left",
+	"right",
+	"bottom",
+	"bottom-left-aligned",
+	"bottom-middle-aligned",
+	"bottom-right-aligned",
+]
+
+hint_positions = [
+    "top-middle",
+	"top-left",
+	"top-right",
+	"bottom-middle",
+	"bottom-left",
+	"bottom-right",
+	"middle-middle",
+	"middle-left",
+	"middle-right"
+]
+
 workflow_options = {
     validator: {
         $jsonSchema: {
@@ -39,14 +68,8 @@ workflow_options = {
                 itemType: {
                     enum: ["workflow-guidance"]
                 },
-                name: {
-                    bsonType: "string",
-                    description: "workflow name"
-                },
-                description: {
-                    bsonType: "string",
-                    description: "brief description of the workflow"
-                },
+                name: multilanguage_map_items,
+                description: multilanguage_map_items,
                 labels:{
                     bsonType: "object",
                     properties: {
@@ -83,16 +106,10 @@ workflow_options = {
                                 bsonType: "string",
                                 description: "css selector of the element this step is for"
                             },
-                            title:{
-                                bsonType: "objectId",
-                                description: "reference to title document"
-                            },
-                            description:{
-                                bsonType: "objectId",
-                                description: "reference to description document"
-                            },
+                            title:multilanguage_map_items,
+                            description:multilanguage_map_items,
                             position:{
-                                enum: ["left", "right", "top", "bottom"],
+                                enum: workflow_positions,
                                 description: "where to show the guidance relative to the selected element"
                             },
                             step:{
@@ -125,10 +142,7 @@ hints_options = {
                 itemType: {
                     enum: ["hints"]
                 },
-                description: {
-                    bsonType: "string",
-                    description: "description of the hints as a whole"
-                },
+                description: multilanguage_map_items,
                 hints: {
                     bsonType: "array",
                     items: {
@@ -137,29 +151,18 @@ hints_options = {
                             "elementSelector",
                             "title",
                             "description",
-                            "position",
-                            "step"
+                            "position"
                         ],
                         properties: {
                             elementSelector: {
                                 bsonType: "string",
                                 description: "css selector of the element this hint is for"
                             },
-                            title:{
-                                bsonType: "objectId",
-                                description: "reference to the title for the hint"
-                            },
-                            description:{
-                                bsonType: "objectId",
-                                description: "reference to the description of this specific hint"
-                            },
+                            title: multilanguage_map_items,
+                            description: multilanguage_map_items,
                             position:{
-                                enum: ["left", "right", "top", "bottom"],
+                                enum: hint_positions,
                                 description: "where to show the hint relative to the selected element"
-                            },
-                            step:{
-                                bsonType: "int",
-                                description: "hint position in the hints"
                             }
                         }
                     }
@@ -170,52 +173,11 @@ hints_options = {
 }
 print('Initialized options for collection hints #################################################################');
 
-multilanguage_validator = {
-    validator: {
-        $jsonSchema: {
-            bsonType: "object",
-            properties: {
-                languages:{
-                    bsonType: "array",
-                    items:{
-                        bsonType: "object",
-                        required: [
-                            "language",
-                            "content"
-                        ],
-                        properties: {
-                            language: {
-                                bsonType: "string",
-                                description: "language"
-                            },
-                            content: {
-                                bsonType: "string",
-                                description: "Actual content"
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
 // Development DB
 db = db.getSiblingDB("development_db");
 db.createUser(app_user);
 db.createCollection("workflows", workflow_options);
 db.createCollection("hints", hints_options);
-db.createCollection("titles", multilanguage_validator);
-db.createCollection("descriptions", multilanguage_validator);
 print('Initialized development_db #################################################################')
-
-// Production DB
-db = db.getSiblingDB("production_db");
-db.createUser(app_user);
-db.createCollection("workflows", workflow_options);
-db.createCollection("hints", hints_options);
-db.createCollection("titles", multilanguage_validator);
-db.createCollection("descriptions", multilanguage_validator);
-print('Initialized production_db #################################################################')
 
 print('END #################################################################');
