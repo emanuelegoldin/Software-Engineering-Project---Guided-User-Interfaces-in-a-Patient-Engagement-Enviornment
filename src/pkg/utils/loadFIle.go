@@ -1,11 +1,27 @@
 package utils
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 	"os"
 )
 
-func FromFile[Output any](filePath string) Output {
+type (
+	IntroEntity interface {
+		CheckRequiredFields() error
+		ErrParsing(error) error
+	}
+)
+
+// TODO: variadic function to show all missing fields; format properly
+var (
+	ErrRequiredFieldMissing func(...string) error = func(field ...string) error {
+		return fmt.Errorf("missing information in field '%s'", field)
+	}
+)
+
+func FromFile[Output IntroEntity](filePath string) (o Output, err error) {
 	jsonBytes, err := os.ReadFile(filePath)
 	if err != nil {
 		panic(err)
@@ -13,10 +29,13 @@ func FromFile[Output any](filePath string) Output {
 	return FromJson[Output](jsonBytes)
 }
 
-func FromJson[Output any](content []byte) (o Output) {
-	err := json.Unmarshal([]byte(content), &o)
+func FromJson[Output IntroEntity](content []byte) (o Output, err error) {
+	decoder := json.NewDecoder(bytes.NewReader(content))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&o)
 	if err != nil {
-		panic(err)
+		return o, o.ErrParsing(err)
 	}
+	err = o.CheckRequiredFields()
 	return
 }

@@ -56,3 +56,7 @@ func checkHintElements(hints []HintElement, missingFields *[]string) {
 		}
 	}
 }
+
+func (h Hint) ErrParsing(err error) error {
+	return fmt.Errorf("error parsing hint: %w", err)
+}

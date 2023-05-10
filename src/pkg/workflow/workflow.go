@@ -1,11 +1,9 @@
 package workflow
 
 import (
-	"bytes"
-	"encoding/json"
 	"fmt"
-	"os"
 	"src/pkg/structs"
+	load "src/pkg/utils"
 )
 
 // Workflow is a struct that contains the information from a user generated custom workflow.
@@ -45,38 +43,16 @@ func (workflow Workflow) GenerateIntroJSCode(languageCode string) (string, error
 }
 
 func FromFile(filePath string) (Workflow, error) {
-	jsonBytes, err := os.ReadFile(filePath)
-	if err != nil {
-		panic(err)
-	}
-	return FromJson(string(jsonBytes))
+	return load.FromFile[Workflow](filePath)
 }
 
-func FromJson(content string) (Workflow, error) {
-	var workflow Workflow
-
-	decoder := json.NewDecoder(bytes.NewReader([]byte(content)))
-	decoder.DisallowUnknownFields()
-
-	if err := decoder.Decode(&workflow); err != nil {
-		return workflow, fmt.Errorf("error parsing workflow: %w", err)
-	}
-
-	err := checkRequiredFields(workflow)
-	if err != nil {
-		return Workflow{}, err
-	}
-
-	return workflow, nil
-}
-
-func checkRequiredFields(workflow Workflow) error {
-	err2 := checkRequiredFieldsInJsonRoot(workflow)
+func (w Workflow) CheckRequiredFields() error {
+	err2 := checkRequiredFieldsInJsonRoot(w)
 	if err2 != nil {
 		return err2
 	}
 
-	err := checkWorkflowSteps(workflow)
+	err := checkWorkflowSteps(w)
 	if err != nil {
 		return err
 	}
@@ -136,4 +112,8 @@ func checkWorkflowSteps(workflow Workflow) error {
 		}
 	}
 	return nil
+}
+
+func (w Workflow) ErrParsing(err error) error {
+	return fmt.Errorf("error parsing workflow: %w", err)
 }
