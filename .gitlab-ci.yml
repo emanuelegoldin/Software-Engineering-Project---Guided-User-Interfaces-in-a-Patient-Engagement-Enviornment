@@ -5,7 +5,7 @@ stages:
 test:
   image: golang:1.20
   services:
-    - mongodb/mongodb-community-server:6.0-ubi8
+    - mongo
   stage: test
   script:
     - go install gotest.tools/gotestsum@latest
