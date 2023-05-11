@@ -1,3 +1,10 @@
+/*	TODO: create expected intermidiate results;
+*	test edge cases:
+*		- Update non-existent field in an existing document
+*		- Update non-existent document
+*		- Update with invalid value
+*		- Store invalid document
+ */
 package database_test
 
 import (
@@ -29,18 +36,41 @@ var expectedResPath func(string, string) string = func(entity, lang string) stri
 
 var c = NewClient()
 
-func TestConnection(t *testing.T) {
-	if err := c.Connect(); err != nil {
-		t.Errorf("Connection failed: %v", err)
-	}
-	defer c.MongoClient.Disconnect(context.Background())
+func TestSuiteDbInteractions(t *testing.T) {
+
+	// Init
+	c.Connect()
+	w, _ := workflow.FromFile("./dummies/storedWorkflow.json")
+	h, _ := hint.FromFile("./dummies/storedHint.json")
+	c.StoreWorkflow(w)
+	c.StoreHints(h)
+
+	// Tests
+	t.Run("Ping database", testConnection)
+	t.Run("Get existing workflow", testReadExistingWorkflowFromDb)
+	t.Run("Get existing hints", testReadExistingHintsFromDb)
+	t.Run("Store valid workflow", testStoreValidWorkflowIntoDb)
+	t.Run("Store valid hints", testStoreValidHintsIntoDb)
+	t.Run("Store document with already existing id", testStoreAlreadyExistingDocumentShouldError)
+	t.Run("Update workflow", testUpdateExistingFieldInExistingWorkflow)
+	t.Run("Update hints", testUpdateExistingFieldInExistingHints)
+	t.Run("Get all workflow of a given page", testRetrieveAllWorkflowOfAnExistingPage)
+	t.Run("Get all hints of a given page", testRetrieveAllHintsOfAnExistingPage)
+
+	// Clean up
+	c.DeleteWorkflow(w.WorkflowId)
+	c.DeleteHints(h.HintId)
+	c.MongoClient.Disconnect(context.Background())
+}
+
+func testConnection(t *testing.T) {
 	err := c.MongoClient.Ping(context.TODO(), nil)
 	if err != nil {
 		t.Errorf("Ping failed: %v", err)
 	}
 }
 
-func TestReadExistingWorkflowFromDb(t *testing.T) {
+func testReadExistingWorkflowFromDb(t *testing.T) {
 	en, _ := workflow.FromFile(expectedResPath("workflow", "en"))
 	it, _ := workflow.FromFile(expectedResPath("workflow", "it"))
 
@@ -66,8 +96,6 @@ func TestReadExistingWorkflowFromDb(t *testing.T) {
 			want:     it,
 		},
 	}
-	c.Connect()
-	defer c.MongoClient.Disconnect(context.Background())
 	for _, tc := range testCases {
 		got, err := c.LoadWorkflow(tc.id, tc.language)
 		if err != nil {
@@ -80,7 +108,7 @@ func TestReadExistingWorkflowFromDb(t *testing.T) {
 	}
 }
 
-func TestReadExistingHintsFromDb(t *testing.T) {
+func testReadExistingHintsFromDb(t *testing.T) {
 	en, _ := hint.FromFile(expectedResPath("hint", "en"))
 	it, _ := hint.FromFile(expectedResPath("hint", "it"))
 
@@ -106,8 +134,6 @@ func TestReadExistingHintsFromDb(t *testing.T) {
 			want:     it,
 		},
 	}
-	c.Connect()
-	defer c.MongoClient.Disconnect(context.Background())
 	for _, tc := range testCases {
 		got, err := c.LoadHint(tc.id, tc.language)
 		if err != nil {
@@ -120,13 +146,11 @@ func TestReadExistingHintsFromDb(t *testing.T) {
 	}
 }
 
-func TestStoreValidWorkflowIntoDb(t *testing.T) {
+func testStoreValidWorkflowIntoDb(t *testing.T) {
 	w, err := workflow.FromFile("../../tests/workflows/physician-overview-search-criteria.json")
 	if err != nil {
 		t.Fatalf("workflow.FromFile failed: %+v", err)
 	}
-	c.Connect()
-	defer c.MongoClient.Disconnect(context.Background())
 	err = c.StoreWorkflow(w)
 	if err != nil {
 		t.Fatalf("StoreWorkflow failed: %+v", err)
@@ -134,13 +158,11 @@ func TestStoreValidWorkflowIntoDb(t *testing.T) {
 	c.DeleteWorkflow(w.WorkflowId)
 }
 
-func TestStoreValidHintsIntoDb(t *testing.T) {
+func testStoreValidHintsIntoDb(t *testing.T) {
 	h, err := hint.FromFile("../../tests/hints/physician-laboratory-hints.json")
 	if err != nil {
 		t.Fatalf("FromFile failed: %+v", err)
 	}
-	c.Connect()
-	defer c.MongoClient.Disconnect(context.Background())
 	err = c.StoreHints(h)
 	if err != nil {
 		t.Fatalf("StoreHints failed: %+v", err)
@@ -148,9 +170,7 @@ func TestStoreValidHintsIntoDb(t *testing.T) {
 	c.DeleteHints(h.HintId)
 }
 
-func TestStoreAlreadyExistingDocumentShouldError(t *testing.T) {
-	c.Connect()
-	defer c.MongoClient.Disconnect(context.Background())
+func testStoreAlreadyExistingDocumentShouldError(t *testing.T) {
 	w, _ := workflow.FromFile("../../tests/workflows/physician-overview-search-criteria.json")
 	h, _ := hint.FromFile("../../tests/hints/physician-laboratory-hints.json")
 
@@ -168,22 +188,17 @@ func TestStoreAlreadyExistingDocumentShouldError(t *testing.T) {
 	c.DeleteHints(h.HintId)
 }
 
-// TODO: create expected intermidiate results; test edge cases
-func TestUpdateExistingFieldInExistingWorkflow(t *testing.T) {
-	c.Connect()
-	defer c.MongoClient.Disconnect(context.Background())
+func testUpdateExistingFieldInExistingWorkflow(t *testing.T) {
 	c.UpdateWorkflow(workflow.WorkflowId{PageLocation: workflowPageLocation, StartElementClick: workflowStartElement}, "name.en", "Workflow's new name")
 	c.UpdateWorkflow(workflow.WorkflowId{PageLocation: workflowPageLocation, StartElementClick: workflowStartElement}, "name.en", "Workflow's name")
 }
 
-func TestUpdateExistingFieldInExistingHints(t *testing.T) {
-	c.Connect()
-	defer c.MongoClient.Disconnect(context.Background())
+func testUpdateExistingFieldInExistingHints(t *testing.T) {
 	c.UpdateHints(hint.HintId{PageLocation: hintPageLocation, StartElementClick: hintStartElement}, "description.en", "Hints new description")
 	c.UpdateHints(hint.HintId{PageLocation: hintPageLocation, StartElementClick: hintStartElement}, "description.en", "Hints description")
 }
 
-func TestRetrieveAllWorkflowOfAnExistingPage(t *testing.T) {
+func testRetrieveAllWorkflowOfAnExistingPage(t *testing.T) {
 	en, _ := workflow.FromFile(expectedResPath("workflow", "en"))
 
 	testCases := []struct {
@@ -197,8 +212,6 @@ func TestRetrieveAllWorkflowOfAnExistingPage(t *testing.T) {
 			want:     []workflow.Workflow{en},
 		},
 	}
-	c.Connect()
-	defer c.MongoClient.Disconnect(context.Background())
 	for _, tc := range testCases {
 		got, err := c.LoadWorkflows(tc.page, tc.language)
 		if err != nil {
@@ -211,7 +224,7 @@ func TestRetrieveAllWorkflowOfAnExistingPage(t *testing.T) {
 	}
 }
 
-func TestRetrieveAllHintsOfAnExistingPage(t *testing.T) {
+func testRetrieveAllHintsOfAnExistingPage(t *testing.T) {
 	en, _ := hint.FromFile(expectedResPath("hint", "en"))
 
 	testCases := []struct {
@@ -225,8 +238,6 @@ func TestRetrieveAllHintsOfAnExistingPage(t *testing.T) {
 			want:     []hint.Hint{en},
 		},
 	}
-	c.Connect()
-	defer c.MongoClient.Disconnect(context.Background())
 	for _, tc := range testCases {
 		got, err := c.LoadHints(tc.page, tc.language)
 		if err != nil {
