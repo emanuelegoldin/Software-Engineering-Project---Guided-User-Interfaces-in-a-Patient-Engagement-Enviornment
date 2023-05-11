@@ -39,6 +39,7 @@ var (
 func init() {
 	connStr, ok := os.LookupEnv("CONN_STR")
 	if !ok {
+		fmt.Println("Connection string not provided: setting host to localhost...")
 		connStr = "mongodb://admin:admin@localhost:27017"
 	}
 	connectionString = connStr

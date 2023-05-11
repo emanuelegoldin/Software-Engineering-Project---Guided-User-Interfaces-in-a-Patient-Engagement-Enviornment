@@ -1,19 +1,17 @@
 {
-  "_id": {
-    "$oid": "64520d650ad61b62073b1e48"
-  },
+  "_id": "64520d650ad61b62073b1e48",
   "id": {
-    "pageLocation": "location",
-    "startElement": "start-element"
+    "page-location": "location",
+    "start-element-click": "start-element"
   },
-  "description": {
+  "hints-description": {
     "en": "Hints description",
     "it": "Descrizione aiuti"
   },
-  "itemType": "hints",
+  "type": "hints",
   "hints": [
     {
-      "elementSelector": "selectro",
+      "element-selector": "selectro",
       "title": {
         "en": "First hint",
         "it": "Primo aiuto"
