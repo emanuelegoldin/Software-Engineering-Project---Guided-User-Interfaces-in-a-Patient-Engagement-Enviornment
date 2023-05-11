@@ -3,16 +3,17 @@ stages:
   - sonarqube
 
 test:
-  before_script:
-    - export CI_BUILD_NETWORK_ID="$HOSTNAME-job-$CI_JOB_ID-network"
-  services:
-    - name: $CI_REGISTRY_IMAGE/mongodb
-      alias: mongodb
   image: golang:1.20
   variables:
-    CONN_STR: "mongodb://admin:admin@mongodb:27017"
+    CONN_STR: "mongodb://${DB_USER}:${DB_PASSWORD}@mongodb:27017"
+    FF_NETWORK_PER_BUILD: "true"
   stage: test
   script:
+    - docker run --name mongodb --rm -p 27017:27017 --network=host\
+      -e MONGO_INITDB_ROOT_USERNAME="${DB_USER}" \
+      -e MONGO_INITDB_ROOT_PASSWORD="${DB_PASSWORD}" \
+      -v ${PWD}/docker-entrypoint-initdb.d/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro \
+      mongodb/mongodb-community-server:6.0-ubi8
     - go install gotest.tools/gotestsum@latest
     - cd src
     - echo "Installing dependencies..."
