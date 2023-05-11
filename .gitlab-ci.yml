@@ -6,7 +6,7 @@ test:
   before_script:
     - export CI_BUILD_NETWORK_ID="$HOSTNAME-job-$CI_JOB_ID-network"
   services:
-    - name: mongodb/mongodb-community-server:6.0-ubi8
+    - name: $CI_REGISTRY_IMAGE/mongodb
       alias: mongodb
   image: golang:1.20
   variables:
