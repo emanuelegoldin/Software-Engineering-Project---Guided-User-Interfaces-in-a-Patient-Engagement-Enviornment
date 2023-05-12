@@ -12,7 +12,6 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 
 	"src/pkg/hint"
-	hints "src/pkg/hint"
 	workflows "src/pkg/workflow"
 )
 
@@ -63,17 +62,22 @@ func NewClient() *Client {
 	return &client
 }
 
-// TODO: Implement load all workflows/hints of a given page
-
 func (c *Client) LoadWorkflows(pageLocation string, lang string) (w []workflows.Workflow, err error) {
-	ctx, _ := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
 	filter := matchPageLocation(pageLocation)
 	opt := options.Find().SetProjection(projectWorkflowLanguage(lang))
 	cursor, err := c.Collections.Workflows.Find(ctx, filter, opt)
 	if err != nil {
 		return
 	}
-	defer cursor.Close(ctx)
+	defer func(cursor *mongo.Cursor, ctx context.Context) {
+		err := cursor.Close(ctx)
+		if err != nil {
+			fmt.Println(err)
+		}
+	}(cursor, ctx)
+
 	for cursor.Next(ctx) {
 		var workflow workflows.Workflow
 		err = cursor.Decode(&workflow)
@@ -89,7 +93,8 @@ func (c *Client) LoadWorkflows(pageLocation string, lang string) (w []workflows.
 }
 
 func (c *Client) LoadWorkflow(id workflows.WorkflowId, lang string) (w workflows.Workflow, err error) {
-	ctx, _ := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
 	filter := matchId(id.PageLocation, id.StartElementClick)
 	opt := options.FindOne().SetProjection(projectWorkflowLanguage(lang))
 	res := c.Collections.Workflows.FindOne(ctx, filter, opt)
@@ -104,15 +109,22 @@ func (c *Client) LoadWorkflow(id workflows.WorkflowId, lang string) (w workflows
 	return
 }
 
-func (c *Client) LoadHints(pageLocation string, lang string) (hints []hints.Hint, err error) {
-	ctx, _ := context.WithTimeout(context.Background(), 10*time.Second)
+func (c *Client) LoadHints(pageLocation string, lang string) (hints []hint.Hint, err error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
 	filter := matchPageLocation(pageLocation)
 	opt := options.Find().SetProjection(projectHintsLanguage(lang))
 	cursor, err := c.Collections.Hints.Find(ctx, filter, opt)
 	if err != nil {
 		return
 	}
-	defer cursor.Close(ctx)
+	defer func(cursor *mongo.Cursor, ctx context.Context) {
+		err := cursor.Close(ctx)
+		if err != nil {
+			fmt.Println(err)
+		}
+	}(cursor, ctx)
+
 	for cursor.Next(ctx) {
 		var h hint.Hint
 		err = cursor.Decode(&h)
@@ -127,15 +139,16 @@ func (c *Client) LoadHints(pageLocation string, lang string) (hints []hints.Hint
 	return
 }
 
-func (c *Client) LoadHint(id hints.HintId, lang string) (h hints.Hint, err error) {
-	ctx, _ := context.WithTimeout(context.Background(), 10*time.Second)
+func (c *Client) LoadHint(id hint.HintId, lang string) (h hint.Hint, err error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
 	filter := matchId(id.PageLocation, id.StartElementClick)
 	opt := options.FindOne().SetProjection(projectHintsLanguage(lang))
 	res := c.Collections.Hints.FindOne(ctx, filter, opt)
 	err = res.Decode(&h)
 	if err != nil {
 		if errors.Is(err, mongo.ErrNoDocuments) {
-			return hints.Hint{}, ErrDocumentNotFound
+			return hint.Hint{}, ErrDocumentNotFound
 		}
 		return
 	}
@@ -153,7 +166,7 @@ func (c *Client) StoreWorkflow(w workflows.Workflow) error {
 	_, err = c.Collections.Workflows.InsertOne(context.Background(), w)
 	return err
 }
-func (c *Client) StoreHints(h hints.Hint) (err error) {
+func (c *Client) StoreHints(h hint.Hint) (err error) {
 	exists, err := doHintsExist(h.HintId)
 	if err != nil {
 		return fmt.Errorf("error checking if document exists: %w", err)
@@ -178,7 +191,7 @@ func doesWorkflowExist(id workflows.WorkflowId) (bool, error) {
 	return true, nil
 }
 
-func doHintsExist(id hints.HintId) (bool, error) {
+func doHintsExist(id hint.HintId) (bool, error) {
 	var res bson.M
 	err := client.Collections.Hints.FindOne(context.Background(), matchId(id.PageLocation, id.StartElementClick)).Decode(&res)
 	if err != nil {
@@ -196,7 +209,7 @@ func (c *Client) DeleteWorkflow(id workflows.WorkflowId) error {
 	return err
 }
 
-func (c *Client) DeleteHints(id hints.HintId) error {
+func (c *Client) DeleteHints(id hint.HintId) error {
 	_, err := c.Collections.Hints.DeleteOne(context.Background(), matchId(id.PageLocation, id.StartElementClick))
 	return err
 }
@@ -215,7 +228,7 @@ func (c *Client) UpdateWorkflow(id workflows.WorkflowId, key string, value strin
 	return err
 }
 
-func (c *Client) UpdateHints(id hints.HintId, key string, value string) error {
+func (c *Client) UpdateHints(id hint.HintId, key string, value string) error {
 	res, err := c.Collections.Hints.UpdateOne(context.Background(), matchId(id.PageLocation, id.StartElementClick), bson.D{{Key: "$set", Value: bson.D{{Key: key, Value: value}}}})
 	if err != nil {
 		return err

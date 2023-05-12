@@ -3,7 +3,6 @@ package utils
 import (
 	"bytes"
 	"encoding/json"
-	"fmt"
 	"os"
 )
 
@@ -11,13 +10,6 @@ type (
 	IntroEntity interface {
 		CheckRequiredFields() error
 		ErrParsing(error) error
-	}
-)
-
-// TODO: variadic function to show all missing fields; format properly
-var (
-	ErrRequiredFieldMissing func(...string) error = func(field ...string) error {
-		return fmt.Errorf("missing information in field '%s'", field)
 	}
 )
 
