@@ -1,22 +1,20 @@
 package workflow
 
 import (
-	"bytes"
-	"encoding/json"
 	"fmt"
-	"os"
 	"src/pkg/structs"
+	load "src/pkg/utils"
 )
 
 // Workflow is a struct that contains the information from a user generated custom workflow.
 type Workflow struct {
-	MongoID     string            `json:"_id"`
-	WorkflowId  WorkflowId        `json:"id"`
-	Type        string            `json:"type"`
-	Name        string            `json:"name"`
-	Description map[string]string `json:"description"`
-	Steps       []Step            `json:"steps"`
-	Labels      structs.Labels    `json:"labels"`
+	MongoID     string            `json:"_id" bson:"_id,omitempty"`
+	WorkflowId  WorkflowId        `json:"id" bson:"id,omitempty"`
+	Type        string            `json:"type" bson:"itemType,omitempty"`
+	Name        map[string]string `json:"name" bson:"name,omitempty"`
+	Description map[string]string `json:"description" bson:"description,omitempty"`
+	Steps       []Step            `json:"steps" bson:"steps,omitempty"`
+	Labels      structs.Labels    `json:"labels" bson:"labels,omitempty"`
 }
 
 func (workflow Workflow) GenerateIntroJSCode(languageCode string) (string, error) {
@@ -45,38 +43,20 @@ func (workflow Workflow) GenerateIntroJSCode(languageCode string) (string, error
 }
 
 func FromFile(filePath string) (Workflow, error) {
-	jsonBytes, err := os.ReadFile(filePath)
-	if err != nil {
-		panic(err)
-	}
-	return FromJson(string(jsonBytes))
+	return load.FromFile[Workflow](filePath)
 }
 
-func FromJson(content string) (Workflow, error) {
-	var workflow Workflow
-
-	decoder := json.NewDecoder(bytes.NewReader([]byte(content)))
-	decoder.DisallowUnknownFields()
-
-	if err := decoder.Decode(&workflow); err != nil {
-		return workflow, fmt.Errorf("error parsing workflow: %w", err)
-	}
-
-	err := checkRequiredFields(workflow)
-	if err != nil {
-		return Workflow{}, err
-	}
-
-	return workflow, nil
+func FromJson(content []byte) (Workflow, error) {
+	return load.FromJson[Workflow](content)
 }
 
-func checkRequiredFields(workflow Workflow) error {
-	err2 := checkRequiredFieldsInJsonRoot(workflow)
+func (w Workflow) CheckRequiredFields() error {
+	err2 := checkRequiredFieldsInJsonRoot(w)
 	if err2 != nil {
 		return err2
 	}
 
-	err := checkWorkflowSteps(workflow)
+	err := checkWorkflowSteps(w)
 	if err != nil {
 		return err
 	}
@@ -90,11 +70,11 @@ func checkRequiredFieldsInJsonRoot(workflow Workflow) error {
 		return fmt.Errorf("malformed workflow: workflow is missing information in field 'id'")
 	}
 
-	if workflow.Name == "" {
+	if workflow.Name == nil || len(workflow.Name) == 0 {
 		return fmt.Errorf("malformed workflow: workflow is missing information in field 'name'")
 	}
 
-	if workflow.Description == nil {
+	if workflow.Description == nil || len(workflow.Description) == 0 {
 		return fmt.Errorf("malformed workflow: workflow is missing information in field 'description'")
 	}
 
@@ -136,4 +116,8 @@ func checkWorkflowSteps(workflow Workflow) error {
 		}
 	}
 	return nil
+}
+
+func (w Workflow) ErrParsing(err error) error {
+	return fmt.Errorf("error parsing workflow: %w", err)
 }

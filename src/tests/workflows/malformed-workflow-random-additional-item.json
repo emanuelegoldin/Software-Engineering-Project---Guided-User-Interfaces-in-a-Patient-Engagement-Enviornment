@@ -6,7 +6,9 @@
   },
   "malicious": false,
   "type": "workflow-guidance",
-  "name": "Healthcare Providers",
+  "name": {
+    "en": "Healthcare Providers"
+  },
   "description": {
     "en": "Guide users through the search for healthcare providers"
   },

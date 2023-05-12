@@ -25,7 +25,7 @@ func main() {
 
 	// generate intro.js code for the hint
 	fmt.Println("*********** HINT ***********")
-	hint := Hint.FromFile("../tests/hints/physician-laboratory-hints.json")
+	hint, _ := Hint.FromFile("../tests/hints/physician-laboratory-hints.json")
 	introJSHint, err := Hint.GenerateIntroJSCodeForHint(&hint, "en")
 	if err != nil {
 		panic(err)
@@ -53,7 +53,7 @@ func generateWorkflow(w http.ResponseWriter, r *http.Request) {
 
 		fmt.Println("Received POST request with body:", body)
 
-		workflow, err := Workflow.FromJson(body)
+		workflow, err := Workflow.FromJson([]byte(body))
 
 		if err != nil {
 			w.WriteHeader(http.StatusBadRequest)

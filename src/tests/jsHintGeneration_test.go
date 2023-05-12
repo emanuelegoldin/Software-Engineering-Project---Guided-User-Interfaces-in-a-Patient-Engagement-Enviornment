@@ -19,7 +19,7 @@ import (
 
 func TestJavaScriptGenerationForHint(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint := Hint.FromFile(path.Join(wd, "hints/patient-documents-hints.json"))
+	hint, _ := Hint.FromFile(path.Join(wd, "hints/patient-documents-hints.json"))
 
 	introJsCode, err := Hint.GenerateIntroJSCodeForHint(&hint, "en")
 	if err != nil {
@@ -42,7 +42,7 @@ func TestJavaScriptGenerationForHint(t *testing.T) {
 
 func TestIfJavaScriptGeneratedCodeIsScript(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint := Hint.FromFile(path.Join(wd, "hints/patient-documents-hints.json"))
+	hint, _ := Hint.FromFile(path.Join(wd, "hints/patient-documents-hints.json"))
 
 	introJsCode, err := Hint.GenerateIntroJSCodeForHint(&hint, "en")
 	if err != nil {
@@ -68,7 +68,7 @@ func TestJavaScriptGeneratedCodeNilHint(t *testing.T) {
 
 func TestJavaScriptGeneratedCodeForEmptyHintList(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint := Hint.FromFile(path.Join(wd, "hints/empty-hint.json"))
+	hint, _ := Hint.FromFile(path.Join(wd, "hints/empty-hint.json"))
 
 	introJsCode, err := Hint.GenerateIntroJSCodeForHint(&hint, "en")
 	if introJsCode != "" {
@@ -82,7 +82,7 @@ func TestJavaScriptGeneratedCodeForEmptyHintList(t *testing.T) {
 
 func TestJavaScriptGeneratedCodeForEmptyPageLocation(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint := Hint.FromFile(path.Join(wd, "hints/empty-page-location.json"))
+	hint, _ := Hint.FromFile(path.Join(wd, "hints/empty-page-location.json"))
 
 	introJsCode, err := Hint.GenerateIntroJSCodeForHint(&hint, "en")
 	if introJsCode != "" {
@@ -96,7 +96,7 @@ func TestJavaScriptGeneratedCodeForEmptyPageLocation(t *testing.T) {
 
 func TestJavaScriptGeneratedCodeForEmptyTitle(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint := Hint.FromFile(path.Join(wd, "hints/empty-titles.json"))
+	hint, _ := Hint.FromFile(path.Join(wd, "hints/empty-titles.json"))
 
 	introJsCode, err := Hint.GenerateIntroJSCodeForHint(&hint, "en")
 	if introJsCode != "" {
@@ -110,7 +110,7 @@ func TestJavaScriptGeneratedCodeForEmptyTitle(t *testing.T) {
 
 func TestJavaScriptGeneratedCodeForEmptyElementSelector(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint := Hint.FromFile(path.Join(wd, "hints/empty-element-selector.json"))
+	hint, _ := Hint.FromFile(path.Join(wd, "hints/empty-element-selector.json"))
 
 	introJsCode, err := Hint.GenerateIntroJSCodeForHint(&hint, "en")
 	if introJsCode != "" {
@@ -124,7 +124,7 @@ func TestJavaScriptGeneratedCodeForEmptyElementSelector(t *testing.T) {
 
 func TestJavaScriptGeneratedCodeForHintWithInvalidLanguage(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint := Hint.FromFile(path.Join(wd, "hints/invalid-language-code.json"))
+	hint, _ := Hint.FromFile(path.Join(wd, "hints/invalid-language-code.json"))
 
 	introJsCode, _ := Hint.GenerateIntroJSCodeForHint(&hint, "someInvalidLanguageCodee")
 	if introJsCode == "" {

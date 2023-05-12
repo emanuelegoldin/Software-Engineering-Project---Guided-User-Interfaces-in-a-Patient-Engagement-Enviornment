@@ -1,0 +1,45 @@
+{
+    "_id": "645207a60ad61b62073b1e33",
+    "id": {
+      "page-location": "/group/patient-portal/health-record",
+      "start-element-click": "#guidanceStart"
+    },
+    "type": "workflow-guidance",
+    "name": {
+      "en": "Workflow's name"
+    },
+    "description": {
+      "en": "Description of workflow"
+    },
+    "labels": {
+      "next": ">",
+      "prev": "<",
+      "done": "done"
+    },
+    "steps": [
+      {
+        "on-change": "alert('ehi')",
+        "element-selector": ".duv.element",
+        "title": {
+          "en": "Title of Step 1"
+        },
+        "description": {
+          "en": "Description of Step 1"
+        },
+        "position": "right",
+        "step": 1
+      },
+      {
+        "on-change": "alert('ehi')",
+        "element-selector": ".duv.element",
+        "title": {
+          "en": "Title of Step 2"
+        },
+        "description": {
+          "en": "Description of Step 2"
+        },
+        "position": "right",
+        "step": 2
+      }
+    ]
+  }
