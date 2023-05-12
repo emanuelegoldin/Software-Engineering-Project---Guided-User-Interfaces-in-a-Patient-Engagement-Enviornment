@@ -1,11 +1,13 @@
 {
-    "_id": "some-id",
+    "_id": "1",
     "type": "hints",
     "id": {
       "page-location": "/group/physician-portal/laboratory-results",
       "start-element-click": "on-load"
     },
-    "hints-description": "Hints for the labortatory results",
+    "hints-description": {
+      "en": "Hints for the labortatory results"
+    },
     "hints": [
       {
         "element-selector": "#patient-list-scroll-target > div > div > div > form > div > div.ehs-input-field-wrapper.firstname > div > label > input",

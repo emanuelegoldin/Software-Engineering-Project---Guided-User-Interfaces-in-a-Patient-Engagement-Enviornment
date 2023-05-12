@@ -5,7 +5,9 @@
     "start-element-click": "on-load"
   },
   "type": "workflow-guidance",
-  "name": "Overview Search Criteria",
+  "name": {
+    "en": "Overview Search Criteria"
+  },
   "description": {
     "en": "Guide users through the search criteria for the Overview page"
   },
