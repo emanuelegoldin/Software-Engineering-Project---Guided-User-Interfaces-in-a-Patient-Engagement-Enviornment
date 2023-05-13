@@ -1,0 +1,17 @@
+/* https://github.com/usablica/intro.js/issues/418 */
+
+.introjs-tooltipReferenceLayer {
+    pointer-events: none !important;
+}
+
+.introjs-tooltip {
+    pointer-events: visible !important;
+}
+
+.introjs-helperLayer {
+    pointer-events: none !important;
+}
+
+.pointer-events-none {
+    pointer-events: none;
+}
