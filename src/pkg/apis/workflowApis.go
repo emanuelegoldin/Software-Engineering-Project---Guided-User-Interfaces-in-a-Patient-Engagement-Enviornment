@@ -1,11 +1,15 @@
 package apis
 
 import (
+	"context"
 	"encoding/json"
 	"io/ioutil"
 	"net/http"
+	"src/internal/database"
 	Workflow "src/pkg/workflow"
 )
+
+var c = database.NewClient()
 
 // Add all the end points for the workflows to our http handler
 func AddWorkflowEndpoints() {
@@ -21,19 +25,15 @@ func AddWorkflowEndpoints() {
 // An error with an error message is returned in case something went wrong
 func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
 
-	workflows, err := Workflow.GetAllWorkflows()
-
-	if err != nil {
-		http.Error(w, "Error: could not retrieve information from database: "+err.Error(), http.StatusInternalServerError)
-		return
-	}
-
-	SendResult(w, workflows)
+	c.Connect()
+	SendResult(w, c.Collections.Workflows)
+	c.MongoClient.Disconnect(context.Background())
 }
 
 // Return the workflow for a given page
 // An error with an error message is returned in case something went wrong
 func getWorkflowForPage(w http.ResponseWriter, r *http.Request) {
+	c.Connect()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -58,7 +58,6 @@ func getWorkflowForPage(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
-
 	SendResult(w, workflow)
 }
 
@@ -102,14 +101,23 @@ func createWorkflow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	_, err = Workflow.CreateWorkflow(string(body))
+	c.Connect()
+	workflow, err := Workflow.FromJson([]byte(body))
 
 	if err != nil {
 		http.Error(w, "Could not create workflow: "+err.Error(), http.StatusBadRequest)
 		return
 	}
 
+	err = c.StoreWorkflow(workflow)
+
+	if err != nil {
+		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+
 	SendResult(w, "Workflow has been created successfully")
+	c.MongoClient.Disconnect(context.Background())
 }
 
 // Overwrite an already existing workflow or create a new one if the workflow does not exist already
@@ -134,6 +142,7 @@ func overwriteWorkflow(w http.ResponseWriter, r *http.Request) {
 // Delete the given workflow
 // An error with an error message is returned in case something went wrong
 func deleteWorkflow(w http.ResponseWriter, r *http.Request) {
+	c.Connect()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -152,10 +161,18 @@ func deleteWorkflow(w http.ResponseWriter, r *http.Request) {
 	if (errUrl != nil) || (errStartElement != nil) {
 		return
 	}
-	err = Workflow.DeleteWorkflowByStartElement(startElement, url)
+
+	workflowID := Workflow.WorkflowId{
+		PageLocation:      url,
+		StartElementClick: startElement,
+	}
+
+	err = c.DeleteWorkflow(workflowID)
+
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
 
 	SendResult(w, "Workflow has been deleted successfully")
+	c.MongoClient.Disconnect(context.Background())
 }
