@@ -15,3 +15,30 @@
 .pointer-events-none {
     pointer-events: none;
 }
+
+.introjs-hint-pulse {
+    animation: none;
+    transition: none;
+    background-color: #ff1500;
+    height: 25px;
+    width: 25px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    opacity: .95;
+    line-height: 25px;
+}
+
+.introjs-hint-pulse:before {
+    content: "?";
+}
+
+.introjs-hint-dot {
+    height: 62px;
+    width: 62px;
+}
+
+.introjs-hint:hover > .introjs-hint-pulse {
+    transition: all .25s ease-out;
+    background-color: rgba(255, 0, 0, 0.55);
+}

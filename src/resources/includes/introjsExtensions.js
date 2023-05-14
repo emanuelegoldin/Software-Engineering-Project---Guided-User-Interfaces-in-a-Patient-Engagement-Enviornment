@@ -1,4 +1,3 @@
-import introJs from 'intro.js';
 
 /**
  * This function is used to start the intro.js tour. After starting the tour, an event listener is added to the document
@@ -8,7 +7,7 @@ import introJs from 'intro.js';
  * element. That way, the user can interact with elements within the highlighted areas.
  * @param intro - The intro.js object
  */
-function startIntro(intro: introJs) {
+function startIntro(intro) {
     intro.start();
 
     const specificDiv = document.querySelector('.introjs-helperLayer');
