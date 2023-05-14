@@ -1,17 +1,17 @@
 package apis
 
 import (
+	"context"
 	"encoding/json"
 	"io/ioutil"
 	"net/http"
 	Hint "src/pkg/hint"
 )
 
-// Add all the end points for the hints to our http handler
+// AddHintEndpoints Add all the end points for the hints to our http handler
 func AddHintEndpoints() {
 	http.HandleFunc("/getAllHints", getAllHints)
-	http.HandleFunc("/getHintForPage", getHintForPage)
-	http.HandleFunc("/getHintByStartElement", getHintByStartElement)
+	http.HandleFunc("/getHintByIdAndLanguage", getHintByIdAndLanguage)
 	http.HandleFunc("/createHint", createHint)
 	http.HandleFunc("/overwriteHint", overwriteHint)
 	http.HandleFunc("/deleteHint", deleteHint)
@@ -21,50 +21,15 @@ func AddHintEndpoints() {
 // An error with an error message is returned in case something went wrong
 func getAllHints(w http.ResponseWriter, r *http.Request) {
 
-	hints, err := Hint.GetAllHints()
-
-	if err != nil {
-		http.Error(w, "Error: could not retrieve information from database: "+err.Error(), http.StatusInternalServerError)
-		return
-	}
-
-	SendResult(w, hints)
-}
-
-// Return the hint for a given page
-// An error with an error message is returned in case something went wrong
-func getHintForPage(w http.ResponseWriter, r *http.Request) {
-	body, err := ioutil.ReadAll(r.Body)
-	if err != nil {
-		http.Error(w, "Error reading request body", http.StatusBadRequest)
-		return
-	}
-
-	var payload map[string]interface{}
-	err = json.Unmarshal(body, &payload)
-	if err != nil {
-		http.Error(w, "Error decoding JSON payload: "+err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	url, errUrl := getValue(w, payload, "url")
-	language, errLang := getValue(w, payload, "language")
-
-	if (errUrl != nil) || (errLang != nil) {
-		return
-	}
-
-	hint, err := Hint.GetHintForPage(language, url)
-	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
-	}
-
-	SendResult(w, hint)
+	c.Connect()
+	SendResult(w, c.Collections.Hints)
+	c.MongoClient.Disconnect(context.Background())
 }
 
 // Return a hint by a given start element
 // An error with an error message is returned in case something went wrong
-func getHintByStartElement(w http.ResponseWriter, r *http.Request) {
+func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
+	c.Connect()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -85,12 +50,18 @@ func getHintByStartElement(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	hint, err := Hint.GetHintByStartElement(startElement, language, url)
+	hintID := Hint.HintId{
+		PageLocation:      url,
+		StartElementClick: startElement,
+	}
+
+	hint, err := c.LoadHint(hintID, language)
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
 
 	SendResult(w, hint)
+	c.MongoClient.Disconnect(context.Background())
 }
 
 // Create a new Hint with the given information
@@ -102,26 +73,55 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	_, err = Hint.CreateHint(string(body))
+	c.Connect()
+	hint, err := Hint.FromJson([]byte(body))
 
 	if err != nil {
 		http.Error(w, "Could not create hint: "+err.Error(), http.StatusBadRequest)
 		return
 	}
 
+	err = c.StoreHints(hint)
+
+	if err != nil {
+		http.Error(w, "Could not store hint: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+
 	SendResult(w, "Hint has been created successfully")
+	c.MongoClient.Disconnect(context.Background())
 }
 
 // Overwrite an already existing hint or create a new one if the hint does not exist already
 // An error with an error message is returned in case something went wrong
 func overwriteHint(w http.ResponseWriter, r *http.Request) {
+	c.Connect()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
 		return
 	}
 
-	_, err = Hint.CreateHint(string(body))
+	var payload map[string]interface{}
+	err = json.Unmarshal(body, &payload)
+	if err != nil {
+		http.Error(w, "Error decoding JSON payload: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	url, errUrl := getValue(w, payload, "url")
+	key, errKey := getValue(w, payload, "key")
+	value, errValue := getValue(w, payload, "value")
+	startElement, errStartElement := getValue(w, payload, "startElement")
+	if (errUrl != nil) || (errStartElement != nil) || (errKey != nil) || (errValue != nil) {
+		return
+	}
+
+	hintID := Hint.HintId{
+		PageLocation:      url,
+		StartElementClick: startElement,
+	}
+	err = c.UpdateHints(hintID, key, value)
 
 	if err != nil {
 		http.Error(w, "Could not overwrite hint: "+err.Error(), http.StatusBadRequest)
@@ -129,11 +129,13 @@ func overwriteHint(w http.ResponseWriter, r *http.Request) {
 	}
 
 	SendResult(w, "Hint has been overwritten successfully")
+	c.MongoClient.Disconnect(context.Background())
 }
 
 // Delete the given hint
 // An error with an error message is returned in case something went wrong
 func deleteHint(w http.ResponseWriter, r *http.Request) {
+	c.Connect()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -152,10 +154,18 @@ func deleteHint(w http.ResponseWriter, r *http.Request) {
 	if (errUrl != nil) || (errStartElement != nil) {
 		return
 	}
-	err = Hint.DeleteHintByStartElement(startElement, url)
+
+	hintID := Hint.HintId{
+		PageLocation:      url,
+		StartElementClick: startElement,
+	}
+
+	err = c.DeleteHints(hintID)
+
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
 
 	SendResult(w, "Hint has been deleted successfully")
+	c.MongoClient.Disconnect(context.Background())
 }
