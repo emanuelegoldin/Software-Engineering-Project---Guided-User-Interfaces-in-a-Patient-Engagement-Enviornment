@@ -26,6 +26,12 @@ services:
     volumes:
       - mongodb-data:/data/db
       - ${PWD}/docker-entrypoint-initdb.d/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
-
+  ui:
+    build:
+      context: ./src/frontend
+      dockerfile: Dockerfile
+    ports:
+      - 80:80
+      
 volumes:
   mongodb-data:
