@@ -25,10 +25,13 @@ func AddWorkflowEndpoints() {
 func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
 
 	c.Connect()
-	SendResult(w, c.Collections.Workflows)
+	workflowList, err := c.LoadAllWorkflows()
+	if err != nil {
+		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusBadRequest)
+	}
+	SendResult(w, workflowList)
 	c.MongoClient.Disconnect(context.Background())
 }
-
 
 // Return a workflow by a given start element
 // An error with an error message is returned in case something went wrong
@@ -117,7 +120,7 @@ func overwriteWorkflow(w http.ResponseWriter, r *http.Request) {
 	key, errKey := getValue(w, payload, "key")
 	value, errValue := getValue(w, payload, "value")
 	startElement, errStartElement := getValue(w, payload, "startElement")
-	if (errUrl != nil) || (errStartElement != nil) || (errKey!= nil) || (errValue!= nil) {
+	if (errUrl != nil) || (errStartElement != nil) || (errKey != nil) || (errValue != nil) {
 		return
 	}
 
