@@ -3,27 +3,8 @@ import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import {Workflow} from "./Workflow";
 
-type Workflow = {
-    _id: string;
-    id: {
-        "page-location": string;
-        "start-element-click": string;
-    };
-    type: string;
-    name: {
-        [key: string]: string;
-    };
-    description: {
-        [key: string]: string;
-    };
-    steps: Step[];
-    labels: {
-        next: string;
-        prev: string;
-        done: string;
-    };
-};
 
 type Step = {
     "on-change": string;

@@ -3,40 +3,10 @@ import axios from 'axios';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import StepComponent from "./StepComponent";
+import {Step} from "./Step";
+import {Workflow} from "./Workflow";
 
-
-type Workflow = {
-    id: {
-        "page-location": string;
-        "start-element-click": string;
-    };
-    type: string;
-    name: {
-        [key: string]: string;
-    };
-    description: {
-        [key: string]: string;
-    };
-    steps: Step[];
-    labels: {
-        next: string;
-        prev: string;
-        done: string;
-    };
-};
-
-type Step = {
-    "on-change": string;
-    "element-selector": string;
-    title: {
-        [key: string]: string;
-    };
-    description: {
-        [key: string]: string;
-    };
-    position: string;
-    step: number;
-};
 
 const CreateWorkflow: React.FC = () => {
     const [workflow, setWorkflow] = useState<Workflow>({
@@ -44,7 +14,7 @@ const CreateWorkflow: React.FC = () => {
             "page-location": '',
             "start-element-click": '',
         },
-        type: '',
+        type: 'workflow-guidance',
         name: {},
         description: {},
         steps: [],
@@ -116,82 +86,43 @@ const CreateWorkflow: React.FC = () => {
     // Rest of the code from the previous example goes here...
 
     return (
-        <form onSubmit={handleSubmit} className="container">
-            {/* ... */}
-            <div className="mb-3">
-                <label>Name (English):</label>
-                <input type="text" name="en" value={workflow.name.en || ''}
-                       onChange={(e) => handleNestedChange(e, 'en', 'name')} className="form-control"/>
-            </div>
-            <div className="mb-3">
-                <label>Type:</label>
-                <input type="text" name="type" value={workflow.type} onChange={handleChange} className="form-control"/>
-            </div>
-            <div className="mb-3">
-                <label>URL:</label>
-                <input type="text" name="page-location" value={workflow.id["page-location"]}
-                       onChange={(e) => handleNestedChange(e, 'page-location', 'id')} className="form-control"/>
-            </div>
-            <div className="mb-3">
-                <label>Start Element:</label>
-                <input type="text" name="start-element-click" value={workflow.id["start-element-click"]}
-                       onChange={(e) => handleNestedChange(e, 'start-element-click', 'id')} className="form-control"/>
-            </div>
-            <div className="mb-3">
-                <label>Description (English):</label>
-                <CKEditor
-                    editor={ClassicEditor}
-                    data={workflow.description.en || ''}
-                    onChange={(event, editor) => {
+        <div className={"container mt-5"}>
+            <h1>Create a new Workflow</h1>
+            <form onSubmit={handleSubmit} className={"mt-3"}>
+                <div className="input-group mb-3"><span className="input-group-text" id="addon-wrapping">Workflow Name (en)</span><input type="text" name="en"
+                                                                            value={workflow.name.en || ''}
+                                                                            onChange={(e) => handleNestedChange(e, 'en', 'name')}
+                                                                            className="form-control"/></div>
+
+                <div className={"input-group mb-3"}>
+                    <span className="input-group-text" id="addon-wrapping">URL</span><input type="text" name="page-location"
+                                              value={workflow.id["page-location"]}
+                                              onChange={(e) => handleNestedChange(e, 'page-location', 'id')}
+                                              className="form-control"/>
+                    <span className="input-group-text" id="addon-wrapping">Start Element Selector</span><input type="text" name="start-element-click"
+                                                        value={workflow.id["start-element-click"]}
+                                                        onChange={(e) => handleNestedChange(e, 'start-element-click', 'id')}
+                                                        className="form-control"/>
+                </div>
+                <div className="mb-3"><label>Description (English):</label>
+                    <CKEditor editor={ClassicEditor} data={workflow.description.en || ''} onChange={(event, editor) => {
                         const data = editor.getData();
                         setWorkflow({...workflow, description: {...workflow.description, en: data}});
-                    }}
-                />
-            </div>
-            <div className="mb-3">
-                <h2>Steps</h2>
-                {workflow.steps.map((step, index) => (
-                    <div key={index}>
-                        <h3>Step {index + 1}</h3>
-                        <div className="mb-3">
-                            <label htmlFor={`element-selector-${index}`} className="form-label">Element Selector</label>
-                            <input type="text" className="form-control" id={`element-selector-${index}`}
-                                   value={step["element-selector"]}
-                                   onChange={e => handleStepChange(e, 'element-selector', index)}/>
-                        </div>
-                        {Object.entries(step.title).map(([lang, value]) => (
-                            <div className="mb-3" key={`${index}-title-${lang}`}>
-                                <label htmlFor={`title-${lang}-${index}`} className="form-label">Title ({lang})</label>
-                                <input type="text" className="form-control" id={`title-${lang}-${index}`} value={value}
-                                       onChange={e => handleNestedStepChange(e, "title", lang, index)}/>
-                            </div>
-                        ))}
-                        {Object.entries(step.description).map(([lang, value]) => (
-                            <div className="mb-3" key={`${index}-description-${lang}`}>
-                                <label htmlFor={`description-${lang}-${index}`} className="form-label">Description
-                                    ({lang})</label>
-                                <input type="text" className="form-control" id={`description-${lang}-${index}`}
-                                       value={value}
-                                       onChange={e => handleNestedStepChange(e, "description", lang, index)}/>
-                            </div>
-                        ))}
-                        <div className="mb-3">
-                            <label htmlFor={`position-${index}`} className="form-label">Position</label>
-                            <input type="text" className="form-control" id={`position-${index}`} value={step.position}
-                                   onChange={e => handleStepChange(e, 'position', index)}/>
-                        </div>
-                        <div className="mb-3">
-                            <label htmlFor={`step-${index}`} className="form-label">Step</label>
-                            <input type="number" className="form-control" id={`step-${index}`} value={step.step}
-                                   onChange={e => handleStepChange(e, 'step', index)}/>
-                        </div>
+                    }}/></div>
+                <div className="mb-3"><h2>Steps</h2>{workflow.steps.map((step, index) => (
+                    <StepComponent step={step} index={index} handleStepChange={handleStepChange}
+                                   handleNestedStepChange={handleNestedStepChange}/>))}
+                    <div className={"btn-group"}>
+                        <button type="button" className="btn btn-primary" onClick={handleAddStep}>Add Step</button>
+                        <button type={"button"} className="btn btn-danger"
+                                onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
+                        </button>
                     </div>
-                ))}
-                <button type="button" className="btn btn-primary" onClick={handleAddStep}>Add Step</button>
-            </div>
-            <button type="submit" className="btn btn-success">Create Workflow</button>
-        </form>
-    );
+
+                </div>
+                <button type="submit" className="btn btn-success float-end">Create Workflow</button>
+            </form>
+        </div>);
 };
 
 export default CreateWorkflow;
