@@ -1,242 +1,137 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
+import axios from 'axios';
+import {CKEditor} from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import HintElementComponent from "./HintElementComponent";
+import {Hint} from "../../components/Hint/Hint";
+import {HintElement, HintPosition} from "../../components/Hint/HintElement";
 
-export type Hint = {
-    _id: string;
-    hints: HintElement[];
-    id: HintId;
-    itemType: string;
-    'hints-description': { [key: string]: string };
-};
 
-export type HintId = {
-    pageLocation: string;
-    startElementClick: string;
-};
+const CreateHint: React.FC = () => {
+    const [hint, setHint] = useState<Hint>({
+        _id: "",
+        id: {
+            "page-location": '',
+            "start-element-click": '',
+        },
+        type: 'hint-guidance',
+        name: {},
+        description: {},
+        hints: []
+    });
 
-export type HintElement = {
-    elementSelector: string;
-    title: { [key: string]: string };
-    description: { [key: string]: string };
-    position: HintPosition;
-};
 
-export enum HintPosition {
-    TopMiddle = "top-middle",
-    TopLeft = "top-left",
-    TopRight = "top-right",
-    BottomMiddle = "bottom-middle",
-    BottomLeft = "bottom-left",
-    BottomRight = "bottom-right",
-    MiddleMiddle = "middle-middle",
-    MiddleLeft = "middle-left",
-    MiddleRight = "middle-right",
-}
+    // Handling changes for nested values
+    const handleNestedChange = (e: React.ChangeEvent<HTMLInputElement>, key: string, field: 'name' | 'description' | 'id') => {
+        setHint({
+            ...hint,
+            [field]: {...hint[field], [key]: e.target.value},
+        });
+    };
 
-const initialHint: Hint = {
-    _id: '',
-    hints: [],
-    id: {
-        pageLocation: '',
-        startElementClick: '',
-    },
-    itemType: '',
-    'hints-description': {},
-};
-
-const HintForm: React.FC = () => {
-    const [hint, setHint] = useState<Hint>(initialHint);
-
-    const handleChange = (
-        e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-    ) => {
-        const { name, value } = e.target;
-
-        if (name === 'pageLocation' || name === 'startElementClick') {
-            setHint((prevHint) => ({
-                ...prevHint,
-                id: {
-                    ...prevHint.id,
-                    [name]: value,
-                },
-            }));
+    // TODO: Refactor
+    const handleNestedHintElementChange = (e: React.ChangeEvent<HTMLInputElement> | string, field: 'title' | 'description', lang: string, index: number) => {
+        let hints = [...hint.hints];
+        if (typeof e == "string") {
+            hints[index] = {
+                ...hints[index],
+                [field]: {...hints[index][field], [lang]: e}
+            };
         } else {
-            setHint((prevHint) => ({
-                ...prevHint,
-                [name]: value,
-            }));
+            hints[index] = {
+                ...hints[index],
+                [field]: {...hints[index][field], [lang]: e.target.value},
+            };
         }
+        setHint({...hint, hints: hints});
     };
 
-    const handleElementChange = (
-        e: React.ChangeEvent<HTMLInputElement>,
-        index: number
-    ) => {
-        const { name, value } = e.target;
 
-        setHint((prevHint) => {
-            const hints = [...prevHint.hints];
-            hints[index] = {
-                ...hints[index],
-                [name]: value,
-            };
-            return {
-                ...prevHint,
-                hints,
-            };
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setHint({...hint, [e.target.name]: e.target.value});
+    };
+
+    const handleHintElementChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>, key: keyof HintElement, index: number) => {
+        const hints = [...hint.hints];
+        hints[index] = {...hints[index], [key]: e.target.value};
+        setHint({...hint, hints});
+    }
+
+
+    const handleAddHintElement = () => {
+        setHint({
+            ...hint,
+            hints: [...hint.hints, {
+                title: {'en': ''},
+                description: {'en': ''},
+                position: HintPosition.BottomMiddle,
+                elementSelector : ''
+              //  hint: hint.hints.length + 1,
+            }]
         });
     };
 
-    const handlePositionChange = (
-        e: React.ChangeEvent<HTMLSelectElement>,
-        index: number
-    ) => {
-        const { value } = e.target;
-
-        setHint((prevHint) => {
-            const hints = [...prevHint.hints];
-            hints[index] = {
-                ...hints[index],
-                position: value as HintPosition,
-            };
-            return {
-                ...prevHint,
-                hints,
-            };
-        });
-    };
-
-    const addNewHint = () => {
-        setHint((prevHint) => ({
-            ...prevHint,
-            hints: [
-                ...prevHint.hints,
-                {
-                    elementSelector: '',
-                    title: {},
-                    description: {},
-                    position: HintPosition.TopMiddle,
-                },
-            ],
-        }));
-    };
-
-    const removeHint = (index: number) => {
-        setHint((prevHint) => {
-            const hints = [...prevHint.hints];
-            hints.splice(index, 1);
-            return {
-                ...prevHint,
-                hints,
-            };
-        });
+    const handleRemoveHintElement = (index: number) => {
+        const hints = [...hint.hints];
+        hints.splice(index, 1);
+        setHint({...hint, hints});
     };
 
     const handleSubmit = (e: React.FormEvent) => {
+        console.log(hint);
         e.preventDefault();
-
-        // Validate the input
-        // Replace with your own validation logic
-
-        // Send an HTTP request to the server (replace with your actual request code
+        axios.post('http://localhost:8080/createHint', hint)
+            .then(response => {
+                console.log(response.data);
+            });
     };
 
+    // Rest of the code from the previous example goes here...
+
     return (
-        <div className="row justify-content-center">
-            <div className="col-lg-8">
-                <form className="form" onSubmit={handleSubmit}>
-                    {/* Hint ID */}
-                    <div className="form-group">
-                        <label htmlFor="pageLocation">Page Location:</label>
-                        <input
-                            type="text"
-                            className="form-control"
-                            id="pageLocation"
-                            name="pageLocation"
-                            value={hint.id.pageLocation}
-                            onChange={handleChange}
-                        />
-                    </div>
-                    <div className="form-group">
-                        <label htmlFor="startElementClick">Start Element Click:</label>
-                        <input
-                            type="text"
-                            className="form-control"
-                            id="startElementClick"
-                            name="startElementClick"
-                            value={hint.id.startElementClick}
-                            onChange={handleChange}
-                        />
-                    </div>
+        <div className={"container mt-5"}>
+            <h1>Create a new Hint</h1>
+            <form onSubmit={handleSubmit} className={"mt-3"}>
+                <div className="input-group mb-3"><span className="input-group-text" id="addon-wrapping">Hint Name (en)</span><input
+                    type="text" name="en"
+                    value={hint.name.en || ''}
+                    onChange={(e) => handleNestedChange(e, 'en', 'name')}
+                    className="form-control"/></div>
 
-                    {/* Hints */}
-                    <div className="form-group">
-                        <button
-                            type="button"
-                            className="btn btn-primary mb-3"
-                            onClick={addNewHint}
-                        >
-                            Add Hint
-                        </button>
-                        {hint.hints.map((hintElement, index) => (
-                            <div className="card mb-3" key={index}>
-                                <div className="card-body">
-                                    <div className="form-group">
-                                        <label htmlFor={`elementSelector-${index}`}>Element Selector:</label>
-                                        <input
-                                            type="text"
-                                            className="form-control"
-                                            id={`elementSelector-${index}`}
-                                            name="elementSelector"
-                                            value={hintElement.elementSelector}
-                                            onChange={(e) => handleElementChange(e, index)}
-                                        />
-                                    </div>
-                                    <div className="form-group">
-                                        <label htmlFor={`title-${index}`}>Title:</label>
-                                        <input
-                                            type="text"
-                                            className="form-control"
-                                            id={`title-${index}`}
-                                            name="title"
-                                           // value={hintElement.title}
-                                            onChange={(e) => handleElementChange(e, index)}
-                                        />
-                                    </div>
-                                    <div className="form-group">
-                                        <label htmlFor={`position-${index}`}>Position:</label>
-                                        <select
-                                            className="form-control"
-                                            id={`position-${index}`}
-                                            name="position"
-                                            value={hintElement.position}
-                                            onChange={(e) => handlePositionChange(e, index)}
-                                        >
-                                            {Object.values(HintPosition).map((position) => (
-                                                <option key={position} value={position}>
-                                                    {position}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        className="btn btn-outline-danger"
-                                        onClick={() => removeHint(index)}
-                                    >
-                                        Hide Hint
-                                    </button>
-                                </div>
-                            </div>
-                        ))}
-                        <button type="submit" className="btn btn-primary">
-                            Submit
+                <div className={"input-group mb-3"}>
+                    <span className="input-group-text" id="addon-wrapping">URL</span><input type="text"
+                                                                                            name="page-location"
+                                                                                            value={hint.id["page-location"]}
+                                                                                            onChange={(e) => handleNestedChange(e, 'page-location', 'id')}
+                                                                                            className="form-control"/>
+                    <span className="input-group-text" id="addon-wrapping">Start Element Selector</span><input
+                    type="text" name="start-element-click"
+                    value={hint.id["start-element-click"]}
+                    onChange={(e) => handleNestedChange(e, 'start-element-click', 'id')}
+                    className="form-control"/>
+                </div>
+                <div className="mb-3">
+                    <label>Description (English):</label>
+                    <CKEditor editor={ClassicEditor} data={hint.description.en || ''} onChange={(event, editor) => {
+                        const data = editor.getData();
+                        setHint({...hint, description: {...hint.description, en: data}});
+                    }}/>
+                </div>
+                <div className="mb-3"><h2>HintElements</h2>{hint.hints.map((hint, index) => (
+                    <HintElementComponent hintElement={hint} index={index} handleHintElementChange={handleHintElementChange}
+                                   handleNestedHintElementChange={handleNestedHintElementChange}/>))}
+                    <div className={"btn-group"}>
+                        <button type="button" className="btn btn-primary" onClick={handleAddHintElement}>Add HintElement</button>
+                        <button type={"button"} className="btn btn-danger"
+                                onClick={() => handleRemoveHintElement(hint.hints.length - 1)}>Remove HintElement
                         </button>
                     </div>
-                </form>
-            </div>
-        </div>
 
-);
+                </div>
+                <button type="submit" className="btn btn-success float-end">Create Hint</button>
+            </form>
+        </div>);
 };
 
-export default HintForm;
+export default CreateHint;
