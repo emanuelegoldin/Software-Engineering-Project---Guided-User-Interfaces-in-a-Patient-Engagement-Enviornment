@@ -61,8 +61,37 @@ func (c *Client) Connect() (err error) {
 func NewClient() *Client {
 	return &client
 }
+func (c *Client) LoadAllWorkflows() (w []workflows.Workflow, err error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	filter := bson.D{}
+	// opt := options.Find().SetProjection(projectWorkflowLanguage(lang))
+	cursor, err := c.Collections.Workflows.Find(ctx, filter)
+	if err != nil {
+		return
+	}
+	defer func(cursor *mongo.Cursor, ctx context.Context) {
+		err := cursor.Close(ctx)
+		if err != nil {
+			fmt.Println(err)
+		}
+	}(cursor, ctx)
 
-func (c *Client) LoadWorkflows(pageLocation string, lang string) (w []workflows.Workflow, err error) {
+	for cursor.Next(ctx) {
+		var workflow workflows.Workflow
+		err = cursor.Decode(&workflow)
+		if err != nil {
+			if errors.Is(err, mongo.ErrNoDocuments) {
+				return []workflows.Workflow{}, ErrDocumentNotFound
+			}
+			return
+		}
+		w = append(w, workflow)
+	}
+	return
+}
+
+func (c *Client) LoadWorkflowsByPage(pageLocation string, lang string) (w []workflows.Workflow, err error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	filter := matchPageLocation(pageLocation)
@@ -109,7 +138,37 @@ func (c *Client) LoadWorkflow(id workflows.WorkflowId, lang string) (w workflows
 	return
 }
 
-func (c *Client) LoadHints(pageLocation string, lang string) (hints []hint.Hint, err error) {
+func (c *Client) LoadHints() (hints []hint.Hint, err error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	filter := bson.D{}
+	cursor, err := c.Collections.Hints.Find(ctx, filter)
+	if err != nil {
+		return
+	}
+	defer func(cursor *mongo.Cursor, ctx context.Context) {
+		err := cursor.Close(ctx)
+		if err != nil {
+			fmt.Println(err)
+		}
+	}(cursor, ctx)
+
+	for cursor.Next(ctx) {
+		var h hint.Hint
+		err = cursor.Decode(&h)
+		if err != nil {
+
+			if errors.Is(err, mongo.ErrNoDocuments) {
+				return []hint.Hint{}, ErrDocumentNotFound
+			}
+			return
+		}
+		hints = append(hints, h)
+	}
+	return
+}
+
+func (c *Client) LoadHintsByPage(pageLocation string, lang string) (hints []hint.Hint, err error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	filter := matchPageLocation(pageLocation)
@@ -129,6 +188,7 @@ func (c *Client) LoadHints(pageLocation string, lang string) (hints []hint.Hint,
 		var h hint.Hint
 		err = cursor.Decode(&h)
 		if err != nil {
+
 			if errors.Is(err, mongo.ErrNoDocuments) {
 				return []hint.Hint{}, ErrDocumentNotFound
 			}

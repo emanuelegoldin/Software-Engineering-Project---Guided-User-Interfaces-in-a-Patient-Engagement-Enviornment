@@ -25,7 +25,11 @@ func AddWorkflowEndpoints() {
 func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
 
 	c.Connect()
-	SendResult(w, c.Collections.Workflows)
+	workflowList, err := c.LoadAllWorkflows()
+	if err != nil {
+		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusBadRequest)
+	}
+	SendResult(w, workflowList)
 	c.MongoClient.Disconnect(context.Background())
 }
 

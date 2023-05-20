@@ -22,7 +22,11 @@ func AddHintEndpoints() {
 func getAllHints(w http.ResponseWriter, r *http.Request) {
 
 	c.Connect()
-	SendResult(w, c.Collections.Hints)
+	hintList, err := c.LoadAllWorkflows()
+	if err != nil {
+		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusBadRequest)
+	}
+	SendResult(w, hintList)
 	c.MongoClient.Disconnect(context.Background())
 }
 
