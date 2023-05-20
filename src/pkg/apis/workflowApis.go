@@ -37,25 +37,11 @@ func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
 // An error with an error message is returned in case something went wrong
 func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 	c.Connect()
-	body, err := ioutil.ReadAll(r.Body)
-	if err != nil {
-		http.Error(w, "Error reading request body", http.StatusBadRequest)
-		return
-	}
 
-	var payload map[string]interface{}
-	err = json.Unmarshal(body, &payload)
-	if err != nil {
-		http.Error(w, "Error decoding JSON payload: "+err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	url, errUrl := getValue(w, payload, "url")
-	language, errLang := getValue(w, payload, "language")
-	startElement, errStartElement := getValue(w, payload, "startElement")
-	if (errUrl != nil) || (errLang != nil) || (errStartElement != nil) {
-		return
-	}
+	queryparams := r.URL.Query()
+	url := queryparams.Get("url")
+	startElement := queryparams.Get("startElement")
+	language := queryparams.Get("language")
 
 	workflowID := Workflow.WorkflowId{
 		PageLocation:      url,
