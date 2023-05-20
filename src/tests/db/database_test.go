@@ -138,6 +138,7 @@ func testReadExistingHintsFromDb(t *testing.T) {
 		got, err := c.LoadHint(tc.id, tc.language)
 		if err != nil {
 			t.Fatalf("LoadHintsByPage failed: %+v", err)
+
 		}
 		if !reflect.DeepEqual(got, tc.want) {
 			difference := cmp.Diff(tc.want, got)
