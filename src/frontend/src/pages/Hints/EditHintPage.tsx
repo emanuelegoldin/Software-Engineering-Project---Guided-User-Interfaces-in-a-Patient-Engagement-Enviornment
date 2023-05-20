@@ -1,5 +1,5 @@
 import React from 'react';
-import EditHint from '../components/EditHint';
+import EditHint from '../../components/Hint/EditHint';
 
 const EditHintPage = () => {
     return <EditHint />;

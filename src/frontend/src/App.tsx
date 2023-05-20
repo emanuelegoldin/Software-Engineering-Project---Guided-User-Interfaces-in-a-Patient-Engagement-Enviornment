@@ -1,12 +1,12 @@
 import React from 'react';
 import { Routes ,Route } from 'react-router-dom';
-import AddHintPage from './pages/AddHintPage';
-import EditHintPage from './pages/EditHintPage';
+import EditHintPage from './pages/Hints/EditHintPage';
+import AddHintForm from "./pages/Hints/AddHintForm";
 
 const App = () => {
   return (
       <Routes>
-          <Route path="/addHint" element={<AddHintPage/>} />
+          <Route path="/addHint" element={<AddHintForm/>} />
           <Route path="/editHint" element={<EditHintPage/>} />
       </Routes>
   );
