@@ -3,6 +3,7 @@ package apis
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io/ioutil"
 	"net/http"
 	Hint "src/pkg/hint"
@@ -71,6 +72,12 @@ func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 // Create a new Hint with the given information
 // An error with an error message is returned in case something went wrong
 func createHint(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+
+	header := w.Header()
+	header.Add("Access-Control-Allow-Methods", "DELETE, POST, GET, OPTIONS")
+	header.Add("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With")
+	w.WriteHeader(http.StatusOK)
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -79,7 +86,7 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 
 	c.Connect()
 	hint, err := Hint.FromJson([]byte(body))
-
+	fmt.Print(hint)
 	if err != nil {
 		http.Error(w, "Could not create hint: "+err.Error(), http.StatusBadRequest)
 		return
@@ -91,7 +98,7 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Could not store hint: "+err.Error(), http.StatusBadRequest)
 		return
 	}
-
+	w.WriteHeader(http.StatusOK)
 	SendResult(w, "Hint has been created successfully")
 	c.MongoClient.Disconnect(context.Background())
 }

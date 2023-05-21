@@ -8,9 +8,6 @@ export type Hint = {
         "start-element-click": string;
     };
     type: string;
-    name: {
-        [key: string]: string;
-    };
     description: {
         [key: string]: string;
     };

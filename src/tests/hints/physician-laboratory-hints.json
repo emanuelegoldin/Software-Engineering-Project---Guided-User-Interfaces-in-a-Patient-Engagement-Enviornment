@@ -5,7 +5,7 @@
       "page-location": "/group/physician-portal/laboratory-results",
       "start-element-click": "on-load"
     },
-    "hints-description": {
+    "description": {
       "en": "Hints for the labortatory results"
     },
     "hints": [

@@ -12,10 +12,7 @@ const StarterPage: React.FC = () => {
     return (
         <div>
             <h1>Home</h1>
-            <form>
-                {/* Form fields go here */}
-            </form>
-            <div>
+            <div className="btn-group-vertical d-flex justify-content-center ">
                 <button
                     type="button"
                     className="btn btn-primary"
@@ -32,14 +29,14 @@ const StarterPage: React.FC = () => {
                 </button>
                 <button
                     type="button"
-                    className="btn btn-info"
+                    className="btn btn-primary"
                     onClick={() => handleRedirect('/createHint')}
                 >
                     Create Hint
                 </button>
                 <button
                     type="button"
-                    className="btn btn-info"
+                    className="btn btn-secondary"
                     onClick={() => handleRedirect('/editHint')}
                 >
                     Edit Hint

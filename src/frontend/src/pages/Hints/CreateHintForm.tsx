@@ -15,15 +15,14 @@ const CreateHint: React.FC = () => {
             "page-location": '',
             "start-element-click": '',
         },
-        type: 'hint-guidance',
-        name: {},
+        type: 'hints',
         description: {},
         hints: []
     });
 
 
     // Handling changes for nested values
-    const handleNestedChange = (e: React.ChangeEvent<HTMLInputElement>, key: string, field: 'name' | 'description' | 'id') => {
+    const handleNestedChange = (e: React.ChangeEvent<HTMLInputElement>, key: string, field: 'description' | 'id') => {
         setHint({
             ...hint,
             [field]: {...hint[field], [key]: e.target.value},
@@ -66,8 +65,7 @@ const CreateHint: React.FC = () => {
                 title: {'en': ''},
                 description: {'en': ''},
                 position: HintPosition.BottomMiddle,
-                elementSelector : ''
-              //  hint: hint.hints.length + 1,
+                "element-selector" : ''
             }]
         });
     };
@@ -79,7 +77,7 @@ const CreateHint: React.FC = () => {
     };
 
     const handleSubmit = (e: React.FormEvent) => {
-        console.log(hint);
+        console.log(JSON.stringify(hint));
         e.preventDefault();
         axios.post('http://localhost:8080/createHint', hint)
             .then(response => {
@@ -93,12 +91,6 @@ const CreateHint: React.FC = () => {
         <div className={"container mt-5"}>
             <h1>Create a new Hint</h1>
             <form onSubmit={handleSubmit} className={"mt-3"}>
-                <div className="input-group mb-3"><span className="input-group-text" id="addon-wrapping">Hint Name (en)</span><input
-                    type="text" name="en"
-                    value={hint.name.en || ''}
-                    onChange={(e) => handleNestedChange(e, 'en', 'name')}
-                    className="form-control"/></div>
-
                 <div className={"input-group mb-3"}>
                     <span className="input-group-text" id="addon-wrapping">URL</span><input type="text"
                                                                                             name="page-location"

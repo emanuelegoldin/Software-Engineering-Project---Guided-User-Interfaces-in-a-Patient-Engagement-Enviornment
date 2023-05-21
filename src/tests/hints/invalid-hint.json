@@ -1,7 +1,7 @@
 {
     "_id": "some-id",
     "type": "hints",
-    "hints-description": "Hints for the health record",
+    "description": "Hints for the health record",
     "hints": []
   }
   

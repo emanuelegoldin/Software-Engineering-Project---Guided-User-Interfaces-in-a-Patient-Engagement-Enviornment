@@ -1,7 +1,7 @@
 import React from 'react';
 import { Routes ,Route } from 'react-router-dom';
 import EditHintPage from './pages/Hints/EditHintPage';
-import AddHintForm from "./pages/Hints/AddHintForm";
+import AddHintForm from "./pages/Hints/CreateHintForm";
 import CreateWorkflow from "./CreateWorkflow";
 import StarterPage from "./pages/starterPage";
 

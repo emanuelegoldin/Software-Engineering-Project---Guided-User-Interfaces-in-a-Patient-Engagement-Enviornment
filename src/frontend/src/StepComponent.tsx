@@ -14,7 +14,7 @@ type StepProps = {
 const StepComponent: React.FC<StepProps> = ({step, index, handleStepChange, handleNestedStepChange}) => (
     <div key={index}>
         <h3>Step {index + 1}</h3>
-        <div className="mb-3 input-group" key={`${index}-elementSelector`}><span className={"input-group-text"}>Element Selector</span>
+        <div className="mb-3 input-group" key={`${index}-element-selector`}><span className={"input-group-text"}>Element Selector</span>
             <input type="text" className="form-control" id={`element-selector-${index}`}
                    value={step["element-selector"]}
                    onChange={e => handleStepChange(e, 'element-selector', index)}/>
