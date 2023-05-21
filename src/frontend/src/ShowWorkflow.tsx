@@ -24,7 +24,7 @@ const WorkflowComponent: React.FC = () => {
     const [language, setLanguage] = useState('en');
 
     useEffect(() => {
-        axios.get<Workflow>('http://localhost:8080/getWorkflowByIdAndLanguage?url=group/physician-portal/overview&startElement=on-load&language=en')
+        axios.get<Workflow>('http://localhost:8080/getWorkflowByIdAndLanguage?url=/group/physician-portal/overview&startElement=on-load&language=en')
             .then(response => {
                 setWorkflow(response.data);
             });

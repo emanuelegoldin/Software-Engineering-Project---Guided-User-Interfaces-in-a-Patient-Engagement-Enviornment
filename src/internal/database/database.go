@@ -65,8 +65,8 @@ func (c *Client) LoadAllWorkflows() (w []workflows.Workflow, err error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	filter := bson.D{}
-	// opt := options.Find().SetProjection(projectWorkflowLanguage(lang))
-	cursor, err := c.Collections.Workflows.Find(ctx, filter)
+	opt := options.Find().SetSort(bson.D{{Key: "pageLocation", Value: 1}})
+	cursor, err := c.Collections.Workflows.Find(ctx, filter, opt)
 	if err != nil {
 		return
 	}
