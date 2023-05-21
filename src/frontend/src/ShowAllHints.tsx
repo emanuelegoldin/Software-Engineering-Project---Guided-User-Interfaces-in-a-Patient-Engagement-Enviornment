@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios, { AxiosResponse } from 'axios';
 import { Workflow } from './Workflow';
 import WorkflowComponent from './ShowWorkflow';
+import './ShowWorkflows.css';
 
 type WorkflowId = {"page-location":string, "start-element-click": string};
 
@@ -27,11 +28,11 @@ const WorkflowPage = () => {
   };
 
   return (
-    <div>
+    <div className='container'>
       <h1>Workflow List</h1>
       {workflows.map((workflow) => (
-        <div key={workflow.id['page-location']} onClick={() => handleWorkflowClick(workflow.id)}>
-        <h2>{workflow.name["en"]}</h2>
+        <div className='workflow-item' onClick={() => handleWorkflowClick(workflow.id)}>
+          <p>{workflow.name["en"]}</p>
         {expandedWorkflowId === workflow.id && (
           <div>
             <WorkflowComponent />
