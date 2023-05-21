@@ -44,6 +44,20 @@ const StarterPage: React.FC = () => {
                 >
                     Edit Hint
                 </button>
+                <button
+                    type="button"
+                    className="btn btn-info"
+                    onClick={() => handleRedirect('/showAllWorkflows')}
+                >
+                    Show all Workflows
+                </button>
+                <button
+                    type="button"
+                    className="btn btn-info"
+                    onClick={() => handleRedirect('/showAllHints')}
+                >
+                    Show all Hints
+                </button>
             </div>
         </div>
     );

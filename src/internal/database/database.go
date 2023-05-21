@@ -65,7 +65,7 @@ func (c *Client) LoadAllWorkflows() (w []workflows.Workflow, err error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	filter := bson.D{}
-	opt := options.Find().SetSort(bson.D{{Key: "pageLocation", Value: 1}})
+	opt := options.Find().SetSort(bson.D{{Key: "id.pageLocation", Value: 1}})
 	cursor, err := c.Collections.Workflows.Find(ctx, filter, opt)
 	if err != nil {
 		return
@@ -142,7 +142,8 @@ func (c *Client) LoadHints() (hints []hint.Hint, err error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	filter := bson.D{}
-	cursor, err := c.Collections.Hints.Find(ctx, filter)
+	opt := options.Find().SetSort(bson.D{{Key: "id.pageLocation", Value: 1}})
+	cursor, err := c.Collections.Hints.Find(ctx, filter, opt)
 	if err != nil {
 		return
 	}

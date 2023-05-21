@@ -20,9 +20,9 @@ func AddHintEndpoints() {
 // Return all hints available in the database
 // An error with an error message is returned in case something went wrong
 func getAllHints(w http.ResponseWriter, r *http.Request) {
-
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 	c.Connect()
-	hintList, err := c.LoadAllWorkflows()
+	hintList, err := c.LoadHints()
 	if err != nil {
 		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusBadRequest)
 	}
@@ -33,6 +33,7 @@ func getAllHints(w http.ResponseWriter, r *http.Request) {
 // Return a hint by a given start element
 // An error with an error message is returned in case something went wrong
 func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 	c.Connect()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
@@ -71,6 +72,7 @@ func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 // Create a new Hint with the given information
 // An error with an error message is returned in case something went wrong
 func createHint(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -99,6 +101,7 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 // Overwrite an already existing hint or create a new one if the hint does not exist already
 // An error with an error message is returned in case something went wrong
 func overwriteHint(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 	c.Connect()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
@@ -139,6 +142,7 @@ func overwriteHint(w http.ResponseWriter, r *http.Request) {
 // Delete the given hint
 // An error with an error message is returned in case something went wrong
 func deleteHint(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 	c.Connect()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {

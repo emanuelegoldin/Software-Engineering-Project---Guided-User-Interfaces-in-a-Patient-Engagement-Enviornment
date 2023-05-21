@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import axios, { AxiosResponse } from 'axios';
-import { Workflow } from './Workflow';
-import WorkflowComponent from './ShowWorkflow';
+import { Workflow } from '../../Workflow';
+import WorkflowComponent from '../../ShowWorkflow';
 import './ShowWorkflows.css';
 
 type WorkflowId = {"page-location":string, "start-element-click": string};
 
-const WorkflowPage = () => {
+const WorkflowsPage = () => {
   const [workflows, setWorkflows] = useState<Workflow[]>([]);
   const [expandedWorkflowId, setExpandedWorkflowId] = useState<WorkflowId | null>(null);
 
@@ -44,4 +44,4 @@ const WorkflowPage = () => {
   );
 };
 
-export default WorkflowPage;
+export default WorkflowsPage;
