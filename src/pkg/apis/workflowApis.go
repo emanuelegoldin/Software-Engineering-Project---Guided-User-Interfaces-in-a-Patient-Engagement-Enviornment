@@ -15,8 +15,10 @@ var c = database.NewClient()
 func AddWorkflowEndpoints() {
 	http.HandleFunc("/getAllWorkflows", getAllWorkflows)
 	http.HandleFunc("/getWorkflowByIdAndLanguage", getWorkflowByIdAndLanguage)
+	http.HandleFunc("/getWorkflowById", getWorkflowById)
 	http.HandleFunc("/createWorkflow", createWorkflow)
 	http.HandleFunc("/overwriteWorkflow", overwriteWorkflow)
+	http.HandleFunc("/replaceWorkflow", replaceWorkflow)
 	http.HandleFunc("/deleteWorkflow", deleteWorkflow)
 }
 
@@ -26,6 +28,27 @@ func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
 
 	c.Connect()
 	SendResult(w, c.Collections.Workflows)
+	c.MongoClient.Disconnect(context.Background())
+}
+
+func getWorkflowById(w http.ResponseWriter, r *http.Request) {
+	c.Connect()
+
+	queryparams := r.URL.Query()
+	url := queryparams.Get("url")
+	startElement := queryparams.Get("startElement")
+
+	workflowID := Workflow.WorkflowId{
+		PageLocation:      url,
+		StartElementClick: startElement,
+	}
+
+	workflow, err := c.LoadWorkflow(workflowID)
+	if err != nil {
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+	}
+
+	SendResult(w, workflow)
 	c.MongoClient.Disconnect(context.Background())
 }
 
@@ -71,6 +94,32 @@ func createWorkflow(w http.ResponseWriter, r *http.Request) {
 	}
 
 	err = c.StoreWorkflow(workflow)
+
+	if err != nil {
+		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	SendResult(w, "Workflow has been created successfully")
+	c.MongoClient.Disconnect(context.Background())
+}
+
+func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
+	body, err := ioutil.ReadAll(r.Body)
+	if err != nil {
+		http.Error(w, "Error reading request body", http.StatusBadRequest)
+		return
+	}
+
+	c.Connect()
+	workflow, err := Workflow.FromJson([]byte(body))
+
+	if err != nil {
+		http.Error(w, "Could not create workflow: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	err = c.ReplaceWorkflow(workflow)
 
 	if err != nil {
 		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusBadRequest)

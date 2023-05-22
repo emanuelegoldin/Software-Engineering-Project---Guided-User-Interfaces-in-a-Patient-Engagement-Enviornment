@@ -5,13 +5,14 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import ShowWorkflow from "./ShowWorkflow";
 import CreateWorkflow from "./CreateWorkflow";
+import EditWorkflow from "./EditWorkflow";
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
 );
 root.render(
   <React.StrictMode>
-    <CreateWorkflow />
+    <EditWorkflow />
   </React.StrictMode>
 );
 

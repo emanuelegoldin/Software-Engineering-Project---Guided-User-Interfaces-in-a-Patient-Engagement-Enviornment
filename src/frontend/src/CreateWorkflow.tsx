@@ -124,7 +124,7 @@ const CreateWorkflow: React.FC = () => {
                     }}/>
                 </div>
                 <div className="mb-3"><h2>Steps</h2>{workflow.steps.map((step, index) => (
-                    <StepComponent step={step} index={index} handleStepChange={handleStepChange}
+                    <StepComponent key={`step-${step.step}`} step={step} index={index} handleStepChange={handleStepChange}
                                    handleNestedStepChange={handleNestedStepChange}/>))}
                     <div className={"btn-group"}>
                         <button type="button" className="btn btn-primary" onClick={handleAddStep}>Add Step</button>
@@ -132,7 +132,6 @@ const CreateWorkflow: React.FC = () => {
                                 onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                         </button>
                     </div>
-
                 </div>
                 <button type="submit" className="btn btn-success float-end">Create Workflow</button>
             </form>
