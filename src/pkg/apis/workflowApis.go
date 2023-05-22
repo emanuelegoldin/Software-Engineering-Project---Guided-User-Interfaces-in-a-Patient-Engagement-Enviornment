@@ -44,7 +44,7 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 		StartElementClick: startElement,
 	}
 
-	workflow, err := c.LoadWorkflow(workflowID, language)
+	workflow, err := c.LoadLanguageSpecificVersionOfWorkflow(workflowID, language)
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
