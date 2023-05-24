@@ -1,5 +1,5 @@
 import {Step} from "./Step";
-import React, {useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import axios from "axios";
 
 export type Workflow = {
@@ -50,10 +50,10 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
     }
 
     // Handling changes for nested values
-    const handleNestedChange = (e: React.ChangeEvent<HTMLInputElement>, key: string, field: 'name' | 'description' | 'id') => {
+    const handleNestedChange = (data: string, key: string, field: 'name' | 'description' | 'id') => {
         setWorkflow({
             ...workflow,
-            [field]: {...workflow[field], [key]: e.target.value},
+            [field]: {...workflow[field], [key]: data},
         });
     };
 
@@ -64,27 +64,19 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
         });
     }
 
-    // TODO: Refactor
-    const handleNestedStepChange = (e: React.ChangeEvent<HTMLInputElement> | string, field: 'title' | 'description', lang: string, index: number) => {
+    const handleNestedStepChange = (data: string, field: 'title' | 'description', lang: string, index: number) => {
         let steps = [...workflow.steps];
-        if (typeof e == "string") {
-            steps[index] = {
-                ...steps[index],
-                [field]: {...steps[index][field], [lang]: e}
-            };
-        } else {
-            steps[index] = {
-                ...steps[index],
-                [field]: {...steps[index][field], [lang]: e.target.value},
-            };
-        }
+        steps[index] = {
+            ...steps[index],
+            [field]: {...steps[index][field], [lang]: data}
+        };
         setWorkflow({...workflow, steps: steps});
     };
 
 
-    const handleStepChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>, key: keyof Step, index: number) => {
+    const handleStepChange = (data: string, key: keyof Step, index: number) => {
         const steps = [...workflow.steps];
-        steps[index] = {...steps[index], [key]: e.target.value};
+        steps[index] = {...steps[index], [key]: data};
         setWorkflow({...workflow, steps});
     }
 

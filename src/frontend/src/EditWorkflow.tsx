@@ -5,6 +5,8 @@ import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import {useWorkflow} from "./Workflow";
 import StepComponent from "./StepComponent";
 import axios from "axios";
+import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
+import Accordion from "react-bootstrap/Accordion";
 
 
 const EditWorkflowComponent: React.FC = () => {
@@ -39,55 +41,64 @@ const EditWorkflowComponent: React.FC = () => {
     const availableLanguages = Object.keys(workflow.name);
 
     return (
-        <div className={'container mt-5'}>
-            <form onSubmit={handleSubmit}>
-                <div className="mb-3">
-                    <label className="form-label">Language:</label>
-                    <select className="form-select" value={language} onChange={e => setLanguage(e.target.value)}>
+        <Container className={'mt-5'}>
+            <h1>Edit Workflow</h1>
+            <Form onSubmit={handleSubmit}>
+                <div className="mt-3">
+                    <Form.Label>Language:</Form.Label>
+                    <Form.Select value={language} onChange={e => setLanguage(e.target.value)}>
                         {availableLanguages.map(lang => <option key={lang} value={lang}>{lang}</option>)}
-                    </select>
+                    </Form.Select>
                 </div>
-                <div className="input-group mb-3"><span className="input-group-text"
-                                                        id="addon-wrapping">Workflow Name</span><input
-                    type="text" name="en"
-                    value={workflow.name[language] || ''}
-                    onChange={(e) => handleNestedChange(e, language, 'name')}
-                    className="form-control"/></div>
+                <InputGroup className="mt-3">
+                    <InputGroup.Text>Workflow Name</InputGroup.Text>
+                    <Form.Control
+                        type="text"
+                        value={workflow.name[language] || ''}
+                        onChange={(e) => handleNestedChange(e.target.value, language, 'name')}/>
+                </InputGroup>
 
-                <div className={"input-group mb-3"}>
-                    <span className="input-group-text" id="addon-wrapping">URL</span><input type="text"
-                                                                                            name="page-location"
-                                                                                            value={workflow.id["page-location"]}
-                                                                                            onChange={(e) => handleNestedChange(e, 'page-location', 'id')}
-                                                                                            className="form-control"/>
-                    <span className="input-group-text" id="addon-wrapping">Start Element Selector</span><input
-                    type="text" name="start-element-click"
-                    value={workflow.id["start-element-click"]}
-                    onChange={(e) => handleNestedChange(e, 'start-element-click', 'id')}
-                    className="form-control"/>
-                </div>
-                <div className="mb-3">
-                    <label>Description:</label>
+                <InputGroup className={"mt-3"}>
+                    <InputGroup.Text>URL</InputGroup.Text>
+                    <Form.Control
+                        type="text"
+                        name="page-location"
+                        value={workflow.id["page-location"]}
+                        onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}/>
+                    <InputGroup.Text>Start Element Selector</InputGroup.Text>
+                    <Form.Control
+                        type="text" name="start-element-click"
+                        value={workflow.id["start-element-click"]}
+                        onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}/>
+                </InputGroup>
+                <div className="mt-3">
+                    <Form.Label>Description:</Form.Label>
                     <CKEditor editor={ClassicEditor} data={workflow.description[language] || ''}
                               onChange={(event, editor) => {
                                   const data = editor.getData();
                                   handleNestedCKEditorChange(data, language, 'description');
                               }}/>
                 </div>
-                <div className="mb-3"><h2>Steps</h2>{workflow.steps.map((step, index) => (
-                    <StepComponent key={`step-${step.step}`} step={step} index={index}
-                                   handleStepChange={handleStepChange}
-                                   handleNestedStepChange={handleNestedStepChange}/>))}
-                    <div className={"btn-group"}>
-                        <button type="button" className="btn btn-primary" onClick={handleAddStep}>Add Step</button>
-                        <button type={"button"} className="btn btn-danger"
+                <div className="mt-3"><h2>Steps</h2>
+                    <Accordion>
+                        {workflow.steps.map((step, index) => (
+                            <StepComponent key={`step-coermponent-${step.step}`} step={step} index={index}
+                                           handleStepChange={handleStepChange}
+                                           handleNestedStepChange={handleNestedStepChange}/>
+                        ))}
+                    </Accordion>
+
+                    <ButtonGroup className={"mt-3"}>
+                        <Button className="btn-primary" onClick={handleAddStep}>Add Step</Button>
+                        <Button className="btn-danger"
                                 onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
-                        </button>
-                    </div>
+                        </Button>
+                    </ButtonGroup>
+                    <Button type={'submit'} className={'mt-3 float-end btn-primary'}>Update Workflow</Button>
+
                 </div>
-                <button type={'submit'} className={'btn btn-primary'}>Submit</button>
-            </form>
-        </div>
+            </Form>
+        </Container>
     );
 };
 
