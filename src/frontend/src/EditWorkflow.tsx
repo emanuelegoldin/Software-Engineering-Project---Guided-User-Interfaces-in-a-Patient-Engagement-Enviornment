@@ -1,52 +1,28 @@
-import React, {useEffect, useState} from 'react';
-import axios from 'axios';
+import React, {useState} from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-import {Workflow} from "./Workflow";
+import {useWorkflow} from "./Workflow";
 import StepComponent from "./StepComponent";
-import {Step} from "./Step";
+import axios from "axios";
 
 
 const EditWorkflowComponent: React.FC = () => {
-    const [workflow, setWorkflow] = useState<Workflow | null>(null);
-    const [language, setLanguage] = useState('en');
+    const {
+        workflow,
+        handleNestedChange,
+        handleNestedStepChange,
+        handleStepChange,
+        handleAddStep,
+        handleRemoveStep,
+        handleNestedCKEditorChange
+    } = useWorkflow(null, "group/physician-portal/overview", "on-load");
 
-    useEffect(() => {
-        axios.get<Workflow>('http://localhost:8080/getWorkflowById?url=group/physician-portal/overview&startElement=on-load')
-            .then(response => {
-                setWorkflow(response.data);
-            });
-    }, [language]);
+    const [language, setLanguage] = useState('en');
 
     if (workflow === null) {
         return <div>Loading...</div>;
     }
-
-    // Handling changes for nested values
-    const handleNestedChange = (e: React.ChangeEvent<HTMLInputElement>, key: string, field: 'name' | 'description' | 'id') => {
-        setWorkflow({
-            ...workflow,
-            [field]: {...workflow[field], [key]: e.target.value},
-        });
-    };
-
-    // TODO: Refactor
-    const handleNestedStepChange = (e: React.ChangeEvent<HTMLInputElement> | string, field: 'title' | 'description', lang: string, index: number) => {
-        let steps = [...workflow.steps];
-        if (typeof e == "string") {
-            steps[index] = {
-                ...steps[index],
-                [field]: {...steps[index][field], [lang]: e}
-            };
-        } else {
-            steps[index] = {
-                ...steps[index],
-                [field]: {...steps[index][field], [lang]: e.target.value},
-            };
-        }
-        setWorkflow({...workflow, steps: steps});
-    };
 
     const handleSubmit = (e: React.FormEvent) => {
         console.log(workflow);
@@ -58,34 +34,6 @@ const EditWorkflowComponent: React.FC = () => {
                 console.log(response.data);
             });
     };
-
-    const handleStepChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>, key: keyof Step, index: number) => {
-        const steps = [...workflow.steps];
-        steps[index] = {...steps[index], [key]: e.target.value};
-        setWorkflow({...workflow, steps});
-    }
-
-
-    const handleAddStep = () => {
-        setWorkflow({
-            ...workflow,
-            steps: [...workflow.steps, {
-                "on-change": '',
-                "element-selector": '',
-                title: {'en': ''},
-                description: {'en': ''},
-                position: '',
-                step: workflow.steps.length + 1,
-            }]
-        });
-    };
-
-    const handleRemoveStep = (index: number) => {
-        const steps = [...workflow.steps];
-        steps.splice(index, 1);
-        setWorkflow({...workflow, steps});
-    };
-
 
     // get the available languages from the workflow name field
     const availableLanguages = Object.keys(workflow.name);
@@ -99,7 +47,8 @@ const EditWorkflowComponent: React.FC = () => {
                         {availableLanguages.map(lang => <option key={lang} value={lang}>{lang}</option>)}
                     </select>
                 </div>
-                <div className="input-group mb-3"><span className="input-group-text" id="addon-wrapping">Workflow Name</span><input
+                <div className="input-group mb-3"><span className="input-group-text"
+                                                        id="addon-wrapping">Workflow Name</span><input
                     type="text" name="en"
                     value={workflow.name[language] || ''}
                     onChange={(e) => handleNestedChange(e, language, 'name')}
@@ -119,10 +68,11 @@ const EditWorkflowComponent: React.FC = () => {
                 </div>
                 <div className="mb-3">
                     <label>Description:</label>
-                    <CKEditor editor={ClassicEditor} data={workflow.description[language] || ''} onChange={(event, editor) => {
-                        const data = editor.getData();
-                        setWorkflow({...workflow, description: {...workflow.description, language: data}});
-                    }}/>
+                    <CKEditor editor={ClassicEditor} data={workflow.description[language] || ''}
+                              onChange={(event, editor) => {
+                                  const data = editor.getData();
+                                  handleNestedCKEditorChange(data, language, 'description');
+                              }}/>
                 </div>
                 <div className="mb-3"><h2>Steps</h2>{workflow.steps.map((step, index) => (
                     <StepComponent key={`step-${step.step}`} step={step} index={index}
