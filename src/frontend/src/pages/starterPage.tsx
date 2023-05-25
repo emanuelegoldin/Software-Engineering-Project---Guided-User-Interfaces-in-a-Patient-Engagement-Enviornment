@@ -1,5 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import ElementList from '../components/FullPage';
+import SmallPage from '../components/SmallPage';
+import { Workflow } from '../Workflow';
+import { Hint } from '../components/Hint/Hint';
+import axios, { AxiosResponse } from 'axios';
 
 
 const StarterPage: React.FC = () => {
@@ -9,57 +14,52 @@ const StarterPage: React.FC = () => {
         navigate(path);
     };
 
+    const [width, setWidth] = useState(window.innerWidth);
+    const breakpoint = 768;
+
+    const [workflows, setWorkflows] = useState<Workflow[]>([]);
+    const [hints, setHints] = useState<Hint[]>([]);
+
+    useEffect(() => {
+        const handleWindowResize = () => setWidth(window.innerWidth);
+        window.addEventListener('resize', handleWindowResize);
+
+        return () => window.removeEventListener('resize', handleWindowResize);
+    }, []);
+
+    useEffect(() => {
+        const fetchWorkflows = async () => {
+        try {
+            const response: AxiosResponse<Workflow[]> = await axios.get('http://localhost:8080/getAllWorkflows');
+            setWorkflows(response.data);
+        } catch (error) {
+            console.error('Error fetching workflows:', error);
+        }
+        };
+        fetchWorkflows();
+    }, [width]);
+
+    useEffect(() => {
+        const fetchHints = async () => {
+        try {
+            const response: AxiosResponse<Hint[]> = await axios.get('http://localhost:8080/getAllHints');
+            setHints(response.data);
+        } catch (error) {
+            console.error('Error fetching Hints:', error);
+        }
+        };
+
+    fetchHints();
+    },[workflows, width])
+ 
     return (
-        <div>
-            <h1>Home</h1>
-            <form>
-                {/* Form fields go here */}
-            </form>
-            <div>
-                <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => handleRedirect('/createWorkflow')}
-                >
-                    Create Workflow
-                </button>
-                <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => handleRedirect('/editWorkflow')}
-                >
-                    Edit Workflow
-                </button>
-                <button
-                    type="button"
-                    className="btn btn-info"
-                    onClick={() => handleRedirect('/createHint')}
-                >
-                    Create Hint
-                </button>
-                <button
-                    type="button"
-                    className="btn btn-info"
-                    onClick={() => handleRedirect('/editHint')}
-                >
-                    Edit Hint
-                </button>
-                <button
-                    type="button"
-                    className="btn btn-info"
-                    onClick={() => handleRedirect('/showAllWorkflows')}
-                >
-                    Show all Workflows
-                </button>
-                <button
-                    type="button"
-                    className="btn btn-info"
-                    onClick={() => handleRedirect('/showAllHints')}
-                >
-                    Show all Hints
-                </button>
-            </div>
-        </div>
+        <>
+        {width < breakpoint ? (
+            <SmallPage workflows={workflows} hints={hints}/>
+        ) : (
+            <ElementList workflows={workflows} hints={hints}/>
+        )}
+        </>
     );
 };
 
