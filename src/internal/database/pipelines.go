@@ -60,4 +60,10 @@ var (
 			{Key: "description", Value: 1},
 		}
 	}
+
+	sortDocumentsByPageLocation func() bson.D = func() bson.D {
+		return bson.D{
+			{Key: "id.pageLocation", Value: 1},
+		}
+	}
 )

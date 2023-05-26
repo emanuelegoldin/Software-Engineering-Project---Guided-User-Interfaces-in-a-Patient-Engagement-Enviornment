@@ -24,6 +24,29 @@ type (
 			Hints     *mongo.Collection
 		}
 	}
+	Document interface {
+		workflows.Workflow | hint.Hint | WorkflowInfo | HintInfo
+	}
+
+	WorkflowInfo struct {
+		Id          workflows.WorkflowId `json:"id" bson:"id"`
+		Name        map[string]string    `json:"name" bson:"name"`
+		Description map[string]string    `json:"description" bson:"description"`
+	}
+
+	HintInfo struct {
+		Id          workflows.WorkflowId `bson:"id"`
+		Description map[string]string    `bson:"description"`
+	}
+)
+
+const (
+	WorkflowsCollection    = "workflows"
+	HintsCollection        = "hints"
+	Database               = "development_db"
+	ConnectionTimeout      = 20 * time.Second
+	QueryTimeout           = 10 * time.Second
+	ConnectionStringEnvVar = "CONN_STR"
 )
 
 var (
@@ -36,7 +59,7 @@ var (
 )
 
 func init() {
-	connStr, ok := os.LookupEnv("CONN_STR")
+	connStr, ok := os.LookupEnv(ConnectionStringEnvVar)
 	if !ok {
 		fmt.Println("Connection string not provided: setting host to localhost...")
 		connStr = "mongodb://admin:admin@localhost:27017"
@@ -46,69 +69,25 @@ func init() {
 
 func (c *Client) Connect() (err error) {
 	fmt.Printf("Connecting to %s ... \n", connectionString)
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), ConnectionTimeout)
 	defer cancel()
 	c.MongoClient, err = mongo.Connect(ctx, options.Client().ApplyURI(connectionString))
 	if err != nil {
 		return
 	}
-	c.MongoDatabase = c.MongoClient.Database("development_db")
-	c.Collections.Workflows = c.MongoDatabase.Collection("workflows")
-	c.Collections.Hints = c.MongoDatabase.Collection("hints")
+	c.MongoDatabase = c.MongoClient.Database(Database)
+	c.Collections.Workflows = c.MongoDatabase.Collection(WorkflowsCollection)
+	c.Collections.Hints = c.MongoDatabase.Collection(HintsCollection)
 	return
 }
 
 func NewClient() *Client {
 	return &client
 }
-func (c *Client) LoadAllWorkflows() (w []workflows.Workflow, err error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	filter := bson.D{}
-	opt := options.Find().SetSort(bson.D{{Key: "id.pageLocation", Value: 1}})
-	cursor, err := c.Collections.Workflows.Find(ctx, filter, opt)
-	if err != nil {
-		return
-	}
-	defer func(cursor *mongo.Cursor, ctx context.Context) {
-		err := cursor.Close(ctx)
-		if err != nil {
-			fmt.Println(err)
-		}
-	}(cursor, ctx)
-
-	for cursor.Next(ctx) {
-		var workflow workflows.Workflow
-		err = cursor.Decode(&workflow)
-		if err != nil {
-			if errors.Is(err, mongo.ErrNoDocuments) {
-				return []workflows.Workflow{}, ErrDocumentNotFound
-			}
-			return
-		}
-		w = append(w, workflow)
-	}
-	return
-}
-
-type Document interface {
-	workflows.Workflow | hint.Hint | WorkflowInfo | HintInfo
-}
-
-type WorkflowInfo struct {
-	Id          workflows.WorkflowId `json:"id" bson:"id"`
-	Name        map[string]string    `json:"name" bson:"name"`
-	Description map[string]string    `json:"description" bson:"description"`
-}
-
-type HintInfo struct {
-	Id          workflows.WorkflowId `bson:"id"`
-	Description map[string]string    `bson:"description"`
-}
 
 func getSingleDocument[Doc Document](coll *mongo.Collection, filter bson.D, opt *options.FindOneOptions) (d Doc, err error) {
 	// Set context
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), QueryTimeout)
 	defer cancel()
 
 	response := coll.FindOne(ctx, filter, opt)
@@ -125,7 +104,7 @@ func getSingleDocument[Doc Document](coll *mongo.Collection, filter bson.D, opt 
 
 func getMultipleDocuments[Doc Document](coll *mongo.Collection, filter bson.D, opt *options.FindOptions) (docs []Doc, err error) {
 	// Set context
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), QueryTimeout)
 	defer cancel()
 
 	cursor, err := coll.Find(ctx, filter, opt)
@@ -150,6 +129,14 @@ func getMultipleDocuments[Doc Document](coll *mongo.Collection, filter bson.D, o
 		}
 		docs = append(docs, doc)
 	}
+	return
+}
+
+func (c *Client) LoadAllWorkflows() (w []workflows.Workflow, err error) {
+	w, err = getMultipleDocuments[workflows.Workflow](
+		c.Collections.Workflows,
+		bson.D{},
+		options.Find().SetSort(sortDocumentsByPageLocation()))
 	return
 }
 
@@ -189,7 +176,7 @@ func (c *Client) LoadHints() (hints []hint.Hint, err error) {
 	hints, err = getMultipleDocuments[hint.Hint](
 		c.Collections.Hints,
 		bson.D{},
-		options.Find().SetSort(bson.D{{Key: "id.pageLocation", Value: 1}}))
+		options.Find().SetSort(sortDocumentsByPageLocation()))
 	return
 }
 
