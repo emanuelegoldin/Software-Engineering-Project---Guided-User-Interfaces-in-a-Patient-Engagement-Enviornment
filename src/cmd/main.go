@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 
+	db "src/internal/database"
 	"src/pkg/apis"
 	Hint "src/pkg/hint"
 	Workflow "src/pkg/workflow"
@@ -19,9 +20,12 @@ func init() {
 	// Add all the end points for the workflows to our http handler
 	apis.AddHintEndpoints(mux)
 	apis.AddWorkflowEndpoints(mux)
+
+	db.DBClient.Connect()
 }
 
 func main() {
+	defer db.DBClient.CloseConnection()
 	// generate intro.js code for the workflow
 	fmt.Println("*********** WORKFLOW ***********")
 	workflow, err := Workflow.FromFile("../tests/workflows/physician-overview-search-criteria.json")

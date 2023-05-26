@@ -1,10 +1,10 @@
 package apis
 
 import (
-	"context"
 	"encoding/json"
 	"io/ioutil"
 	"net/http"
+	db "src/internal/database"
 	Hint "src/pkg/hint"
 )
 
@@ -22,32 +22,27 @@ func AddHintEndpoints(mux *http.ServeMux) {
 // An error with an error message is returned in case something went wrong
 func getAllHints(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
-	c.Connect()
-	hintList, err := c.LoadHints()
+	hintList, err := db.DBClient.LoadHints()
 	if err != nil {
 		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusBadRequest)
 	}
 	SendResult(w, hintList)
-	c.MongoClient.Disconnect(context.Background())
 }
 
 func getAllHintsInfo(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
-	c.Connect()
 
-	hintList, err := c.GetAllHintsInfo()
+	hintList, err := db.DBClient.GetAllHintsInfo()
 	if err != nil {
 		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusBadRequest)
 	}
 	SendResult(w, hintList)
-	c.MongoClient.Disconnect(context.Background())
 }
 
 // Return a hint by a given start element
 // An error with an error message is returned in case something went wrong
 func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
-	c.Connect()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -73,13 +68,12 @@ func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 		StartElementClick: startElement,
 	}
 
-	hint, err := c.LoadHint(hintID, language)
+	hint, err := db.DBClient.LoadHint(hintID, language)
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
 
 	SendResult(w, hint)
-	c.MongoClient.Disconnect(context.Background())
 }
 
 // Create a new Hint with the given information
@@ -92,7 +86,6 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	c.Connect()
 	hint, err := Hint.FromJson([]byte(body))
 
 	if err != nil {
@@ -100,7 +93,7 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = c.StoreHints(hint)
+	err = db.DBClient.StoreHints(hint)
 
 	if err != nil {
 		http.Error(w, "Could not store hint: "+err.Error(), http.StatusBadRequest)
@@ -108,14 +101,12 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 	}
 
 	SendResult(w, "Hint has been created successfully")
-	c.MongoClient.Disconnect(context.Background())
 }
 
 // Overwrite an already existing hint or create a new one if the hint does not exist already
 // An error with an error message is returned in case something went wrong
 func overwriteHint(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
-	c.Connect()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -141,7 +132,7 @@ func overwriteHint(w http.ResponseWriter, r *http.Request) {
 		PageLocation:      url,
 		StartElementClick: startElement,
 	}
-	err = c.UpdateHints(hintID, key, value)
+	err = db.DBClient.UpdateHints(hintID, key, value)
 
 	if err != nil {
 		http.Error(w, "Could not overwrite hint: "+err.Error(), http.StatusBadRequest)
@@ -149,14 +140,12 @@ func overwriteHint(w http.ResponseWriter, r *http.Request) {
 	}
 
 	SendResult(w, "Hint has been overwritten successfully")
-	c.MongoClient.Disconnect(context.Background())
 }
 
 // Delete the given hint
 // An error with an error message is returned in case something went wrong
 func deleteHint(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
-	c.Connect()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -181,12 +170,11 @@ func deleteHint(w http.ResponseWriter, r *http.Request) {
 		StartElementClick: startElement,
 	}
 
-	err = c.DeleteHints(hintID)
+	err = db.DBClient.DeleteHints(hintID)
 
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
 
 	SendResult(w, "Hint has been deleted successfully")
-	c.MongoClient.Disconnect(context.Background())
 }

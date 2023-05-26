@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"os"
 	"time"
 
@@ -51,7 +52,7 @@ const (
 
 var (
 	connectionString string
-	client           Client
+	DBClient         Client
 
 	ErrDocumentAlreadyExists = fmt.Errorf("document already exists")
 	ErrDocumentNotFound      = fmt.Errorf("document not found")
@@ -81,8 +82,21 @@ func (c *Client) Connect() (err error) {
 	return
 }
 
+func (c *Client) CloseConnection() {
+	if c == nil {
+		return
+	}
+
+	err := c.MongoClient.Disconnect(context.TODO())
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println("Connection to MongoDB closed.")
+}
+
 func NewClient() *Client {
-	return &client
+	return &DBClient
 }
 
 func getSingleDocument[Doc Document](coll *mongo.Collection, filter bson.D, opt *options.FindOneOptions) (d Doc, err error) {
@@ -233,11 +247,11 @@ func doesDocumentExists(coll *mongo.Collection, pageLocation, startElement strin
 }
 
 func doesWorkflowExist(id workflows.WorkflowId) (bool, error) {
-	return doesDocumentExists(client.Collections.Workflows, id.PageLocation, id.StartElementClick)
+	return doesDocumentExists(DBClient.Collections.Workflows, id.PageLocation, id.StartElementClick)
 }
 
 func doHintsExist(id hint.HintId) (bool, error) {
-	return doesDocumentExists(client.Collections.Hints, id.PageLocation, id.StartElementClick)
+	return doesDocumentExists(DBClient.Collections.Hints, id.PageLocation, id.StartElementClick)
 }
 
 func (c *Client) DeleteWorkflow(id workflows.WorkflowId) error {
