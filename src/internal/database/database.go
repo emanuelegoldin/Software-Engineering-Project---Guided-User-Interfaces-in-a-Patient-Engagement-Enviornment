@@ -92,7 +92,18 @@ func (c *Client) LoadAllWorkflows() (w []workflows.Workflow, err error) {
 }
 
 type Document interface {
-	workflows.Workflow | hint.Hint
+	workflows.Workflow | hint.Hint | WorkflowInfo | HintInfo
+}
+
+type WorkflowInfo struct {
+	Id          workflows.WorkflowId `json:"id" bson:"id"`
+	Name        map[string]string    `json:"name" bson:"name"`
+	Description map[string]string    `json:"description" bson:"description"`
+}
+
+type HintInfo struct {
+	Id          workflows.WorkflowId `bson:"id"`
+	Description map[string]string    `bson:"description"`
 }
 
 func getSingleDocument[Doc Document](coll *mongo.Collection, filter bson.D, opt *options.FindOneOptions) (d Doc, err error) {
@@ -139,6 +150,22 @@ func getMultipleDocuments[Doc Document](coll *mongo.Collection, filter bson.D, o
 		}
 		docs = append(docs, doc)
 	}
+	return
+}
+
+func (c *Client) GetAllWorkflowsInfo() (workflowsInfo []WorkflowInfo, err error) {
+	workflowsInfo, err = getMultipleDocuments[WorkflowInfo](
+		c.Collections.Workflows,
+		bson.D{},
+		options.Find().SetProjection(projectWorkflowInfo()))
+	return
+}
+
+func (c *Client) GetAllHintsInfo() (hintsInfo []HintInfo, err error) {
+	hintsInfo, err = getMultipleDocuments[HintInfo](
+		c.Collections.Workflows,
+		bson.D{},
+		options.Find().SetProjection(projectHintsInfo()))
 	return
 }
 

@@ -12,12 +12,13 @@ import (
 var c = database.NewClient()
 
 // Add all the end points for the workflows to our http handler
-func AddWorkflowEndpoints() {
-	http.HandleFunc("/getAllWorkflows", getAllWorkflows)
-	http.HandleFunc("/getWorkflowByIdAndLanguage", getWorkflowByIdAndLanguage)
-	http.HandleFunc("/createWorkflow", createWorkflow)
-	http.HandleFunc("/overwriteWorkflow", overwriteWorkflow)
-	http.HandleFunc("/deleteWorkflow", deleteWorkflow)
+func AddWorkflowEndpoints(mux *http.ServeMux) {
+	mux.HandleFunc("/getAllWorkflows", getAllWorkflows)
+	mux.HandleFunc("/getAllWorkflowsInfo", getAllWorkflowsInfo)
+	mux.HandleFunc("/getWorkflowByIdAndLanguage", getWorkflowByIdAndLanguage)
+	mux.HandleFunc("/createWorkflow", createWorkflow)
+	mux.HandleFunc("/overwriteWorkflow", overwriteWorkflow)
+	mux.HandleFunc("/deleteWorkflow", deleteWorkflow)
 }
 
 // Return all workflows available in the database
@@ -26,6 +27,18 @@ func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	c.Connect()
 	workflowList, err := c.LoadAllWorkflows()
+	if err != nil {
+		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusBadRequest)
+	}
+	SendResult(w, workflowList)
+	c.MongoClient.Disconnect(context.Background())
+}
+
+func getAllWorkflowsInfo(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	c.Connect()
+
+	workflowList, err := c.GetAllWorkflowsInfo()
 	if err != nil {
 		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusBadRequest)
 	}

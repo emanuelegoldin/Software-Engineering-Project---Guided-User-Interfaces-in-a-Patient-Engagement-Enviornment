@@ -5,6 +5,8 @@ import SmallPage from '../components/SmallPage';
 import { Workflow } from '../Workflow';
 import { Hint } from '../components/Hint/Hint';
 import axios, { AxiosResponse } from 'axios';
+import { DocumentInfo } from '../components/Entity';
+import { getAllHintsEndpoint, getAllWorkflowsInfoEndpoint } from '../structures/Endpoints';
 
 
 const StarterPage: React.FC = () => {
@@ -17,8 +19,8 @@ const StarterPage: React.FC = () => {
     const [width, setWidth] = useState(window.innerWidth);
     const breakpoint = 768;
 
-    const [workflows, setWorkflows] = useState<Workflow[]>([]);
-    const [hints, setHints] = useState<Hint[]>([]);
+    const [workflows, setWorkflows] = useState<DocumentInfo[]>([]);
+    const [hints, setHints] = useState<DocumentInfo[]>([]);
 
     useEffect(() => {
         const handleWindowResize = () => setWidth(window.innerWidth);
@@ -30,7 +32,7 @@ const StarterPage: React.FC = () => {
     useEffect(() => {
         const fetchWorkflows = async () => {
         try {
-            const response: AxiosResponse<Workflow[]> = await axios.get('http://localhost:8080/getAllWorkflows');
+            const response: AxiosResponse<DocumentInfo[]> = await axios.get(getAllWorkflowsInfoEndpoint);
             setWorkflows(response.data);
         } catch (error) {
             console.error('Error fetching workflows:', error);
@@ -42,7 +44,7 @@ const StarterPage: React.FC = () => {
     useEffect(() => {
         const fetchHints = async () => {
         try {
-            const response: AxiosResponse<Hint[]> = await axios.get('http://localhost:8080/getAllHints');
+            const response: AxiosResponse<DocumentInfo[]> = await axios.get(getAllHintsEndpoint);
             setHints(response.data);
         } catch (error) {
             console.error('Error fetching Hints:', error);

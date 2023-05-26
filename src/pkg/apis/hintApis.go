@@ -9,12 +9,13 @@ import (
 )
 
 // AddHintEndpoints Add all the end points for the hints to our http handler
-func AddHintEndpoints() {
-	http.HandleFunc("/getAllHints", getAllHints)
-	http.HandleFunc("/getHintByIdAndLanguage", getHintByIdAndLanguage)
-	http.HandleFunc("/createHint", createHint)
-	http.HandleFunc("/overwriteHint", overwriteHint)
-	http.HandleFunc("/deleteHint", deleteHint)
+func AddHintEndpoints(mux *http.ServeMux) {
+	mux.HandleFunc("/getAllHints", getAllHints)
+	mux.HandleFunc("/getAllHintsinfo", getAllHintsInfo)
+	mux.HandleFunc("/getHintByIdAndLanguage", getHintByIdAndLanguage)
+	mux.HandleFunc("/createHint", createHint)
+	mux.HandleFunc("/overwriteHint", overwriteHint)
+	mux.HandleFunc("/deleteHint", deleteHint)
 }
 
 // Return all hints available in the database
@@ -23,6 +24,18 @@ func getAllHints(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	c.Connect()
 	hintList, err := c.LoadHints()
+	if err != nil {
+		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusBadRequest)
+	}
+	SendResult(w, hintList)
+	c.MongoClient.Disconnect(context.Background())
+}
+
+func getAllHintsInfo(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	c.Connect()
+
+	hintList, err := c.GetAllHintsInfo()
 	if err != nil {
 		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusBadRequest)
 	}

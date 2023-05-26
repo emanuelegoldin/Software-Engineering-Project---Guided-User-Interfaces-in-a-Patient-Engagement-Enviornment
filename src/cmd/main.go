@@ -11,6 +11,16 @@ import (
 	Workflow "src/pkg/workflow"
 )
 
+var (
+	mux = http.NewServeMux()
+)
+
+func init() {
+	// Add all the end points for the workflows to our http handler
+	apis.AddHintEndpoints(mux)
+	apis.AddWorkflowEndpoints(mux)
+}
+
 func main() {
 	// generate intro.js code for the workflow
 	fmt.Println("*********** WORKFLOW ***********")
@@ -36,22 +46,10 @@ func main() {
 	startServer := true
 
 	if startServer {
-		http.HandleFunc("/hello", helloHandler)
 		http.HandleFunc("/generateWorkflow", generateWorkflow)
 
-		addEndpoints()
-
-		log.Fatal(http.ListenAndServe(":8080", nil))
+		log.Fatal(http.ListenAndServe(":8080", mux))
 	}
-}
-
-func addEndpoints() {
-	apis.AddHintEndpoints()
-	apis.AddWorkflowEndpoints()
-}
-
-func helloHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintf(w, "Hello, World!")
 }
 
 func generateWorkflow(w http.ResponseWriter, r *http.Request) {

@@ -37,7 +37,7 @@ var (
 	projectWorkflowInfo func() bson.D = func() bson.D {
 		return bson.D{
 			{Key: "name", Value: 1},
-			{Key: "id.pageLocation", Value: 1},
+			{Key: "id", Value: 1},
 			{Key: "description", Value: 1},
 		}
 	}
@@ -56,7 +56,7 @@ var (
 
 	projectHintsInfo func() bson.D = func() bson.D {
 		return bson.D{
-			{Key: "id.pageLocation", Value: 1},
+			{Key: "id", Value: 1},
 			{Key: "description", Value: 1},
 		}
 	}
