@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Card } from 'react-bootstrap';
-import { Workflow } from '../Workflow';
-import { Hint } from './Hint/Hint';
 import { EntitiesProps, Entity } from './Entity';
 
 const GetAllContent : React.FC<EntitiesProps> = ({ entities }) => {
@@ -15,7 +13,7 @@ const GetAllContent : React.FC<EntitiesProps> = ({ entities }) => {
 
     return (
         <>
-            {entities.map((e, index) => {
+            {entities && entities.length > 0 && entities.map((e, index) => {
                 return(
                 <Card key={index}>
                     <Card.Title>{e.id['page-location']}</Card.Title>
@@ -27,6 +25,11 @@ const GetAllContent : React.FC<EntitiesProps> = ({ entities }) => {
                 </Card>
                 )
             })}
+            {entities && entities.length === 0 && (
+                <Card>
+                    <Card.Title>No elements found</Card.Title>
+                </Card>
+            )}
         </>
     )
 };

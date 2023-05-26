@@ -2,8 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ElementList from '../components/FullPage';
 import SmallPage from '../components/SmallPage';
-import { Workflow } from '../Workflow';
-import { Hint } from '../components/Hint/Hint';
 import axios, { AxiosResponse } from 'axios';
 import { DocumentInfo } from '../components/Entity';
 import { getAllHintsEndpoint, getAllWorkflowsInfoEndpoint } from '../structures/Endpoints';

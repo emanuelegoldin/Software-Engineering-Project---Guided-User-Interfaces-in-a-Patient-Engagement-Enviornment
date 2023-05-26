@@ -1,6 +1,3 @@
-import { Workflow } from "../Workflow";
-import { Hint } from "./Hint/Hint";
-
 export type Entity = DocumentInfo;
 
 export interface EntitiesProps {
@@ -25,4 +22,8 @@ export interface AllDocumentsProps {
 export type Id = {
     "page-location": string;
     "start-element-click": string;
+};
+
+export interface CreateButtonProps {
+    redirectTo: string;
 };
