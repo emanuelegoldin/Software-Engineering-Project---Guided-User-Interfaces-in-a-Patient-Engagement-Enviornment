@@ -34,6 +34,14 @@ var (
 		}
 	}
 
+	projectWorkflowInfo func() bson.D = func() bson.D {
+		return bson.D{
+			{Key: "name", Value: 1},
+			{Key: "id.pageLocation", Value: 1},
+			{Key: "description", Value: 1},
+		}
+	}
+
 	projectHintsLanguage func(string) bson.D = func(lang string) bson.D {
 		return bson.D{
 			{Key: "id", Value: 1},
@@ -43,6 +51,13 @@ var (
 			{Key: "hints.title." + lang, Value: 1},
 			{Key: "hints.description." + lang, Value: 1},
 			{Key: "hints.position", Value: 1},
+		}
+	}
+
+	projectHintsInfo func() bson.D = func() bson.D {
+		return bson.D{
+			{Key: "id.pageLocation", Value: 1},
+			{Key: "description", Value: 1},
 		}
 	}
 )
