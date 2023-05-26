@@ -35,8 +35,8 @@ type (
 	}
 
 	HintInfo struct {
-		Id          workflows.WorkflowId `bson:"id"`
-		Description map[string]string    `bson:"description"`
+		Id          workflows.WorkflowId `json:"id" bson:"id"`
+		Description map[string]string    `json:"description" bson:"description"`
 	}
 )
 
@@ -150,7 +150,7 @@ func (c *Client) GetAllWorkflowsInfo() (workflowsInfo []WorkflowInfo, err error)
 
 func (c *Client) GetAllHintsInfo() (hintsInfo []HintInfo, err error) {
 	hintsInfo, err = getMultipleDocuments[HintInfo](
-		c.Collections.Workflows,
+		c.Collections.Hints,
 		bson.D{},
 		options.Find().SetProjection(projectHintsInfo()))
 	return

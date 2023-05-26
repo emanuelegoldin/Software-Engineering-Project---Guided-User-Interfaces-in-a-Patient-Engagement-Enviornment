@@ -1,7 +1,7 @@
 import React from 'react';
-import { AllDocumentsProps, CreateButtonProps, EntitiesProps } from './Entity';
+import { CreateButtonProps } from './Entity';
 import { Button } from 'react-bootstrap';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 
 const CreateEntityButton : React.FC<CreateButtonProps> = ({ redirectTo }) => {
@@ -13,7 +13,7 @@ const CreateEntityButton : React.FC<CreateButtonProps> = ({ redirectTo }) => {
     return (
       <>
         <Button className='rounded-circle'
-        onClick={() => {handleRedirect()}}>
+        onClick={handleRedirect}>
             +
         </Button>
       </>

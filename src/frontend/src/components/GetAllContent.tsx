@@ -7,20 +7,25 @@ const GetAllContent : React.FC<EntitiesProps> = ({ entities }) => {
     const [showDetails, setShowDetails] = useState(false);
 
     // TODO: redirect to edit page
-    function editElement(element: Entity): void {
-        console.log(element);
+    function editElement(event: React.MouseEvent<HTMLButtonElement, MouseEvent>, element: Entity): void {
+        event.stopPropagation();
+        console.log("Clicked on edit: " + element);
+    }
+
+    function expand(): void {
+        setShowDetails(!showDetails);
     }
 
     return (
         <>
-            {entities && entities.length > 0 && entities.map((e, index) => {
+            {entities && entities.length > 0 && entities.map((entity, index) => {
                 return(
-                <Card key={index}>
-                    <Card.Title>{e.id['page-location']}</Card.Title>
+                <Card key={index} onClick={expand}>
+                    <Card.Title>{entity.id['page-location']}</Card.Title>
                     {showDetails && (
                         <>
-                        <Card.Text>{e.description['en']}</Card.Text>
-                        <Button onClick={() => editElement(e)}>edit</Button></>
+                        <Card.Text>{entity.description['en']}</Card.Text>
+                        <Button onClick={(e) => editElement(e, entity)}>edit</Button></>
                     )}
                 </Card>
                 )

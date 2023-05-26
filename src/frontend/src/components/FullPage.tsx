@@ -22,7 +22,7 @@ const ElementList : React.FC<AllDocumentsProps> = ({ workflows, hints}) => {
             </Col>
             <Col>
               <Row>
-                <h2>Workflows</h2>
+                <h2>Hints</h2>
                 <GetAllContent entities={hints} />
               </Row>
               <div className='d-flex justify-content-end'>

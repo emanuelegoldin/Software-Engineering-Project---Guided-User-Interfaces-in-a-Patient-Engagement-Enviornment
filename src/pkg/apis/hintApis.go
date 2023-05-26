@@ -11,7 +11,7 @@ import (
 // AddHintEndpoints Add all the end points for the hints to our http handler
 func AddHintEndpoints(mux *http.ServeMux) {
 	mux.HandleFunc("/getAllHints", getAllHints)
-	mux.HandleFunc("/getAllHintsinfo", getAllHintsInfo)
+	mux.HandleFunc("/getAllHintsInfo", getAllHintsInfo)
 	mux.HandleFunc("/getHintByIdAndLanguage", getHintByIdAndLanguage)
 	mux.HandleFunc("/createHint", createHint)
 	mux.HandleFunc("/overwriteHint", overwriteHint)

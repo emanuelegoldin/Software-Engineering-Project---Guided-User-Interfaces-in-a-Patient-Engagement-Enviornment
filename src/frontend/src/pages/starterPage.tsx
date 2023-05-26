@@ -4,7 +4,7 @@ import ElementList from '../components/FullPage';
 import SmallPage from '../components/SmallPage';
 import axios, { AxiosResponse } from 'axios';
 import { DocumentInfo } from '../components/Entity';
-import { getAllHintsEndpoint, getAllWorkflowsInfoEndpoint } from '../structures/Endpoints';
+import { getAllHintsEndpoint, getAllHintsInfoEndpoint, getAllWorkflowsInfoEndpoint } from '../structures/Endpoints';
 
 
 const StarterPage: React.FC = () => {
@@ -42,7 +42,7 @@ const StarterPage: React.FC = () => {
     useEffect(() => {
         const fetchHints = async () => {
         try {
-            const response: AxiosResponse<DocumentInfo[]> = await axios.get(getAllHintsEndpoint);
+            const response: AxiosResponse<DocumentInfo[]> = await axios.get(getAllHintsInfoEndpoint);
             setHints(response.data);
         } catch (error) {
             console.error('Error fetching Hints:', error);

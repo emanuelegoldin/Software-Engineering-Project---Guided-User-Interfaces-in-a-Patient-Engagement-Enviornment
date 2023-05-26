@@ -10,7 +10,7 @@ export const deleteWorkflowEndpoint = apiBase + '/deleteWorkflow';
 
 // Hint endpoints
 export const getAllHintsEndpoint = apiBase + '/getAllHints';
-export const getHintInfoEndpoint = apiBase + '/getHintInfo';
+export const getAllHintsInfoEndpoint = apiBase + '/getAllHintsInfo';
 export const getHintByIdAndLanguageEndpoint = apiBase + '/getHintByIdAndLanguage';
 export const createHintEndpoint = apiBase + '/createHint';
 export const overwriteHintEndpoint = apiBase + '/overwriteHint';
