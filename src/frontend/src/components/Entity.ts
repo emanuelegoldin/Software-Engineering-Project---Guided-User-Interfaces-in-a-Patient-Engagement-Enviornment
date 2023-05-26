@@ -2,6 +2,7 @@ export type Entity = DocumentInfo;
 
 export interface EntitiesProps {
     entities: Entity[];
+    editPage: string;
 };
 
 export type DocumentInfo = {
@@ -26,4 +27,8 @@ export type Id = {
 
 export interface CreateButtonProps {
     redirectTo: string;
+};
+
+export interface EditProps {
+    id: Id;
 };

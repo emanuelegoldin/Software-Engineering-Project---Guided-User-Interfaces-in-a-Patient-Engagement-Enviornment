@@ -17,13 +17,13 @@ const SmallPage : React.FC<AllDocumentsProps> = ({ workflows, hints }) => {
         className="mb-3"
       >
         <Tab eventKey="workflows" title="Workflows">
-          <GetAllContent entities={workflows} />
+          <GetAllContent entities={workflows} editPage='/editWorkflow'/>
           <div className='d-flex justify-content-end'>
             <CreateEntityButton redirectTo='/createWorkflow'/>
           </div>  
         </Tab>
         <Tab eventKey="hints" title="Hints">
-          <GetAllContent entities={hints} />
+          <GetAllContent entities={hints} editPage='/editHint'/>
           <div className='d-flex justify-content-end'>
             <CreateEntityButton redirectTo='/createHint'/>
           </div> 

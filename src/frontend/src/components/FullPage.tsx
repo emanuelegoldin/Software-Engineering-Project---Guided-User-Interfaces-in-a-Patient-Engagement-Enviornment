@@ -14,7 +14,7 @@ const ElementList : React.FC<AllDocumentsProps> = ({ workflows, hints}) => {
             <Col>
               <Row>
                 <h2>Workflows</h2>
-                <GetAllContent entities={workflows} />
+                <GetAllContent entities={workflows} editPage='/editWorkflow'/>
               </Row>
               <div className='d-flex justify-content-end'>
                 <CreateEntityButton redirectTo='/createWorkflow'/>
@@ -23,7 +23,7 @@ const ElementList : React.FC<AllDocumentsProps> = ({ workflows, hints}) => {
             <Col>
               <Row>
                 <h2>Hints</h2>
-                <GetAllContent entities={hints} />
+                <GetAllContent entities={hints} editPage='/editHint'/>
               </Row>
               <div className='d-flex justify-content-end'>
                 <CreateEntityButton redirectTo='/createHint'/>
