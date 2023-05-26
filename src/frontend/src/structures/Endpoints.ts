@@ -1,3 +1,4 @@
+// TODO: verify that the endpoints are correctly formatted (check api)
 const apiBase = process.env.API_BASE_URL || 'http://localhost:8080';
 
 // Workflow endpoints
@@ -8,7 +9,9 @@ export const getWorkflowByIdAndLanguageEndpoint = (url: string, startElement: st
 };
 export const createWorkflowEndpoint = apiBase + '/createWorkflow';
 export const overwriteWorkflowEndpoint = apiBase + '/overwriteWorkflow';
-export const deleteWorkflowEndpoint = apiBase + '/deleteWorkflow';
+export const deleteWorkflowEndpoint = (url: string, startElement: string) => {
+    return apiBase + '/deleteWorkflow?url=' + url + '&startElement=' + startElement;
+};
 
 // Hint endpoints
 export const getAllHintsEndpoint = apiBase + '/getAllHints';
@@ -18,4 +21,6 @@ export const getHintByIdAndLanguageEndpoint = (url: string, startElement: string
 };
 export const createHintEndpoint = apiBase + '/createHint';
 export const overwriteHintEndpoint = apiBase + '/overwriteHint';
-export const deleteHintEndpoint = apiBase + '/deleteHint';
+export const deleteHintEndpoint = (url: string, startElement: string) => {
+    return apiBase + '/deleteHint?url=' + url + '&startElement=' + startElement;
+};
