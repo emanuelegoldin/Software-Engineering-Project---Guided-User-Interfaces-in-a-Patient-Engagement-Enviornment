@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Tabs, Tab } from 'react-bootstrap';
 import GetAllContent from './GetAllContent';
 import { AllDocumentsProps } from './Entity';
+import CreateEntityButton from './CreateEntityButton';
 
 
 const SmallPage : React.FC<AllDocumentsProps> = ({ workflows, hints }) => {
@@ -17,9 +18,15 @@ const SmallPage : React.FC<AllDocumentsProps> = ({ workflows, hints }) => {
       >
         <Tab eventKey="workflows" title="Workflows">
           <GetAllContent entities={workflows} />
+          <div className='d-flex justify-content-end'>
+            <CreateEntityButton redirectTo='/createWorkflow'/>
+          </div>  
         </Tab>
         <Tab eventKey="hints" title="Hints">
           <GetAllContent entities={hints} />
+          <div className='d-flex justify-content-end'>
+            <CreateEntityButton redirectTo='/createHint'/>
+          </div> 
         </Tab>
       </Tabs>
     </>
