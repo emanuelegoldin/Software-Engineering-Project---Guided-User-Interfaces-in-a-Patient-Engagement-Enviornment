@@ -4,10 +4,14 @@ const apiBase = process.env.API_BASE_URL || 'http://localhost:8080';
 // Workflow endpoints
 export const getAllWorkflowsEndpoint = apiBase + '/getAllWorkflows';
 export const getAllWorkflowsInfoEndpoint = apiBase + '/getAllWorkflowsInfo';
+export const getWorkflowById = (url: string, startElement: string) => {
+    return apiBase + '/getWorkflowById?url=' + url + '&startElement=' + startElement;
+};
 export const getWorkflowByIdAndLanguageEndpoint = (url: string, startElement: string, language: string) => {
     return apiBase + '/getWorkflowByIdAndLanguage?url=' + url + '&startElement=' + startElement + '&language=' + language;
 };
 export const createWorkflowEndpoint = apiBase + '/createWorkflow';
+export const replaceWorkflowEndpoint = apiBase + '/replaceWorkflow';
 export const overwriteWorkflowEndpoint = apiBase + '/overwriteWorkflow';
 export const deleteWorkflowEndpoint = (url: string, startElement: string) => {
     return apiBase + '/deleteWorkflow?url=' + url + '&startElement=' + startElement;

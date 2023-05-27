@@ -97,7 +97,7 @@ func testReadExistingWorkflowFromDb(t *testing.T) {
 		},
 	}
 	for _, tc := range testCases {
-		got, err := c.LoadLanguageSpecificVersionOfWorkflow(tc.id, tc.language)
+		got, err := c.LoadWorkflowByIdAndLanguage(tc.id, tc.language)
 		if err != nil {
 			t.Fatalf("LoadWorkflow failed: %+v", err)
 		}

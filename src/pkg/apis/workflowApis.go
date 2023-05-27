@@ -1,7 +1,6 @@
 package apis
 
 import (
-	"context"
 	"encoding/json"
 	"io/ioutil"
 	"net/http"
@@ -28,9 +27,7 @@ func getAllWorkflowsInfo(w http.ResponseWriter, r *http.Request) {
 	SendResult(w, workflowList)
 }
 
-/* func getWorkflowById(w http.ResponseWriter, r *http.Request) {
-	c.Connect()
-
+func getWorkflowById(w http.ResponseWriter, r *http.Request) {
 	queryparams := r.URL.Query()
 	url := queryparams.Get("url")
 	startElement := queryparams.Get("startElement")
@@ -40,14 +37,13 @@ func getAllWorkflowsInfo(w http.ResponseWriter, r *http.Request) {
 		StartElementClick: startElement,
 	}
 
-	workflow, err := c.LoadWorkflow(workflowID)
+	workflow, err := db.DBClient.LoadWorkflow(workflowID)
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
 
 	SendResult(w, workflow)
-	c.MongoClient.Disconnect(context.Background())
-} */
+}
 
 // Return a workflow by a given start element
 // An error with an error message is returned in case something went wrong
@@ -63,7 +59,7 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 		StartElementClick: startElement,
 	}
 
-	workflow, err := db.DBClient.LoadWorkflow(workflowID, language)
+	workflow, err := db.DBClient.LoadWorkflowByIdAndLanguage(workflowID, language)
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
@@ -103,8 +99,6 @@ func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
 		return
 	}
-
-	c.Connect()
 	workflow, err := Workflow.FromJson([]byte(body))
 
 	if err != nil {
@@ -112,7 +106,7 @@ func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = c.ReplaceWorkflow(workflow)
+	err = db.DBClient.ReplaceWorkflow(workflow)
 
 	if err != nil {
 		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusBadRequest)
@@ -120,7 +114,6 @@ func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
 	}
 
 	SendResult(w, "Workflow has been created successfully")
-	c.MongoClient.Disconnect(context.Background())
 }
 
 // Overwrite an already existing workflow or create a new one if the workflow does not exist already

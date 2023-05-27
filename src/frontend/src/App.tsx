@@ -6,6 +6,7 @@ import StarterPage from "./pages/starterPage";
 
 import "intro.js/introjs.css";
 import "./App.css";
+import EditWorkflowComponent from './EditWorkflow';
 
 const App = () => {
   return (
@@ -14,6 +15,7 @@ const App = () => {
           <Route path="/createHint" element={<AddHintForm/>} />
           <Route path="/editHint" element={<EditHintPage/>} />
           <Route path="/createWorkflow" element={<CreateWorkflow/>} />
+          <Route path="/editWorkflow" element={<EditWorkflowComponent/>} />
       </Routes>
   );
 };

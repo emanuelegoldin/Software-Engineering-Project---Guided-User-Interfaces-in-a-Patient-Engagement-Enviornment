@@ -1,6 +1,7 @@
 import {Step} from "./Step";
 import React, {useEffect, useState} from "react";
 import axios from "axios";
+import { getWorkflowById } from "./structures/Endpoints";
 
 export type Workflow = {
     _id?: string;
@@ -33,7 +34,7 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
     useEffect(() => {
             const fetchData = async () => {
                 setIsLoading(true);
-                axios.get<Workflow>(`http://localhost:8080/getWorkflowById?url=${url}&startElement=${startElement}`)
+                axios.get<Workflow>(getWorkflowById(url, startElement))
                     .then(response => {
                         setWorkflow(response.data);
                         // get available languages from the entries of the name object

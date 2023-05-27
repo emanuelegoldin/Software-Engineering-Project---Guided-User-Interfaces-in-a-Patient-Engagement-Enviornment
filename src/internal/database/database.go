@@ -154,19 +154,11 @@ func (c *Client) LoadAllWorkflows() (w []workflows.Workflow, err error) {
 	return
 }
 
-func (c *Client) LoadWorkflowAllLanguages(id workflows.WorkflowId) (w workflows.Workflow, err error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	filter := matchId(id.PageLocation, id.StartElementClick)
-	res := c.Collections.Workflows.FindOne(ctx, filter)
-
-	err = res.Decode(&w)
-	if err != nil {
-		if errors.Is(err, mongo.ErrNoDocuments) {
-			return workflows.Workflow{}, ErrDocumentNotFound
-		}
-		return
-	}
+func (c *Client) LoadWorkflow(id workflows.WorkflowId) (w workflows.Workflow, err error) {
+	w, err = getSingleDocument[workflows.Workflow](
+		c.Collections.Workflows,
+		matchId(id.PageLocation, id.StartElementClick),
+		options.FindOne())
 	return
 }
 
@@ -194,7 +186,7 @@ func (c *Client) LoadWorkflowsByPage(pageLocation string, lang string) (w []work
 	return
 }
 
-func (c *Client) LoadWorkflow(id workflows.WorkflowId, lang string) (w workflows.Workflow, err error) {
+func (c *Client) LoadWorkflowByIdAndLanguage(id workflows.WorkflowId, lang string) (w workflows.Workflow, err error) {
 	w, err = getSingleDocument[workflows.Workflow](
 		c.Collections.Workflows,
 		matchId(id.PageLocation, id.StartElementClick),

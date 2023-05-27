@@ -4,6 +4,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import {Workflow} from "./Workflow";
+import { getWorkflowByIdAndLanguageEndpoint } from './structures/Endpoints';
 
 
 type Step = {
@@ -24,7 +25,7 @@ const WorkflowComponent: React.FC = () => {
     const [language, setLanguage] = useState('en');
 
     useEffect(() => {
-        axios.get<Workflow>('http://localhost:8080/getWorkflowByIdAndLanguage?url=/group/physician-portal/overview&startElement=on-load&language=en')
+        axios.get<Workflow>(getWorkflowByIdAndLanguageEndpoint('/group/physician-portal/overview', 'on-load', 'en'))
             .then(response => {
                 setWorkflow(response.data);
             });

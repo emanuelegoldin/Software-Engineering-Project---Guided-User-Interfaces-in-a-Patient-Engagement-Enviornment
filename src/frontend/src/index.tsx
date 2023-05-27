@@ -6,6 +6,7 @@ import { BrowserRouter } from 'react-router-dom';
 import ShowWorkflow from "./ShowWorkflow";
 import CreateWorkflow from "./CreateWorkflow";
 import EditWorkflow from "./EditWorkflow";
+import App from './App';
 
 const root = ReactDOM.createRoot(
     document.getElementById('root') as HTMLElement

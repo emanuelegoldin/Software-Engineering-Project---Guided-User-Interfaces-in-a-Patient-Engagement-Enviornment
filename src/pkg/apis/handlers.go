@@ -15,8 +15,10 @@ const (
 	// Workflow endpoints
 	getAllWorkflowsEndpoint            = "/getAllWorkflows"
 	getAllWorkflowsInfoEndpoint        = "/getAllWorkflowsInfo"
+	getWorkflowByIdEndpoint            = "/getWorkflowById"
 	getWorkflowByIdAndLanguageEndpoint = "/getWorkflowByIdAndLanguage"
 	createWorkflowEndpoint             = "/createWorkflow"
+	replaceWorkflowEndpoint            = "/replaceWorkflow"
 	overwriteWorkflowEndpoint          = "/overwriteWorkflow"
 	deleteWorkflowEndpoint             = "/deleteWorkflow"
 	// Hint endpoints
@@ -32,11 +34,6 @@ const (
 	// CORS origin
 	origin = "*"
 )
-
-/*
-* mux.HandleFunc("/generateWorkflow", generateWorkflow)
-* mux.HandleFunc("/generateHints", generateHints)
- */
 
 type (
 	rootHandler func(http.ResponseWriter, *http.Request) error
@@ -68,6 +65,8 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 			generateWorkflow(w, r)
 		case createWorkflowEndpoint:
 			createWorkflow(w, r)
+		case replaceWorkflowEndpoint:
+			replaceWorkflow(w, r)
 		case overwriteWorkflowEndpoint:
 			overwriteWorkflow(w, r)
 		case generateHintsEndpoint:
@@ -84,6 +83,8 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 			getAllWorkflows(w, r)
 		case getAllWorkflowsInfoEndpoint:
 			getAllWorkflowsInfo(w, r)
+		case getWorkflowByIdEndpoint:
+			getWorkflowById(w, r)
 		case getWorkflowByIdAndLanguageEndpoint:
 			getWorkflowByIdAndLanguage(w, r)
 		case getAllHintsEndpoint:
