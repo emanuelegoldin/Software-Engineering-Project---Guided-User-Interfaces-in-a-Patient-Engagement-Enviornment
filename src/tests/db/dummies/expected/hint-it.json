@@ -10,7 +10,7 @@
     "type": "hints",
     "hints": [
       {
-        "element-selector": "selectro",
+        "elementSelector": "selectro",
         "title": {
           "it": "Primo aiuto"
         },

@@ -8,20 +8,9 @@ import (
 	Workflow "src/pkg/workflow"
 )
 
-// Add all the end points for the workflows to our http handler
-func AddWorkflowEndpoints(mux *http.ServeMux) {
-	mux.HandleFunc("/getAllWorkflows", getAllWorkflows)
-	mux.HandleFunc("/getAllWorkflowsInfo", getAllWorkflowsInfo)
-	mux.HandleFunc("/getWorkflowByIdAndLanguage", getWorkflowByIdAndLanguage)
-	mux.HandleFunc("/createWorkflow", createWorkflow)
-	mux.HandleFunc("/overwriteWorkflow", overwriteWorkflow)
-	mux.HandleFunc("/deleteWorkflow", deleteWorkflow)
-}
-
 // Return all workflows available in the database
 // An error with an error message is returned in case something went wrong
 func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	workflowList, err := db.DBClient.LoadAllWorkflows()
 	if err != nil {
 		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusBadRequest)
@@ -30,7 +19,6 @@ func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
 }
 
 func getAllWorkflowsInfo(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 
 	workflowList, err := db.DBClient.GetAllWorkflowsInfo()
 	if err != nil {
@@ -42,7 +30,6 @@ func getAllWorkflowsInfo(w http.ResponseWriter, r *http.Request) {
 // Return a workflow by a given start element
 // An error with an error message is returned in case something went wrong
 func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 
 	queryparams := r.URL.Query()
 	url := queryparams.Get("url")
@@ -65,7 +52,6 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 // Create a new Workflow with the given information
 // An error with an error message is returned in case something went wrong
 func createWorkflow(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -92,7 +78,6 @@ func createWorkflow(w http.ResponseWriter, r *http.Request) {
 // Overwrite an already existing workflow or create a new one if the workflow does not exist already
 // An error with an error message is returned in case something went wrong
 func overwriteWorkflow(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -131,7 +116,6 @@ func overwriteWorkflow(w http.ResponseWriter, r *http.Request) {
 // Delete the given workflow
 // An error with an error message is returned in case something went wrong
 func deleteWorkflow(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)

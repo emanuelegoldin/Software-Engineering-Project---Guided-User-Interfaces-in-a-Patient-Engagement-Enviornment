@@ -62,7 +62,7 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 		w.WriteHeader(http.StatusNoContent)
 		return nil
 	case http.MethodPost:
-		//w.Header().Set("Access-Control-Allow-Origin", origin)
+		w.Header().Set("Access-Control-Allow-Origin", origin)
 		switch r.URL.Path {
 		case generateWorkflowEndpoint:
 			generateWorkflow(w, r)
@@ -78,6 +78,7 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 			overwriteHint(w, r)
 		}
 	case http.MethodGet:
+		w.Header().Set("Access-Control-Allow-Origin", origin)
 		switch r.URL.Path {
 		case getAllWorkflowsEndpoint:
 			getAllWorkflows(w, r)
@@ -99,34 +100,26 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 }
 
 func generateIntoJSCode[Doc utils.IntroEntity](w http.ResponseWriter, r *http.Request) {
-	if r.Method == "POST" {
-		buf := new(bytes.Buffer)
-		buf.ReadFrom(r.Body)
-		body := buf.Bytes()
+	buf := new(bytes.Buffer)
+	buf.ReadFrom(r.Body)
+	body := buf.Bytes()
 
-		fmt.Println("Received POST request with body:", body)
+	fmt.Println("Received POST request with body:", string(body))
 
-		document, err := utils.FromJson[Doc]([]byte(body))
+	document, err := utils.FromJson[Doc]([]byte(body))
 
-		if err != nil {
-			w.WriteHeader(http.StatusBadRequest)
-			w.Write([]byte(err.Error()))
-		}
-
-		introJSCode, err := document.GenerateIntroJSCode("en")
-		if err != nil {
-			w.WriteHeader(http.StatusInternalServerError)
-			w.Write([]byte(err.Error()))
-		}
-
-		// Send a response back to the client
-		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(introJSCode))
-	} else {
-		// Send a response back to the client
-		w.WriteHeader(http.StatusMethodNotAllowed)
-		w.Write([]byte("Only POST requests are allowed"))
+	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte(err.Error()))
 	}
+
+	introJSCode, err := document.GenerateIntroJSCode("en")
+	if err != nil {
+		w.Write([]byte(err.Error()))
+	}
+
+	// Send a response back to the client
+	w.Write([]byte(introJSCode))
 }
 
 func generateWorkflow(w http.ResponseWriter, r *http.Request) {

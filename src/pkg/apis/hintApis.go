@@ -8,20 +8,9 @@ import (
 	Hint "src/pkg/hint"
 )
 
-// AddHintEndpoints Add all the end points for the hints to our http handler
-func AddHintEndpoints(mux *http.ServeMux) {
-	mux.HandleFunc("/getAllHints", getAllHints)
-	mux.HandleFunc("/getAllHintsInfo", getAllHintsInfo)
-	mux.HandleFunc("/getHintByIdAndLanguage", getHintByIdAndLanguage)
-	mux.HandleFunc("/createHint", createHint)
-	mux.HandleFunc("/overwriteHint", overwriteHint)
-	mux.HandleFunc("/deleteHint", deleteHint)
-}
-
 // Return all hints available in the database
 // An error with an error message is returned in case something went wrong
 func getAllHints(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	hintList, err := db.DBClient.LoadHints()
 	if err != nil {
 		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusBadRequest)
@@ -30,7 +19,6 @@ func getAllHints(w http.ResponseWriter, r *http.Request) {
 }
 
 func getAllHintsInfo(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 
 	hintList, err := db.DBClient.GetAllHintsInfo()
 	if err != nil {
@@ -42,7 +30,6 @@ func getAllHintsInfo(w http.ResponseWriter, r *http.Request) {
 // Return a hint by a given start element
 // An error with an error message is returned in case something went wrong
 func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 
 	queryparams := r.URL.Query()
 	url := queryparams.Get("url")
@@ -65,7 +52,6 @@ func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 // Create a new Hint with the given information
 // An error with an error message is returned in case something went wrong
 func createHint(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -92,7 +78,6 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 // Overwrite an already existing hint or create a new one if the hint does not exist already
 // An error with an error message is returned in case something went wrong
 func overwriteHint(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
@@ -131,7 +116,6 @@ func overwriteHint(w http.ResponseWriter, r *http.Request) {
 // Delete the given hint
 // An error with an error message is returned in case something went wrong
 func deleteHint(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
