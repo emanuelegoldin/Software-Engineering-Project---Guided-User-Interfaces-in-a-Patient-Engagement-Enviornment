@@ -28,7 +28,7 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
     const [availableLanguages, setAvailableLanguages] = React.useState(['en']);
-    const [language, setLanguage] = React.useState('en');
+    const [selectedLanguage, setSelectedLanguage] = React.useState('en');
 
     useEffect(() => {
             const fetchData = async () => {
@@ -43,7 +43,7 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
                 });
             };
             if (workflow === null) {
-                fetchData().then(r => setIsLoading(false));
+                fetchData().then(() => setIsLoading(false));
             }
         }, [workflow, url, startElement]
     );
@@ -56,7 +56,7 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
         if (availableLanguages.includes(lang) || lang.trim() === '') {
             return;
         }
-        setLanguage(lang);
+        setSelectedLanguage(lang);
         setAvailableLanguages([...availableLanguages, lang]);
         workflow.name[lang] = '';
         workflow.description[lang] = '';
@@ -121,8 +121,8 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
         handleRemoveStep,
         handleAddLanguage,
         availableLanguages,
-        setLanguage,
-        language,
+        setSelectedLanguage,
+        selectedLanguage,
     };
 
 };

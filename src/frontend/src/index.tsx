@@ -15,7 +15,7 @@ root.render(
         <br/>
         <br/>
         <hr/>
-        {/*<EditWorkflow/>*/}
+        <EditWorkflow/>
     </React.StrictMode>
 );
 

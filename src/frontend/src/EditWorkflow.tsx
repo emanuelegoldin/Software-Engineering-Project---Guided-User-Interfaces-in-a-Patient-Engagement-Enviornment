@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -7,6 +7,8 @@ import StepComponent from "./StepComponent";
 import axios from "axios";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
+import CreateAndEditorNavigationComponent from "./CreateAndEditorNavigationComponent";
+import "./workflow.css"
 
 
 const EditWorkflowComponent: React.FC = () => {
@@ -19,8 +21,8 @@ const EditWorkflowComponent: React.FC = () => {
         handleRemoveStep,
         handleAddLanguage,
         availableLanguages,
-        setLanguage,
-        language
+        setSelectedLanguage,
+        selectedLanguage
     } = useWorkflow(null, "group/physician-portal/overview", "on-load");
 
 
@@ -41,16 +43,19 @@ const EditWorkflowComponent: React.FC = () => {
 
 
     return (
-        <Container className={'mt-5'}>
-            <h1>Edit Workflow</h1>
+        <Container>
+            <CreateAndEditorNavigationComponent handleAddLanguage={handleAddLanguage}
+                                                setSelectedLanguage={setSelectedLanguage}
+                                                selectedLanguage={selectedLanguage}
+                                                availableLanguages={availableLanguages}
+                                                title={"Edit Workflow"}/>
             <Form onSubmit={handleSubmit}>
-
                 <InputGroup className="mt-3">
                     <InputGroup.Text>Workflow Name</InputGroup.Text>
                     <Form.Control
                         type="text"
-                        value={workflow.name[language] || ''}
-                        onChange={(e) => handleNestedChange(e.target.value, language, 'name')}/>
+                        value={workflow.name[selectedLanguage] || ''}
+                        onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}/>
                 </InputGroup>
 
                 <InputGroup className={"mt-3"}>
@@ -68,10 +73,11 @@ const EditWorkflowComponent: React.FC = () => {
                 </InputGroup>
                 <div className="mt-3">
                     <Form.Label>Description:</Form.Label>
-                    <CKEditor editor={ClassicEditor} data={workflow.description[language] || ''}
+                    <CKEditor key={`ckeditor-edit-${selectedLanguage}`} editor={ClassicEditor}
+                              data={workflow.description[selectedLanguage] || ''}
                               onChange={(event, editor) => {
                                   const data = editor.getData();
-                                  handleNestedChange(data, language, 'description');
+                                  handleNestedChange(data, selectedLanguage, 'description');
                               }}/>
                 </div>
                 <div className="mt-3"><h2>Steps</h2>
@@ -80,7 +86,7 @@ const EditWorkflowComponent: React.FC = () => {
                             <StepComponent key={`step-coermponent-${step.step}`} step={step} index={index}
                                            handleStepChange={handleStepChange}
                                            handleNestedStepChange={handleNestedStepChange}
-                                           language={language}/>
+                                           language={selectedLanguage}/>
                         ))}
                     </Accordion>
 
