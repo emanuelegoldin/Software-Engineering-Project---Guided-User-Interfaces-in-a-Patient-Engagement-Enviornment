@@ -5,8 +5,10 @@ import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import StepComponent from "./StepComponent";
 import {useWorkflow} from "./Workflow";
-import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
+import {Button, ButtonGroup, Container, Form, InputGroup, Navbar} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
+// import css
+import './workflow.css';
 
 
 const CreateWorkflow: React.FC = () => {
@@ -17,15 +19,23 @@ const CreateWorkflow: React.FC = () => {
         handleStepChange,
         handleAddStep,
         handleRemoveStep,
-        handleNestedCKEditorChange
+        handleNestedCKEditorChange,
+        handleAddLanguage,
+        availableLanguages,
+        setLanguage,
+        language
     } = useWorkflow({
         id: {
             "page-location": '',
             "start-element-click": '',
         },
         type: 'workflow-guidance',
-        name: {},
-        description: {},
+        name: {
+            "en": '',
+        },
+        description: {
+            "en": '',
+        },
         steps: [],
         labels: {
             next: '>',
@@ -34,6 +44,7 @@ const CreateWorkflow: React.FC = () => {
         },
     }, "", "");
 
+    const [newLanguage, setNewLanguage] = React.useState("");
 
     //
     const handleSubmit = (e: React.FormEvent) => {
@@ -52,14 +63,38 @@ const CreateWorkflow: React.FC = () => {
     // Rest of the code from the previous example goes here...
 
     return (
-        <Container className={"container mt-5"}>
-            <h1>Create a new Workflow</h1>
+        <Container className={"container"}>
+            <Navbar sticky="top" bg={"white"} className={"mb-2"}>
+                <Container fluid>
+                    <Navbar.Brand href="">Create a new Workflow</Navbar.Brand>
+                    <div className={"d-flex gap-2"}>
+                        <Form className={"d-flex"}>
+                            <Form.Control
+                                id={"addLanguage"}
+                                type="text"
+                                placeholder="New Language"
+                                className="me-2"
+                                value={newLanguage}
+                                onChange={(e) => setNewLanguage(e.target.value)}
+                            />
+                            <Button variant="outline-success" onClick={(e) => handleAddLanguage(newLanguage)}>Add
+                                Language</Button>
+                        </Form>
+                        <Form>
+                            <Form.Select value={language} onChange={e => setLanguage(e.target.value)}>
+                                {availableLanguages.map(lang => <option key={lang} value={lang}>{lang}</option>)}
+                            </Form.Select>
+                        </Form>
+                    </div>
+                </Container>
+            </Navbar>
+
             <Form onSubmit={handleSubmit} className={"mt-3"}>
                 <InputGroup className="mb-3">
                     <InputGroup.Text>Workflow Name</InputGroup.Text>
                     <Form.Control
                         type="text"
-                        value={workflow.name.en || ''}
+                        value={workflow.name[language]}
                         onChange={(e) => handleNestedChange(e.target.value, 'en', 'name')}
                     /></InputGroup>
 
@@ -79,7 +114,7 @@ const CreateWorkflow: React.FC = () => {
                 </InputGroup>
                 <Form.Group className="mt-3">
                     <Form.Label>Description:</Form.Label>
-                    <CKEditor editor={ClassicEditor} data={workflow.description.en || ''} onChange={(event, editor) => {
+                    <CKEditor editor={ClassicEditor} data={workflow.description[language]} onChange={(event, editor) => {
                         const data = editor.getData();
                         handleNestedCKEditorChange(data, 'en', 'description');
                     }}/>
@@ -90,7 +125,8 @@ const CreateWorkflow: React.FC = () => {
                         {workflow.steps.map((step, index) => (
                             <StepComponent key={`step-${step.step}`} step={step} index={index}
                                            handleStepChange={handleStepChange}
-                                           handleNestedStepChange={handleNestedStepChange}/>))}
+                                           handleNestedStepChange={handleNestedStepChange}
+                                           language={language}/>))}
                     </Accordion>
                     <ButtonGroup className={"mt-3"}>
                         <Button className="btn-primary" onClick={handleAddStep}>Add Step</Button>
@@ -98,7 +134,7 @@ const CreateWorkflow: React.FC = () => {
                                 onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                         </Button>
                     </ButtonGroup>
-                <Button type="submit" className="mt-3 btn-success float-end">Create Workflow</Button>
+                    <Button type="submit" className="mt-3 btn-success float-end">Create Workflow</Button>
 
                 </div>
             </Form>

@@ -17,10 +17,13 @@ const EditWorkflowComponent: React.FC = () => {
         handleStepChange,
         handleAddStep,
         handleRemoveStep,
-        handleNestedCKEditorChange
+        handleNestedCKEditorChange,
+        handleAddLanguage,
+        availableLanguages,
+        setLanguage,
+        language
     } = useWorkflow(null, "group/physician-portal/overview", "on-load");
 
-    const [language, setLanguage] = useState('en');
 
     if (workflow === null) {
         return <div>Loading...</div>;
@@ -37,19 +40,12 @@ const EditWorkflowComponent: React.FC = () => {
             });
     };
 
-    // get the available languages from the workflow name field
-    const availableLanguages = Object.keys(workflow.name);
 
     return (
         <Container className={'mt-5'}>
             <h1>Edit Workflow</h1>
             <Form onSubmit={handleSubmit}>
-                <div className="mt-3">
-                    <Form.Label>Language:</Form.Label>
-                    <Form.Select value={language} onChange={e => setLanguage(e.target.value)}>
-                        {availableLanguages.map(lang => <option key={lang} value={lang}>{lang}</option>)}
-                    </Form.Select>
-                </div>
+
                 <InputGroup className="mt-3">
                     <InputGroup.Text>Workflow Name</InputGroup.Text>
                     <Form.Control
@@ -84,7 +80,8 @@ const EditWorkflowComponent: React.FC = () => {
                         {workflow.steps.map((step, index) => (
                             <StepComponent key={`step-coermponent-${step.step}`} step={step} index={index}
                                            handleStepChange={handleStepChange}
-                                           handleNestedStepChange={handleNestedStepChange}/>
+                                           handleNestedStepChange={handleNestedStepChange}
+                                           language={language}/>
                         ))}
                     </Accordion>
 

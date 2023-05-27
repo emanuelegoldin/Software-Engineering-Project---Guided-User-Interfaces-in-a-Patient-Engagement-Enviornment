@@ -1,5 +1,5 @@
 import {Step} from "./Step";
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import axios from "axios";
 
 export type Workflow = {
@@ -25,9 +25,10 @@ export type Workflow = {
 
 export const useWorkflow = (initialState: Workflow | null, url: string, startElement: string) => {
     const [workflow, setWorkflow] = useState<Workflow | null>(initialState);
-
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
+    const [availableLanguages, setAvailableLanguages] = React.useState(['en']);
+    const [language, setLanguage] = React.useState('en');
 
     useEffect(() => {
             const fetchData = async () => {
@@ -35,6 +36,8 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
                 axios.get<Workflow>(`http://localhost:8080/getWorkflowById?url=${url}&startElement=${startElement}`)
                     .then(response => {
                         setWorkflow(response.data);
+                        // get available languages from the entries of the name object
+                        setAvailableLanguages(Object.keys(response.data.name));
                     }).catch(err => {
                     setError(err.message)
                 });
@@ -47,6 +50,16 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
 
     if (workflow === null) {
         return {workflow: null, isLoading, error};
+    }
+
+    const handleAddLanguage = (lang: string) => {
+        if (availableLanguages.includes(lang) || lang.trim() === '') {
+            return;
+        }
+        setLanguage(lang);
+        setAvailableLanguages([...availableLanguages, lang]);
+        workflow.name[lang] = '';
+        workflow.description[lang] = '';
     }
 
     // Handling changes for nested values
@@ -108,7 +121,11 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
         handleStepChange,
         handleAddStep,
         handleRemoveStep,
-        handleNestedCKEditorChange
+        handleNestedCKEditorChange,
+        handleAddLanguage,
+        availableLanguages,
+        setLanguage,
+        language,
     };
 
 };
