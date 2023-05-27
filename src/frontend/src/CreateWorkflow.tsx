@@ -10,6 +10,7 @@ import Accordion from "react-bootstrap/Accordion";
 // import css
 import './workflow.css';
 import CreateAndEditorNavigationComponent from "./CreateAndEditorNavigationComponent";
+import { createWorkflowEndpoint } from './structures/Endpoints';
 
 
 const CreateWorkflow: React.FC = () => {
@@ -52,7 +53,7 @@ const CreateWorkflow: React.FC = () => {
     const handleSubmit = (e: React.FormEvent) => {
         console.log(workflow);
         e.preventDefault();
-        axios.post('http://localhost:8080/createWorkflow', workflow)
+        axios.post(createWorkflowEndpoint, workflow)
             .then(response => {
                 console.log(response.data);
             });

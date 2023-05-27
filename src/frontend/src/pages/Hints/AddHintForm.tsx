@@ -6,6 +6,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import HintElementComponent from "./HintElementComponent";
 import {Hint} from "../../components/Hint/Hint";
 import {HintElement, HintPosition} from "../../components/Hint/HintElement";
+import { createHintEndpoint } from '../../structures/Endpoints';
 
 
 const CreateHint: React.FC = () => {
@@ -81,7 +82,7 @@ const CreateHint: React.FC = () => {
     const handleSubmit = (e: React.FormEvent) => {
         console.log(hint);
         e.preventDefault();
-        axios.post('http://localhost:8080/createHint', hint)
+        axios.post(createHintEndpoint, hint)
             .then(response => {
                 console.log(response.data);
             });
