@@ -60,22 +60,19 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
         setAvailableLanguages([...availableLanguages, lang]);
         workflow.name[lang] = '';
         workflow.description[lang] = '';
+        workflow.steps.forEach(step => {
+            step.title[lang] = '';
+            step.description[lang] = '';
+        });
     }
 
     // Handling changes for nested values
-    const handleNestedChange = (data: string, key: string, field: 'name' | 'description' | 'id') => {
+    const handleNestedChange = (data: string, lang: string, field: 'name' | 'description' | 'id') => {
         setWorkflow({
             ...workflow,
-            [field]: {...workflow[field], [key]: data},
+            [field]: {...workflow[field], [lang]: data},
         });
     };
-
-    const handleNestedCKEditorChange = (data: string, key: string, field: 'name' | 'description' | 'id') => {
-        setWorkflow({
-            ...workflow,
-            [field]: {...workflow[field], [key]: data},
-        });
-    }
 
     const handleNestedStepChange = (data: string, field: 'title' | 'description', lang: string, index: number) => {
         let steps = [...workflow.steps];
@@ -100,8 +97,9 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
             steps: [...workflow.steps, {
                 "on-change": '',
                 "element-selector": '',
-                title: {'en': ''},
-                description: {'en': ''},
+                // empty title and description for each language
+                title: Object.fromEntries(availableLanguages.map(lang => [lang, ''])),
+                description: Object.fromEntries(availableLanguages.map(lang => [lang, ''])),
                 position: '',
                 step: workflow.steps.length + 1,
             }]
@@ -121,7 +119,6 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
         handleStepChange,
         handleAddStep,
         handleRemoveStep,
-        handleNestedCKEditorChange,
         handleAddLanguage,
         availableLanguages,
         setLanguage,

@@ -17,7 +17,6 @@ const EditWorkflowComponent: React.FC = () => {
         handleStepChange,
         handleAddStep,
         handleRemoveStep,
-        handleNestedCKEditorChange,
         handleAddLanguage,
         availableLanguages,
         setLanguage,
@@ -72,7 +71,7 @@ const EditWorkflowComponent: React.FC = () => {
                     <CKEditor editor={ClassicEditor} data={workflow.description[language] || ''}
                               onChange={(event, editor) => {
                                   const data = editor.getData();
-                                  handleNestedCKEditorChange(data, language, 'description');
+                                  handleNestedChange(data, language, 'description');
                               }}/>
                 </div>
                 <div className="mt-3"><h2>Steps</h2>

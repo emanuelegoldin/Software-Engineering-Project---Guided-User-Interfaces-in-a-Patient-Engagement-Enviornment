@@ -44,7 +44,7 @@ const StepComponent: React.FC<StepProps> = ({
 
                 <div className="mt-3" key={`${index}-description-${language}`}>
                     <Form.Label htmlFor={`description-${language}-${index}`}>Description {language}</Form.Label>
-                    <CKEditor editor={ClassicEditor} data={step.description[language]} onChange={(event, editor) => {
+                    <CKEditor key={`${index}-ckeditor-${language}`} editor={ClassicEditor} data={step.description[language]} onChange={(event, editor) => {
                         const data = editor.getData();
                         handleNestedStepChange(data, "description", language, index);
                     }}

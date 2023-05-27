@@ -19,7 +19,6 @@ const CreateWorkflow: React.FC = () => {
         handleStepChange,
         handleAddStep,
         handleRemoveStep,
-        handleNestedCKEditorChange,
         handleAddLanguage,
         availableLanguages,
         setLanguage,
@@ -77,7 +76,10 @@ const CreateWorkflow: React.FC = () => {
                                 value={newLanguage}
                                 onChange={(e) => setNewLanguage(e.target.value)}
                             />
-                            <Button variant="outline-success" onClick={(e) => handleAddLanguage(newLanguage)}>Add
+                            <Button variant="outline-success" onClick={(e) => {
+                                handleAddLanguage(newLanguage);
+                                setNewLanguage("");
+                            }}>Add
                                 Language</Button>
                         </Form>
                         <Form>
@@ -95,7 +97,7 @@ const CreateWorkflow: React.FC = () => {
                     <Form.Control
                         type="text"
                         value={workflow.name[language]}
-                        onChange={(e) => handleNestedChange(e.target.value, 'en', 'name')}
+                        onChange={(e) => handleNestedChange(e.target.value, language, 'name')}
                     /></InputGroup>
 
                 <InputGroup className={"mt-3"}>
@@ -114,10 +116,13 @@ const CreateWorkflow: React.FC = () => {
                 </InputGroup>
                 <Form.Group className="mt-3">
                     <Form.Label>Description:</Form.Label>
-                    <CKEditor editor={ClassicEditor} data={workflow.description[language]} onChange={(event, editor) => {
-                        const data = editor.getData();
-                        handleNestedCKEditorChange(data, 'en', 'description');
-                    }}/>
+                    <div id={"workflow-description"}>
+                        <CKEditor key={`ckeditor-description-${language}`} editor={ClassicEditor}
+                                  data={workflow.description[language]} onChange={(event, editor) => {
+                            const data = editor.getData();
+                            handleNestedChange(data, language, 'description');
+                        }}/>
+                    </div>
                 </Form.Group>
                 <div className="mt-3">
                     <h2>Steps</h2>
