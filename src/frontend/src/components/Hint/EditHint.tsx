@@ -37,7 +37,7 @@ const EditHint:React.FC<EditProps> = ({id}) => {
                     </>
                 )}
             </div>
-            <StepViewer show={showPreview} onHide={() => setShowPreview(false)} document={hint}/>
+            <StepViewer show={showPreview} onHide={() => setShowPreview(false)} hint={hint}/>
             <Button onClick={preview}>Preview</Button>
         </>
     );

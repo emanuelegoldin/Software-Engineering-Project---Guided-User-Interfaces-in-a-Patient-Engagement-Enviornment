@@ -41,5 +41,9 @@ type Document = Workflow | Hint | undefined;
 export interface StepViewerProps {
     show: boolean;
     onHide: () => void;
-    document: Document;
+    hint: Hint | undefined;
+};
+
+export interface HintsIntroJSProps {
+    hint: Hint | undefined;
 };

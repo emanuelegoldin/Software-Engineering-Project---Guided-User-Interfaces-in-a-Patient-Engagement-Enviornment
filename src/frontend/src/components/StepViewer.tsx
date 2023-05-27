@@ -4,23 +4,15 @@ import { Modal } from 'react-bootstrap';
 import axios, { AxiosResponse } from 'axios';
 import { generateHintsEndpoint } from '../structures/Endpoints';
 import { HintsPreview } from '../structures/Preview';
+import { Steps } from 'intro.js-react'
+import HintsViewer from './HintsViewer';
 
 
-const StepViewer : React.FC<StepViewerProps> = ({show, onHide, document}) => {
-    const [introJS, setIntroJS] = useState<HintsPreview>();
-    useEffect(() => {
-            const generateIntroJSCode = async () => {
-            try {
-                const response: AxiosResponse<HintsPreview> = await axios.post(generateHintsEndpoint, {...document});
-                setIntroJS(response.data);
-            } catch (error) {
-                console.error('Error generating introJS code for hints:', error);
-            }
-            };
-    
-        generateIntroJSCode();
-        },[])	
+const StepViewer : React.FC<StepViewerProps> = ({show, onHide, hint}) => {
   
+  const [enabled, setEnabled] = useState(true);
+  const [initialStep, setInitialStep] = useState(0);
+
   return (
     <>
     <Modal
@@ -38,9 +30,7 @@ const StepViewer : React.FC<StepViewerProps> = ({show, onHide, document}) => {
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <p>{document?.type}</p>
-        <h4>introJS Code</h4>
-        <p>{introJS?.introJSScript}</p>
+      <HintsViewer hint={hint}/>
       </Modal.Body>
     </Modal>
     </>
