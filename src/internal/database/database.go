@@ -154,6 +154,22 @@ func (c *Client) LoadAllWorkflows() (w []workflows.Workflow, err error) {
 	return
 }
 
+func (c *Client) LoadWorkflowAllLanguages(id workflows.WorkflowId) (w workflows.Workflow, err error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	filter := matchId(id.PageLocation, id.StartElementClick)
+	res := c.Collections.Workflows.FindOne(ctx, filter)
+
+	err = res.Decode(&w)
+	if err != nil {
+		if errors.Is(err, mongo.ErrNoDocuments) {
+			return workflows.Workflow{}, ErrDocumentNotFound
+		}
+		return
+	}
+	return
+}
+
 func (c *Client) GetAllWorkflowsInfo() (workflowsInfo []WorkflowInfo, err error) {
 	workflowsInfo, err = getMultipleDocuments[WorkflowInfo](
 		c.Collections.Workflows,
@@ -266,6 +282,21 @@ func (c *Client) DeleteHints(id hint.HintId) error {
 
 func (c *Client) UpdateWorkflow(id workflows.WorkflowId, key string, value string) error {
 	res, err := c.Collections.Workflows.UpdateOne(context.Background(), matchId(id.PageLocation, id.StartElementClick), bson.D{{Key: "$set", Value: bson.D{{Key: key, Value: value}}}})
+	if err != nil {
+		return err
+	}
+	if res.MatchedCount == 0 {
+		return ErrDocumentNotFound
+	}
+	if res.ModifiedCount == 0 {
+		return ErrDocumentNotModified
+	}
+	return err
+}
+
+// overwrite / update entire workflow
+func (c *Client) ReplaceWorkflow(w workflows.Workflow) error {
+	res, err := c.Collections.Workflows.ReplaceOne(context.Background(), matchId(w.WorkflowId.PageLocation, w.WorkflowId.StartElementClick), w)
 	if err != nil {
 		return err
 	}

@@ -1,6 +1,7 @@
 package apis
 
 import (
+	"context"
 	"encoding/json"
 	"io/ioutil"
 	"net/http"
@@ -26,6 +27,27 @@ func getAllWorkflowsInfo(w http.ResponseWriter, r *http.Request) {
 	}
 	SendResult(w, workflowList)
 }
+
+/* func getWorkflowById(w http.ResponseWriter, r *http.Request) {
+	c.Connect()
+
+	queryparams := r.URL.Query()
+	url := queryparams.Get("url")
+	startElement := queryparams.Get("startElement")
+
+	workflowID := Workflow.WorkflowId{
+		PageLocation:      url,
+		StartElementClick: startElement,
+	}
+
+	workflow, err := c.LoadWorkflow(workflowID)
+	if err != nil {
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+	}
+
+	SendResult(w, workflow)
+	c.MongoClient.Disconnect(context.Background())
+} */
 
 // Return a workflow by a given start element
 // An error with an error message is returned in case something went wrong
@@ -73,6 +95,32 @@ func createWorkflow(w http.ResponseWriter, r *http.Request) {
 	}
 
 	SendResult(w, "Workflow has been created successfully")
+}
+
+func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
+	body, err := ioutil.ReadAll(r.Body)
+	if err != nil {
+		http.Error(w, "Error reading request body", http.StatusBadRequest)
+		return
+	}
+
+	c.Connect()
+	workflow, err := Workflow.FromJson([]byte(body))
+
+	if err != nil {
+		http.Error(w, "Could not create workflow: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	err = c.ReplaceWorkflow(workflow)
+
+	if err != nil {
+		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	SendResult(w, "Workflow has been created successfully")
+	c.MongoClient.Disconnect(context.Background())
 }
 
 // Overwrite an already existing workflow or create a new one if the workflow does not exist already
