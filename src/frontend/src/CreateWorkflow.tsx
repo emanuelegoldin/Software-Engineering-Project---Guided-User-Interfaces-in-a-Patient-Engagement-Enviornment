@@ -64,7 +64,8 @@ const CreateWorkflow: React.FC = () => {
     return (
         <Container className={"container"}>
             <CreateAndEditorNavigationComponent title={"Create Workflow"} setSelectedLanguage={setSelectedLanguage}
-                                                availableLanguages={availableLanguages} selectedLanguage={selectedLanguage}
+                                                availableLanguages={availableLanguages}
+                                                selectedLanguage={selectedLanguage}
                                                 handleAddLanguage={handleAddLanguage}/>
 
             <Form onSubmit={handleSubmit} className={"mt-3"}>
