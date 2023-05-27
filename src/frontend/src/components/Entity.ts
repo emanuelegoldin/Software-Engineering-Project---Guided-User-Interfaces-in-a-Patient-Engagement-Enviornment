@@ -1,3 +1,6 @@
+import { Workflow } from "../Workflow";
+import { Hint } from "./Hint/Hint";
+
 export type Entity = DocumentInfo;
 
 export interface EntitiesProps {
@@ -31,4 +34,12 @@ export interface CreateButtonProps {
 
 export interface EditProps {
     id: Id;
+};
+
+type Document = Workflow | Hint | undefined;
+
+export interface StepViewerProps {
+    show: boolean;
+    onHide: () => void;
+    document: Document;
 };

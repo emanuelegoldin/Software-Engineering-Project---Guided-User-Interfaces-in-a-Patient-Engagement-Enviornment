@@ -29,7 +29,8 @@ const GetAllContent : React.FC<EntitiesProps> = ({ entities, editPage }) => {
                     {showDetails && (
                         <>
                         <Card.Text>{entity.description['en']}</Card.Text>
-                        <Button onClick={(e) => editElement(e, entity)}>edit</Button></>
+                        <Button onClick={(e) => editElement(e, entity)}>edit</Button>
+                        </>
                     )}
                 </Card>
                 )

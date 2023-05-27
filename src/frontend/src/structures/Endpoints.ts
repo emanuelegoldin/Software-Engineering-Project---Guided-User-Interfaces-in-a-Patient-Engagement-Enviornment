@@ -12,6 +12,7 @@ export const overwriteWorkflowEndpoint = apiBase + '/overwriteWorkflow';
 export const deleteWorkflowEndpoint = (url: string, startElement: string) => {
     return apiBase + '/deleteWorkflow?url=' + url + '&startElement=' + startElement;
 };
+export const generateWorkflowsEndpoint = apiBase + '/generateWorkflows';
 
 // Hint endpoints
 export const getAllHintsEndpoint = apiBase + '/getAllHints';
@@ -24,3 +25,4 @@ export const overwriteHintEndpoint = apiBase + '/overwriteHint';
 export const deleteHintEndpoint = (url: string, startElement: string) => {
     return apiBase + '/deleteHint?url=' + url + '&startElement=' + startElement;
 };
+export const generateHintsEndpoint = apiBase + '/generateHints';
