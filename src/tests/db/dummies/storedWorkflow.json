@@ -2,7 +2,7 @@
   "_id": "645207a60ad61b62073b1e33",
   "id": {
     "page-location": "/group/patient-portal/health-record",
-    "start-element-click": "#guidanceStart"
+    "start-element-click": "guidanceStart"
   },
   "type": "workflow-guidance",
   "name": {

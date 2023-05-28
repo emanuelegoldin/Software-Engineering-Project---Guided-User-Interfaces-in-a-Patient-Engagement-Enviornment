@@ -2,7 +2,7 @@
     "_id": "64520d650ad61b62073b1e48",
     "id": {
       "page-location": "location",
-      "start-element-click": "#start-element"
+      "start-element-click": "start-element"
     },
     "description": {
       "it": "Descrizione aiuti"

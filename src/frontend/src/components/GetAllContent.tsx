@@ -11,7 +11,6 @@ const GetAllContent : React.FC<EntitiesProps> = ({ entities, editPage }) => {
 
     function editElement(event: React.MouseEvent<HTMLButtonElement, MouseEvent>, element: Entity): void {
         event.stopPropagation();
-        console.log("Clicked on edit: " + element);
         navigate(editPage, { state: { elementId: element.id } });
     }
 
