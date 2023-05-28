@@ -10,7 +10,7 @@ import Accordion from "react-bootstrap/Accordion";
 import CreateAndEditorNavigationComponent from "./CreateAndEditorNavigationComponent";
 import "./workflow.css"
 import { replaceWorkflowEndpoint } from './structures/Endpoints';
-import WorkflowModal from './components/WorkflowPreviewModal';
+import WorkflowModal from './components/Workflow/WorkflowPreviewModal';
 import { Id } from './structures/Entities';
 import { useLocation } from 'react-router-dom';
 
