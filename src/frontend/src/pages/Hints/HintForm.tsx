@@ -1,0 +1,74 @@
+import React from 'react';
+import {CKEditor} from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import HintElementComponent from "./HintElementComponent";
+import {useHint} from "../../components/Hint/Hint";
+
+const HintForm: React.FC = () => {
+    const {
+        hint,
+        handleNestedChange,
+        handleNestedHintElementChange,
+        handleHintElementChange,
+        handleAddHintElement,
+        handleRemoveHintElement,
+    } = useHint(null, "group/physician-portal/overview", "on-load");
+
+    if (hint === null) {
+        return <div>Loading...</div>;
+    }
+
+
+    const handleSubmit = (e: React.FormEvent) => {
+        // TODO
+    };
+
+    function setHint(param: { description: any }) {
+
+    }
+
+    return (
+        <div className={"container mt-5"}>
+            <form onSubmit={handleSubmit} className={"mt-3"}>
+                <div className={"input-group mb-3"}>
+                    <span className="input-group-text" id="addon-wrapping">URL</span><input type="text"
+                                                                                            name="page-location"
+                                                                                            value={hint.id["page-location"]}
+                                                                                            onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
+                                                                                            className="form-control"/>
+                    <span className="input-group-text" id="addon-wrapping">Start Element Selector</span><input
+                    type="text" name="start-element-click"
+                    value={hint.id["start-element-click"]}
+                    onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
+                    className="form-control"/>
+                </div>
+                <div className="mb-3">
+                    <label>Description (English):</label>
+                    <CKEditor editor={ClassicEditor} data={hint.description.en || ''} onChange={(event, editor) => {
+                        const data = editor.getData();
+                        setHint({...hint, description: {...hint.description, en: data}});
+                    }}/>
+                </div>
+                <div className="mb-3"><h2>HintElements</h2>
+                    {hint.hints.map((hint, index) => (
+                        <HintElementComponent hintElement={hint} index={index}
+                                              handleHintElementChange={handleHintElementChange}
+                                              handleNestedHintElementChange={handleNestedHintElementChange}/>))}
+                    <div className={"btn-group"}>
+                        <button type="button" className="btn btn-primary" onClick={handleAddHintElement}>Add
+                            HintElement
+                        </button>
+                        <button type={"button"} className="btn btn-danger"
+                                onClick={(e) => handleRemoveHintElement(hint.hints.length - 1)}>Remove HintElement
+                        </button>
+                    </div>
+
+                </div>
+                <button type="submit" className="btn btn-success float-end">Create Hint</button>
+            </form>
+        </div>);
+};
+
+export default HintForm;
+
