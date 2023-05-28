@@ -21,7 +21,7 @@
   "steps": [
     {
       "on-change": "alert('ehi')",
-      "element-selector": ".duv.element",
+      "element-selector": ".div.element",
       "title": {
         "en": "Title of Step 1",
         "it": "Titolo del primo step"
@@ -35,7 +35,7 @@
     },
     {
       "on-change": "alert('ehi')",
-      "element-selector": ".duv.element",
+      "element-selector": ".div.element-2",
       "title": {
         "en": "Title of Step 2",
         "it": "Titolo del secondo step"

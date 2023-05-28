@@ -25,7 +25,7 @@ const (
 	workflowPageLocation = "/group/patient-portal/health-record"
 	workflowStartElement = "#guidanceStart"
 	hintPageLocation     = "location"
-	hintStartElement     = "start-element"
+	hintStartElement     = "#start-element"
 
 	expected = "./dummies/expected"
 )
