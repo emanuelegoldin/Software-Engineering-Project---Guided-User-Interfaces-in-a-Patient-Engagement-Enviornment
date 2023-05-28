@@ -9,7 +9,7 @@ const HintsViewer: React.FC<HintsIntroJSProps> = ({ hint }) => {
     useEffect(() => {
       if (hint && hint.hints) {
         const newIntroHints = hint.hints.map((hint: HintElement) => ({
-          element: '#'+hint.elementSelector,
+          element: '#'+hint["element-selector"],
           hint: hint.description['en'],
           hintPosition: hint.position,
         }));
@@ -21,7 +21,7 @@ const HintsViewer: React.FC<HintsIntroJSProps> = ({ hint }) => {
       <>
         <IntroJSHints enabled={true} hints={introHints} />
         {hint && hint.hints && hint.hints.map((hint: HintElement) => (
-          <div key={hint.elementSelector} id={hint.elementSelector}>
+          <div key={hint["element-selector"]} id={hint["element-selector"]}>
             Dummy Element
           </div>
         ))}

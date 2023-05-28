@@ -5,15 +5,21 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import HintElementComponent from "./HintElementComponent";
 import {useHint} from "../../components/Hint/Hint";
 
-const HintForm: React.FC = () => {
+interface HintId {
+    startElement : string,
+    url : string
+}
+
+const HintForm:React.FC<HintId> = ({ startElement, url }) => {
     const {
         hint,
+        setHint,
         handleNestedChange,
         handleNestedHintElementChange,
         handleHintElementChange,
         handleAddHintElement,
         handleRemoveHintElement,
-    } = useHint(null, "group/physician-portal/overview", "on-load");
+    } = useHint(null, url, startElement);
 
     if (hint === null) {
         return <div>Loading...</div>;
@@ -24,9 +30,6 @@ const HintForm: React.FC = () => {
         // TODO
     };
 
-    function setHint(param: { description: any }) {
-
-    }
 
     return (
         <div className={"container mt-5"}>

@@ -12,8 +12,8 @@ const GetAllContent : React.FC<EntitiesProps> = ({ entities, editPage }) => {
     // TODO: redirect to edit page
     function editElement(event: React.MouseEvent<HTMLButtonElement, MouseEvent>, element: Entity): void {
         event.stopPropagation();
-        console.log("Clicked on edit: " + element);
-        navigate(editPage, { state: { elementId: element.id } });
+        console.log("Clicked on edit: " + element.id["start-element-click"]);
+        navigate(editPage + `/?url=${encodeURIComponent(element.id['page-location'])}&startElement=${encodeURIComponent(element.id["start-element-click"])}`, { state: { elementId: element.id } });
     }
 
     function expand(): void {

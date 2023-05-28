@@ -21,7 +21,7 @@ function CreateHint() {
     return (
         <div>
             <h1>Create Hint</h1>
-            <HintForm/>
+            <HintForm startElement= {""} url = {""}/>
         </div>
     );
 }

@@ -49,6 +49,24 @@ func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 	SendResult(w, hint)
 }
 
+func getHintById(w http.ResponseWriter, r *http.Request) {
+	queryparams := r.URL.Query()
+	url := queryparams.Get("url")
+	startElement := queryparams.Get("startElement")
+
+	hintID := Hint.HintId{
+		PageLocation:      url,
+		StartElementClick: startElement,
+	}
+
+	hint, err := db.DBClient.LoadHintById(hintID)
+	if err != nil {
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+	}
+
+	SendResult(w, hint)
+}
+
 // Create a new Hint with the given information
 // An error with an error message is returned in case something went wrong
 func createHint(w http.ResponseWriter, r *http.Request) {

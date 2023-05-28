@@ -25,6 +25,7 @@ const (
 	getAllHintsEndpoint            = "/getAllHints"
 	getAllHintsInfoEndpoint        = "/getAllHintsInfo"
 	getHintByIdAndLanguageEndpoint = "/getHintByIdAndLanguage"
+	getHintByIdEndpoint            = "/getHintById"
 	createHintEndpoint             = "/createHint"
 	overwriteHintEndpoint          = "/overwriteHint"
 	deletehintEndpoint             = "/deleteHint"
@@ -93,6 +94,8 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 			getAllHintsInfo(w, r)
 		case getHintByIdAndLanguageEndpoint:
 			getHintByIdAndLanguage(w, r)
+		case getHintByIdEndpoint:
+			getHintById(w, r)
 		}
 	default:
 		return fmt.Errorf("unrecognize method %s", r.Method)
