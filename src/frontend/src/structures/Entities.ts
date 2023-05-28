@@ -40,23 +40,30 @@ export interface EditProps {
     id: Id;
 };
 
-export interface StepViewerProps {
+export interface HintsViewerProps {
     show: boolean;
     onHide: () => void;
     hint: Hint | undefined;
+    language: string;
 };
 
 export interface HintsIntroJSProps {
     hint: Hint | undefined;
+    language: string;
+    showHits: boolean;
+    setShowHits: (showHits: boolean) => void;
 };
 
 export interface WorkflowIntroJSProps {
     workflow: Workflow | undefined;
     language: string;
+    enableStep: boolean;
+    setEnableStep: (enableStep: boolean) => void;
 }
 
 export interface WorkflowViewerProps {
     show: boolean;
     onHide: () => void;
-    introJSProps: WorkflowIntroJSProps;
+    workflow: Workflow | undefined;
+    language: string;
 }

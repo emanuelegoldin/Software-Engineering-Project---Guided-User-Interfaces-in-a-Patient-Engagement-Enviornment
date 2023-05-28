@@ -52,7 +52,6 @@ const EditWorkflowComponent: React.FC = () => {
         setShowPreview(true);
     }
 
-
     return (
         <>
         <Container>
@@ -113,7 +112,7 @@ const EditWorkflowComponent: React.FC = () => {
                 </div>
             </Form>
         </Container>
-        <WorkflowModal show={showPreview} onHide={() => setShowPreview(false)} introJSProps={{workflow:workflow, language:selectedLanguage}}/>
+        <WorkflowModal show={showPreview} onHide={() => setShowPreview(false)} workflow={workflow} language={selectedLanguage}/>
         <Button onClick={preview}>Preview</Button>
         </>
     );

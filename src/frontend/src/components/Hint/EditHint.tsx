@@ -37,7 +37,7 @@ const EditHint:React.FC<EditProps> = ({id}) => {
                     </>
                 )}
             </div>
-            <HintsPreviewModal show={showPreview} onHide={() => setShowPreview(false)} hint={hint}/>
+            <HintsPreviewModal show={showPreview} onHide={() => setShowPreview(false)} hint={hint} language={'en'}/>
             <Button onClick={preview}>Preview</Button>
         </>
     );

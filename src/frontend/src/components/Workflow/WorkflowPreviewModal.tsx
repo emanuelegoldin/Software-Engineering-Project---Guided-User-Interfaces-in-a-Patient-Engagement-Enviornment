@@ -1,11 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {  WorkflowViewerProps } from '../../structures/Entities';
-import { Modal } from 'react-bootstrap';
+import { Button, Modal } from 'react-bootstrap';
 import WorkflowViewer from './WorkflowPreview';
 
 
-const WorkflowModal : React.FC<WorkflowViewerProps> = ({show, onHide, introJSProps}) => {
+const WorkflowModal : React.FC<WorkflowViewerProps> = ({show, onHide, workflow, language}) => {
 
+  const [enabled, setEnabled] = useState<boolean>(false);
+
+  function startPreview(): void {
+    setEnabled(true);
+  }
+  
   return (
     <>
     <Modal
@@ -18,12 +24,15 @@ const WorkflowModal : React.FC<WorkflowViewerProps> = ({show, onHide, introJSPro
       keyboard={false}
     >
       <Modal.Header closeButton>
+        <div className="modal-title" id="contained-modal-title-vcenter">
         <Modal.Title id="contained-modal-title-vcenter">
           Preview
         </Modal.Title>
+        <Button onClick={startPreview}>Start</Button>
+        </div>
       </Modal.Header>
       <Modal.Body>
-      <WorkflowViewer workflow={introJSProps.workflow} language={introJSProps.language}/>
+      <WorkflowViewer workflow={workflow} language={language} enableStep={enabled} setEnableStep={setEnabled}/>
       </Modal.Body>
     </Modal>
     </>

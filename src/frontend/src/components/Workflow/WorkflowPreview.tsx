@@ -2,20 +2,21 @@ import React, { useEffect, useState } from 'react';
 import {Steps, Step as IntroStep} from 'intro.js-react';
 import { WorkflowIntroJSProps } from '../../structures/Entities';
 import { Step } from '../../Step';
+import { Card } from 'react-bootstrap';
 
-const WorkflowViewer: React.FC<WorkflowIntroJSProps> = ({ workflow, language }) => {
+const WorkflowViewer: React.FC<WorkflowIntroJSProps> = ({ workflow, language, enableStep, setEnableStep }) => {
     const [steps, setSteps] = useState<IntroStep[]>([]);
-    const [enabled, setEnabled] = useState(true);
     const [initialStep, setInitialStep] = useState(0);
+    const previewDummyId = "id"
 
     const onExit = () => {
-        setEnabled(false);
+        setEnableStep(false);
     };
   
     useEffect(() => {
       if (workflow && workflow.steps) {
         const newIntroHints = workflow.steps.map((step: Step) => ({
-            element: step['element-selector'],
+            element: '#' + previewDummyId + '-' + step.step,
             intro: step.description[language],
             position: step.position,
             title: step.title[language],
@@ -23,15 +24,31 @@ const WorkflowViewer: React.FC<WorkflowIntroJSProps> = ({ workflow, language }) 
         }));
         setSteps(newIntroHints);
       }
-    }, [workflow]);
+    }, [workflow, language]);
   
     return (
       <>
         <Steps
-        enabled={enabled}
+        enabled={enableStep}
         steps={steps}
         initialStep={initialStep}
-        onExit={onExit}/>
+        onExit={onExit}
+        />
+        {workflow && workflow.steps && (
+          workflow.steps.map((step: Step) => {
+          return(
+            <>
+            <div key={step.step} id={previewDummyId+'-'+step.step}>
+              <Card>
+                <Card.Title>{step['element-selector']}</Card.Title>
+                <Card.Body>
+                  This would be the element on your page
+                </Card.Body>
+              </Card>
+            </div>
+            </>
+          )
+        }))}
       </>
     );
   };
