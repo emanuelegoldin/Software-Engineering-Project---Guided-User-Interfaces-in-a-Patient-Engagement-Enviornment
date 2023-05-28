@@ -5,7 +5,7 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { BrowserRouter } from 'react-router-dom';
 import ShowWorkflow from "./ShowWorkflow";
-import CreateWorkflow from "./CreateWorkflow";
+import CreateWorkflow from "./pages/Workflow/CreateWorkflow";
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement

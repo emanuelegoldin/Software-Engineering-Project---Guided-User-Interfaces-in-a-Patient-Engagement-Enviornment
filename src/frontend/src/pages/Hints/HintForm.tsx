@@ -68,7 +68,7 @@ const HintForm:React.FC<HintId> = ({ startElement, url }) => {
                     </div>
 
                 </div>
-                <button type="submit" className="btn btn-success float-end">Create Hint</button>
+                <button type="submit" className="btn btn-success float-end">Save Hint</button>
             </form>
         </div>);
 };
