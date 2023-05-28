@@ -11,7 +11,7 @@
   "type": "hints",
   "hints": [
     {
-      "element-selector": "selectro",
+      "elementSelector": "selectro",
       "title": {
         "en": "First hint",
         "it": "Primo aiuto"

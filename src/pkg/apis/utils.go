@@ -16,7 +16,6 @@ func SendResult(w http.ResponseWriter, payload interface{}) {
 
 	// Set the Content-Type header and write the JSON data to the response
 	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusOK)
 	w.Write(jsonData)
 }
 

@@ -10,6 +10,7 @@ type (
 	IntroEntity interface {
 		CheckRequiredFields() error
 		ErrParsing(error) error
+		GenerateIntroJSCode(string) (string, error)
 	}
 )
 

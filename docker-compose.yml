@@ -9,6 +9,8 @@ services:
       dockerfile: Dockerfile
     environment:
       - CONN_STR=${CONN_STR}
+    ports:
+      - 8080:8080
   mongodb:
     image: mongodb/mongodb-community-server:6.0-ubi8
     ports:
@@ -32,6 +34,8 @@ services:
       dockerfile: Dockerfile
     ports:
       - 80:80
+    environment:
+      - API_BASE_URL=${API_BASE_URL}
       
 volumes:
   mongodb-data:

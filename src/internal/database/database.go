@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"os"
 	"time"
 
@@ -24,11 +25,34 @@ type (
 			Hints     *mongo.Collection
 		}
 	}
+	Document interface {
+		workflows.Workflow | hint.Hint | WorkflowInfo | HintInfo
+	}
+
+	WorkflowInfo struct {
+		Id          workflows.WorkflowId `json:"id" bson:"id"`
+		Name        map[string]string    `json:"name" bson:"name"`
+		Description map[string]string    `json:"description" bson:"description"`
+	}
+
+	HintInfo struct {
+		Id          workflows.WorkflowId `json:"id" bson:"id"`
+		Description map[string]string    `json:"description" bson:"description"`
+	}
+)
+
+const (
+	WorkflowsCollection    = "workflows"
+	HintsCollection        = "hints"
+	Database               = "development_db"
+	ConnectionTimeout      = 20 * time.Second
+	QueryTimeout           = 10 * time.Second
+	ConnectionStringEnvVar = "CONN_STR"
 )
 
 var (
 	connectionString string
-	client           Client
+	DBClient         Client
 
 	ErrDocumentAlreadyExists = fmt.Errorf("document already exists")
 	ErrDocumentNotFound      = fmt.Errorf("document not found")
@@ -36,7 +60,7 @@ var (
 )
 
 func init() {
-	connStr, ok := os.LookupEnv("CONN_STR")
+	connStr, ok := os.LookupEnv(ConnectionStringEnvVar)
 	if !ok {
 		fmt.Println("Connection string not provided: setting host to localhost...")
 		connStr = "mongodb://admin:admin@localhost:27017"
@@ -46,57 +70,58 @@ func init() {
 
 func (c *Client) Connect() (err error) {
 	fmt.Printf("Connecting to %s ... \n", connectionString)
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), ConnectionTimeout)
 	defer cancel()
 	c.MongoClient, err = mongo.Connect(ctx, options.Client().ApplyURI(connectionString))
 	if err != nil {
 		return
 	}
-	c.MongoDatabase = c.MongoClient.Database("development_db")
-	c.Collections.Workflows = c.MongoDatabase.Collection("workflows")
-	c.Collections.Hints = c.MongoDatabase.Collection("hints")
+	c.MongoDatabase = c.MongoClient.Database(Database)
+	c.Collections.Workflows = c.MongoDatabase.Collection(WorkflowsCollection)
+	c.Collections.Hints = c.MongoDatabase.Collection(HintsCollection)
 	return
+}
+
+func (c *Client) CloseConnection() {
+	if c == nil {
+		return
+	}
+
+	err := c.MongoClient.Disconnect(context.TODO())
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println("Connection to MongoDB closed.")
 }
 
 func NewClient() *Client {
-	return &client
+	return &DBClient
 }
-func (c *Client) LoadAllWorkflows() (w []workflows.Workflow, err error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	filter := bson.D{}
-	// opt := options.Find().SetProjection(projectWorkflowLanguage(lang))
-	cursor, err := c.Collections.Workflows.Find(ctx, filter)
-	if err != nil {
-		return
-	}
-	defer func(cursor *mongo.Cursor, ctx context.Context) {
-		err := cursor.Close(ctx)
-		if err != nil {
-			fmt.Println(err)
-		}
-	}(cursor, ctx)
 
-	for cursor.Next(ctx) {
-		var workflow workflows.Workflow
-		err = cursor.Decode(&workflow)
-		if err != nil {
-			if errors.Is(err, mongo.ErrNoDocuments) {
-				return []workflows.Workflow{}, ErrDocumentNotFound
-			}
-			return
+func getSingleDocument[Doc Document](coll *mongo.Collection, filter bson.D, opt *options.FindOneOptions) (d Doc, err error) {
+	// Set context
+	ctx, cancel := context.WithTimeout(context.Background(), QueryTimeout)
+	defer cancel()
+
+	response := coll.FindOne(ctx, filter, opt)
+
+	err = response.Decode(&d)
+	if err != nil {
+		if errors.Is(err, mongo.ErrNoDocuments) {
+			return d, ErrDocumentNotFound
 		}
-		w = append(w, workflow)
+		return
 	}
 	return
 }
 
-func (c *Client) LoadWorkflowsByPage(pageLocation string, lang string) (w []workflows.Workflow, err error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+func getMultipleDocuments[Doc Document](coll *mongo.Collection, filter bson.D, opt *options.FindOptions) (docs []Doc, err error) {
+	// Set context
+	ctx, cancel := context.WithTimeout(context.Background(), QueryTimeout)
 	defer cancel()
-	filter := matchPageLocation(pageLocation)
-	opt := options.Find().SetProjection(projectWorkflowLanguage(lang))
-	cursor, err := c.Collections.Workflows.Find(ctx, filter, opt)
+
+	cursor, err := coll.Find(ctx, filter, opt)
 	if err != nil {
 		return
 	}
@@ -108,126 +133,88 @@ func (c *Client) LoadWorkflowsByPage(pageLocation string, lang string) (w []work
 	}(cursor, ctx)
 
 	for cursor.Next(ctx) {
-		var workflow workflows.Workflow
-		err = cursor.Decode(&workflow)
+		var doc Doc
+		err = cursor.Decode(&doc)
 		if err != nil {
 			if errors.Is(err, mongo.ErrNoDocuments) {
-				return []workflows.Workflow{}, ErrDocumentNotFound
+				return []Doc{}, ErrDocumentNotFound
 			}
 			return
 		}
-		w = append(w, workflow)
+		docs = append(docs, doc)
 	}
+	return
+}
+
+func (c *Client) LoadAllWorkflows() (w []workflows.Workflow, err error) {
+	w, err = getMultipleDocuments[workflows.Workflow](
+		c.Collections.Workflows,
+		bson.D{},
+		options.Find().SetSort(sortDocumentsByPageLocation()))
 	return
 }
 
 func (c *Client) LoadWorkflow(id workflows.WorkflowId) (w workflows.Workflow, err error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	filter := matchId(id.PageLocation, id.StartElementClick)
-	res := c.Collections.Workflows.FindOne(ctx, filter)
-
-	err = res.Decode(&w)
-	if err != nil {
-		if errors.Is(err, mongo.ErrNoDocuments) {
-			return workflows.Workflow{}, ErrDocumentNotFound
-		}
-		return
-	}
+	w, err = getSingleDocument[workflows.Workflow](
+		c.Collections.Workflows,
+		matchId(id.PageLocation, id.StartElementClick),
+		options.FindOne())
 	return
 }
 
-func (c *Client) LoadLanguageSpecificVersionOfWorkflow(id workflows.WorkflowId, lang string) (w workflows.Workflow, err error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	filter := matchId(id.PageLocation, id.StartElementClick)
-	opt := options.FindOne().SetProjection(projectWorkflowLanguage(lang))
-	res := c.Collections.Workflows.FindOne(ctx, filter, opt)
+func (c *Client) GetAllWorkflowsInfo() (workflowsInfo []WorkflowInfo, err error) {
+	workflowsInfo, err = getMultipleDocuments[WorkflowInfo](
+		c.Collections.Workflows,
+		bson.D{},
+		options.Find().SetProjection(projectWorkflowInfo()))
+	return
+}
 
-	err = res.Decode(&w)
-	if err != nil {
-		if errors.Is(err, mongo.ErrNoDocuments) {
-			return workflows.Workflow{}, ErrDocumentNotFound
-		}
-		return
-	}
+func (c *Client) GetAllHintsInfo() (hintsInfo []HintInfo, err error) {
+	hintsInfo, err = getMultipleDocuments[HintInfo](
+		c.Collections.Hints,
+		bson.D{},
+		options.Find().SetProjection(projectHintsInfo()))
+	return
+}
+
+func (c *Client) LoadWorkflowsByPage(pageLocation string, lang string) (w []workflows.Workflow, err error) {
+	w, err = getMultipleDocuments[workflows.Workflow](
+		c.Collections.Workflows,
+		matchPageLocation(pageLocation),
+		options.Find().SetProjection(projectWorkflowLanguage(lang)))
+	return
+}
+
+func (c *Client) LoadWorkflowByIdAndLanguage(id workflows.WorkflowId, lang string) (w workflows.Workflow, err error) {
+	w, err = getSingleDocument[workflows.Workflow](
+		c.Collections.Workflows,
+		matchId(id.PageLocation, id.StartElementClick),
+		options.FindOne().SetProjection(projectWorkflowLanguage(lang)))
 	return
 }
 
 func (c *Client) LoadHints() (hints []hint.Hint, err error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	filter := bson.D{}
-	cursor, err := c.Collections.Hints.Find(ctx, filter)
-	if err != nil {
-		return
-	}
-	defer func(cursor *mongo.Cursor, ctx context.Context) {
-		err := cursor.Close(ctx)
-		if err != nil {
-			fmt.Println(err)
-		}
-	}(cursor, ctx)
-
-	for cursor.Next(ctx) {
-		var h hint.Hint
-		err = cursor.Decode(&h)
-		if err != nil {
-
-			if errors.Is(err, mongo.ErrNoDocuments) {
-				return []hint.Hint{}, ErrDocumentNotFound
-			}
-			return
-		}
-		hints = append(hints, h)
-	}
+	hints, err = getMultipleDocuments[hint.Hint](
+		c.Collections.Hints,
+		bson.D{},
+		options.Find().SetSort(sortDocumentsByPageLocation()))
 	return
 }
 
 func (c *Client) LoadHintsByPage(pageLocation string, lang string) (hints []hint.Hint, err error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	filter := matchPageLocation(pageLocation)
-	opt := options.Find().SetProjection(projectHintsLanguage(lang))
-	cursor, err := c.Collections.Hints.Find(ctx, filter, opt)
-	if err != nil {
-		return
-	}
-	defer func(cursor *mongo.Cursor, ctx context.Context) {
-		err := cursor.Close(ctx)
-		if err != nil {
-			fmt.Println(err)
-		}
-	}(cursor, ctx)
-
-	for cursor.Next(ctx) {
-		var h hint.Hint
-		err = cursor.Decode(&h)
-		if err != nil {
-
-			if errors.Is(err, mongo.ErrNoDocuments) {
-				return []hint.Hint{}, ErrDocumentNotFound
-			}
-			return
-		}
-		hints = append(hints, h)
-	}
+	hints, err = getMultipleDocuments[hint.Hint](
+		c.Collections.Hints,
+		matchPageLocation(pageLocation),
+		options.Find().SetProjection(projectHintsLanguage(lang)))
 	return
 }
 
 func (c *Client) LoadHint(id hint.HintId, lang string) (h hint.Hint, err error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	filter := matchId(id.PageLocation, id.StartElementClick)
-	opt := options.FindOne().SetProjection(projectHintsLanguage(lang))
-	res := c.Collections.Hints.FindOne(ctx, filter, opt)
-	err = res.Decode(&h)
-	if err != nil {
-		if errors.Is(err, mongo.ErrNoDocuments) {
-			return hint.Hint{}, ErrDocumentNotFound
-		}
-		return
-	}
+	h, err = getSingleDocument[hint.Hint](
+		c.Collections.Hints,
+		matchId(id.PageLocation, id.StartElementClick),
+		options.FindOne().SetProjection(projectHintsLanguage(lang)))
 	return
 }
 
@@ -254,9 +241,9 @@ func (c *Client) StoreHints(h hint.Hint) (err error) {
 	return
 }
 
-func doesWorkflowExist(id workflows.WorkflowId) (bool, error) {
+func doesDocumentExists(coll *mongo.Collection, pageLocation, startElement string) (bool, error) {
 	var res bson.M
-	err := client.Collections.Workflows.FindOne(context.Background(), matchId(id.PageLocation, id.StartElementClick)).Decode(&res)
+	err := coll.FindOne(context.Background(), matchId(pageLocation, startElement)).Decode(&res)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return false, nil
@@ -267,17 +254,12 @@ func doesWorkflowExist(id workflows.WorkflowId) (bool, error) {
 	return true, nil
 }
 
+func doesWorkflowExist(id workflows.WorkflowId) (bool, error) {
+	return doesDocumentExists(DBClient.Collections.Workflows, id.PageLocation, id.StartElementClick)
+}
+
 func doHintsExist(id hint.HintId) (bool, error) {
-	var res bson.M
-	err := client.Collections.Hints.FindOne(context.Background(), matchId(id.PageLocation, id.StartElementClick)).Decode(&res)
-	if err != nil {
-		if err == mongo.ErrNoDocuments {
-			return false, nil
-		} else {
-			return false, err
-		}
-	}
-	return true, nil
+	return doesDocumentExists(DBClient.Collections.Hints, id.PageLocation, id.StartElementClick)
 }
 
 func (c *Client) DeleteWorkflow(id workflows.WorkflowId) error {

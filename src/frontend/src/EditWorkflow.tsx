@@ -9,6 +9,7 @@ import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap"
 import Accordion from "react-bootstrap/Accordion";
 import CreateAndEditorNavigationComponent from "./CreateAndEditorNavigationComponent";
 import "./workflow.css"
+import { replaceWorkflowEndpoint } from './structures/Endpoints';
 
 
 const EditWorkflowComponent: React.FC = () => {
@@ -35,7 +36,7 @@ const EditWorkflowComponent: React.FC = () => {
         e.preventDefault();
         // remove the mongo id field from the workflow object
         workflow._id = undefined;
-        axios.post('http://localhost:8080/replaceWorkflow', workflow)
+        axios.post(replaceWorkflowEndpoint, workflow)
             .then(response => {
                 console.log(response.data);
             });
