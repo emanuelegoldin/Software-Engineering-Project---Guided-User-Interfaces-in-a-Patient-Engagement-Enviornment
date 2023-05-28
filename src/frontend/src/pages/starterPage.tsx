@@ -1,18 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import ElementList from '../components/FullPage';
+import LargePage from '../components/LargePage';
 import SmallPage from '../components/SmallPage';
-import axios, { AxiosResponse } from 'axios';
-import { DocumentInfo } from '../components/Entity';
-import { getAllHintsEndpoint, getAllHintsInfoEndpoint, getAllWorkflowsInfoEndpoint } from '../structures/Endpoints';
-
+import axios from 'axios';
+import { DocumentInfo } from '../structures/Entities';
+import { getAllHintsInfoEndpoint, getAllWorkflowsInfoEndpoint } from '../structures/Endpoints';
 
 const StarterPage: React.FC = () => {
-    const navigate = useNavigate();
-
-    const handleRedirect = (path: string) => {
-        navigate(path);
-    };
 
     const [width, setWidth] = useState(window.innerWidth);
     const breakpoint = 768;
@@ -27,37 +20,24 @@ const StarterPage: React.FC = () => {
         return () => window.removeEventListener('resize', handleWindowResize);
     }, []);
 
-    useEffect(() => {
-        const fetchWorkflows = async () => {
-        try {
-            const response: AxiosResponse<DocumentInfo[]> = await axios.get(getAllWorkflowsInfoEndpoint);
-            setWorkflows(response.data);
-        } catch (error) {
-            console.error('Error fetching workflows:', error);
-        }
-        };
-        fetchWorkflows();
-    }, [width]);
+    const getWorkflowsAndHints = async () => {
+        const endpoints = [getAllWorkflowsInfoEndpoint, getAllHintsInfoEndpoint]
+        Promise.all(endpoints.map(async (endpoint) => await axios.get<DocumentInfo[]>(endpoint))).then(([workflows, hints] )=> {
+            setWorkflows(workflows.data);
+            setHints(hints.data);
+        });
+    };
 
     useEffect(() => {
-        const fetchHints = async () => {
-        try {
-            const response: AxiosResponse<DocumentInfo[]> = await axios.get(getAllHintsInfoEndpoint);
-            setHints(response.data);
-        } catch (error) {
-            console.error('Error fetching Hints:', error);
-        }
-        };
-
-    fetchHints();
-    },[workflows, width])
+        getWorkflowsAndHints();
+    }, []);
  
     return (
         <>
         {width < breakpoint ? (
             <SmallPage workflows={workflows} hints={hints}/>
         ) : (
-            <ElementList workflows={workflows} hints={hints}/>
+            <LargePage workflows={workflows} hints={hints}/>
         )}
         </>
     );

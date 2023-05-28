@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Tabs, Tab } from 'react-bootstrap';
 import GetAllContent from './GetAllContent';
-import { AllDocumentsProps } from './Entity';
+import { AllDocumentsProps } from '../structures/Entities';
 import CreateEntityButton from './CreateEntityButton';
 
 

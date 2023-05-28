@@ -1,11 +1,11 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import GetAllContent from './GetAllContent';
-import { AllDocumentsProps } from './Entity';
+import { AllDocumentsProps } from '../structures/Entities';
 import CreateEntityButton from './CreateEntityButton';
 
 
-const ElementList : React.FC<AllDocumentsProps> = ({ workflows, hints}) => {
+const LargePage : React.FC<AllDocumentsProps> = ({ workflows, hints}) => {
   
     return (
       <>
@@ -35,4 +35,4 @@ const ElementList : React.FC<AllDocumentsProps> = ({ workflows, hints}) => {
     )
 };
 
-export default ElementList;
+export default LargePage;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { CreateButtonProps } from './Entity';
+import { CreateButtonProps } from '../structures/Entities';
 import { Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 

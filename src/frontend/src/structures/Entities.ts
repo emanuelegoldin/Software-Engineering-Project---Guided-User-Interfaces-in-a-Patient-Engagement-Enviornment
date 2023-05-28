@@ -1,11 +1,10 @@
 import { Workflow } from "../Workflow";
-import { Hint } from "./Hint/Hint";
+import { Hint } from "../components/Hint/Hint";
 
-export type Entity = DocumentInfo;
-
-export interface EntitiesProps {
-    entities: Entity[];
-    editPage: string;
+// Types
+export type Id = {
+    "page-location": string;
+    "start-element-click": string;
 };
 
 export type DocumentInfo = {
@@ -18,14 +17,19 @@ export type DocumentInfo = {
     };
 }
 
+export type Entity = DocumentInfo;
+
+type Document = Workflow | Hint | undefined;
+
+// Interfaces
+export interface EntitiesProps {
+    entities: Entity[];
+    editPage: string;
+};
+
 export interface AllDocumentsProps {
     workflows: DocumentInfo[];
     hints: DocumentInfo[];
-};
-
-export type Id = {
-    "page-location": string;
-    "start-element-click": string;
 };
 
 export interface CreateButtonProps {
@@ -36,8 +40,6 @@ export interface EditProps {
     id: Id;
 };
 
-type Document = Workflow | Hint | undefined;
-
 export interface StepViewerProps {
     show: boolean;
     onHide: () => void;
@@ -47,3 +49,14 @@ export interface StepViewerProps {
 export interface HintsIntroJSProps {
     hint: Hint | undefined;
 };
+
+export interface WorkflowIntroJSProps {
+    workflow: Workflow | undefined;
+    language: string;
+}
+
+export interface WorkflowViewerProps {
+    show: boolean;
+    onHide: () => void;
+    introJSProps: WorkflowIntroJSProps;
+}

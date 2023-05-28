@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Button, Card } from 'react-bootstrap';
-import { EntitiesProps, Entity } from './Entity';
+import { EntitiesProps, Entity } from '../structures/Entities';
 import { useNavigate } from 'react-router-dom';
 
 const GetAllContent : React.FC<EntitiesProps> = ({ entities, editPage }) => {
@@ -9,7 +9,6 @@ const GetAllContent : React.FC<EntitiesProps> = ({ entities, editPage }) => {
 
     const navigate = useNavigate();
 
-    // TODO: redirect to edit page
     function editElement(event: React.MouseEvent<HTMLButtonElement, MouseEvent>, element: Entity): void {
         event.stopPropagation();
         console.log("Clicked on edit: " + element);

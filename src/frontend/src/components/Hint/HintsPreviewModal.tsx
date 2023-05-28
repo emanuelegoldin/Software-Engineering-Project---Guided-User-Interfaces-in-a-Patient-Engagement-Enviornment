@@ -1,14 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { StepViewerProps } from './Entity';
+import React, { useState } from 'react';
+import { StepViewerProps } from '../../structures/Entities';
 import { Modal } from 'react-bootstrap';
-import axios, { AxiosResponse } from 'axios';
-import { generateHintsEndpoint } from '../structures/Endpoints';
-import { HintsPreview } from '../structures/Preview';
-import { Steps } from 'intro.js-react'
-import HintsViewer from './HintsViewer';
+import HintsPreview from './HintsPreview';
 
 
-const StepViewer : React.FC<StepViewerProps> = ({show, onHide, hint}) => {
+const HintsPreviewModal : React.FC<StepViewerProps> = ({show, onHide, hint}) => {
   
   const [enabled, setEnabled] = useState(true);
   const [initialStep, setInitialStep] = useState(0);
@@ -30,11 +26,11 @@ const StepViewer : React.FC<StepViewerProps> = ({show, onHide, hint}) => {
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
-      <HintsViewer hint={hint}/>
+      <HintsPreview hint={hint}/>
       </Modal.Body>
     </Modal>
     </>
   );
 };
 
-export default StepViewer;
+export default HintsPreviewModal;

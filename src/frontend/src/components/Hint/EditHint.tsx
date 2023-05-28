@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { EditProps } from '../Entity';
+import { EditProps } from '../../structures/Entities';
 import { Hint } from './Hint';
 import axios, { AxiosResponse } from 'axios';
 import { getHintByIdAndLanguageEndpoint } from '../../structures/Endpoints';
 import { Button } from 'react-bootstrap';
-import StepViewer from '../StepViewer';
+import HintsPreviewModal from './HintsPreviewModal';
 
 const EditHint:React.FC<EditProps> = ({id}) => {
     const [hint, setHint] = useState<Hint>();
@@ -37,7 +37,7 @@ const EditHint:React.FC<EditProps> = ({id}) => {
                     </>
                 )}
             </div>
-            <StepViewer show={showPreview} onHide={() => setShowPreview(false)} hint={hint}/>
+            <HintsPreviewModal show={showPreview} onHide={() => setShowPreview(false)} hint={hint}/>
             <Button onClick={preview}>Preview</Button>
         </>
     );
