@@ -1,5 +1,5 @@
 import {Builder, By} from 'selenium-webdriver';
-import assert from "assert";
+import '@testing-library/jest-dom/extend-expect';
 
 
 (async function CreateWorkflowTest() {
@@ -85,3 +85,5 @@ import assert from "assert";
         await driver.quit();
     }
 })();
+
+

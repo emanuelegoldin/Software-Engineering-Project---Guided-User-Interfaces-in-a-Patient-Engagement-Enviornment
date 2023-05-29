@@ -2,13 +2,10 @@ import React from 'react';
 import axios from 'axios';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-import 'bootstrap/dist/css/bootstrap.min.css';
 import StepComponent from "./StepComponent";
 import {useWorkflow} from "./Workflow";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
-// import css
-import './workflow.css';
 import CreateAndEditorNavigationComponent from "./CreateAndEditorNavigationComponent";
 
 
@@ -73,6 +70,7 @@ const CreateWorkflow: React.FC = () => {
                     <InputGroup.Text>Workflow Name</InputGroup.Text>
                     <Form.Control
                         id={"workflow-name"}
+                        data-testid={"Workflow Name"}
                         type="text"
                         value={workflow.name[selectedLanguage]}
                         onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}
@@ -82,6 +80,7 @@ const CreateWorkflow: React.FC = () => {
                     <InputGroup.Text>URL</InputGroup.Text>
                     <Form.Control id={"workflow-url"}
                                   type="text"
+                                  data-testid={"Workflow URL"}
                                   name="page-location"
                                   value={workflow.id["page-location"]}
                                   onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
@@ -119,7 +118,8 @@ const CreateWorkflow: React.FC = () => {
                                 onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                         </Button>
                     </ButtonGroup>
-                    <Button type="submit" id={"create-workflow"} className="mt-3 btn-success float-end">Create Workflow</Button>
+                    <Button type="submit" id={"create-workflow"} className="mt-3 btn-success float-end">Create
+                        Workflow</Button>
 
                 </div>
             </Form>
