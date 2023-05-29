@@ -1,19 +1,30 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
-import { BrowserRouter } from 'react-router-dom';
-import ShowWorkflow from "./ShowWorkflow";
-import CreateWorkflow from "./pages/Workflow/CreateWorkflow";
+import {createBrowserRouter, RouterProvider,} from "react-router-dom";
+import reportWebVitals from "./reportWebVitals";
+import CreateWorkflow from "./CreateWorkflow";
+import EditWorkflow from "./EditWorkflow";
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
 );
+
+const router = createBrowserRouter([
+    {
+        path: "/create",
+        element: <CreateWorkflow/>,
+    },
+    {
+        path: "/edit",
+        element: <EditWorkflow/>,
+    }
+]);
+
 root.render(
-    <BrowserRouter>
-        <App />
-    </BrowserRouter>,
+    <React.StrictMode>
+        <RouterProvider router={router} />
+    </React.StrictMode>
 );
 
 

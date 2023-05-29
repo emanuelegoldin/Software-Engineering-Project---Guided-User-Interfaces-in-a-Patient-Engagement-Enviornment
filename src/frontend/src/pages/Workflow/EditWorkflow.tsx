@@ -55,6 +55,7 @@ const EditWorkflowComponent: React.FC = () => {
                     <InputGroup.Text>Workflow Name</InputGroup.Text>
                     <Form.Control
                         type="text"
+                        data-testid={"Workflow Name"}
                         value={workflow.name[selectedLanguage] || ''}
                         onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}/>
                 </InputGroup>
@@ -64,11 +65,13 @@ const EditWorkflowComponent: React.FC = () => {
                     <Form.Control
                         type="text"
                         name="page-location"
+                        data-testid={"Workflow URL"}
                         value={workflow.id["page-location"]}
                         onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}/>
                     <InputGroup.Text>Start Element Selector</InputGroup.Text>
                     <Form.Control
                         type="text" name="start-element-click"
+                        data-testid={"Workflow Start Element Selector"}
                         value={workflow.id["start-element-click"]}
                         onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}/>
                 </InputGroup>
@@ -76,6 +79,7 @@ const EditWorkflowComponent: React.FC = () => {
                     <Form.Label>Description:</Form.Label>
                     <CKEditor key={`ckeditor-edit-${selectedLanguage}`} editor={ClassicEditor}
                               data={workflow.description[selectedLanguage] || ''}
+                              data-testid={"Workflow Description"}
                               onChange={(event, editor) => {
                                   const data = editor.getData();
                                   handleNestedChange(data, selectedLanguage, 'description');

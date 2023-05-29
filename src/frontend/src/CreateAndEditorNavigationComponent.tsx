@@ -36,14 +36,14 @@ const CreateAndEditorNavigationComponent: React.FC<CreateAndEditorNavigationProp
                             value={newLanguage}
                             onChange={(e) => setNewLanguage(e.target.value)}
                         />
-                        <Button variant="outline-success" onClick={() => {
+                        <Button id={"add-language-button"} variant="outline-success" onClick={() => {
                             handleAddLanguage(newLanguage);
                             setNewLanguage("");
                         }}>Add
                             Language</Button>
                     </Form>
                     <Form>
-                        <Form.Select value={selectedLanguage} onChange={e => setSelectedLanguage(e.target.value)}>
+                        <Form.Select id={"language-selection"} value={selectedLanguage} onChange={e => setSelectedLanguage(e.target.value)}>
                             {availableLanguages.map(lang => <option key={lang} value={lang}>{lang}</option>)}
                         </Form.Select>
                     </Form>
