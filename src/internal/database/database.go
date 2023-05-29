@@ -202,6 +202,14 @@ func (c *Client) LoadHints() (hints []hint.Hint, err error) {
 	return
 }
 
+func (c *Client) LoadHintById(id hint.HintId) (w hint.Hint, err error) {
+	w, err = getSingleDocument[hint.Hint](
+		c.Collections.Hints,
+		matchId(id.PageLocation, id.StartElementClick),
+		options.FindOne())
+	return
+}
+
 func (c *Client) LoadHintsByPage(pageLocation string, lang string) (hints []hint.Hint, err error) {
 	hints, err = getMultipleDocuments[hint.Hint](
 		c.Collections.Hints,

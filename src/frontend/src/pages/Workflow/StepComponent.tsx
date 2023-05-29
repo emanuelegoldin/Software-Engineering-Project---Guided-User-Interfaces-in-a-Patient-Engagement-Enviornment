@@ -1,5 +1,5 @@
 import React from "react";
-import {Step} from "./Step";
+import {Step} from "../../Step";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import {CKEditor} from "@ckeditor/ckeditor5-react";
 import Accordion from 'react-bootstrap/Accordion';

@@ -4,13 +4,13 @@ import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import StepComponent from "./StepComponent";
-import {useWorkflow} from "./Workflow";
+import {useWorkflow} from "../../Workflow";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
 // import css
 import './workflow.css';
-import CreateAndEditorNavigationComponent from "./CreateAndEditorNavigationComponent";
-import { createWorkflowEndpoint } from './structures/Endpoints';
+import CreateAndEditorNavigationComponent from "../../CreateAndEditorNavigationComponent";
+import { createWorkflowEndpoint } from '../../structures/Endpoints';
 
 
 const CreateWorkflow: React.FC = () => {

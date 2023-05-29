@@ -71,6 +71,12 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 // An error with an error message is returned in case something went wrong
 func createWorkflow(w http.ResponseWriter, r *http.Request) {
 	body, err := ioutil.ReadAll(r.Body)
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+
+	header := w.Header()
+	header.Add("Access-Control-Allow-Methods", "DELETE, POST, GET, OPTIONS")
+	header.Add("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With")
+	w.WriteHeader(http.StatusOK)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
 		return

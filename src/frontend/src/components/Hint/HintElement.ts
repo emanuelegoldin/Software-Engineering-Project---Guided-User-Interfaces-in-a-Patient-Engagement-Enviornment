@@ -1,5 +1,5 @@
 export type HintElement = {
-    elementSelector: string;
+    "element-selector": string;
     title: { [key: string]: string };
     description: { [key: string]: string };
     position: HintPosition;

@@ -1,19 +1,19 @@
 import { Routes ,Route } from 'react-router-dom';
-import EditHintPage from './pages/Hints/EditHintPage';
-import AddHintForm from "./pages/Hints/AddHintForm";
-import CreateWorkflow from "./CreateWorkflow";
+import CreateWorkflow from "./pages/Workflow/CreateWorkflow";
 import StarterPage from "./pages/starterPage";
+import CreateHint from "./pages/Hints/CreateHint";
+import EditHint from "./pages/Hints/EditHint";
 
 import "intro.js/introjs.css";
 import "./App.css";
-import EditWorkflowComponent from './EditWorkflow';
+import EditWorkflowComponent from './pages/Workflow/EditWorkflow';
 
 const App = () => {
   return (
       <Routes>
           <Route path="/" element={<StarterPage/>} />
-          <Route path="/createHint" element={<AddHintForm/>} />
-          <Route path="/editHint" element={<EditHintPage/>} />
+          <Route path="/createHint" element={<CreateHint/>} />
+          <Route path="/editHint" element={<EditHint/>} />
           <Route path="/createWorkflow" element={<CreateWorkflow/>} />
           <Route path="/editWorkflow" element={<EditWorkflowComponent/>} />
       </Routes>
