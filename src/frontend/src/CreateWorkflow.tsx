@@ -62,7 +62,7 @@ const CreateWorkflow: React.FC = () => {
     // Rest of the code from the previous example goes here...
 
     return (
-        <Container className={"container"}>
+        <Container className={"container pb-5"}>
             <CreateAndEditorNavigationComponent title={"Create Workflow"} setSelectedLanguage={setSelectedLanguage}
                                                 availableLanguages={availableLanguages}
                                                 selectedLanguage={selectedLanguage}
@@ -72,6 +72,7 @@ const CreateWorkflow: React.FC = () => {
                 <InputGroup className="mb-3">
                     <InputGroup.Text>Workflow Name</InputGroup.Text>
                     <Form.Control
+                        id={"workflow-name"}
                         type="text"
                         value={workflow.name[selectedLanguage]}
                         onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}
@@ -79,13 +80,15 @@ const CreateWorkflow: React.FC = () => {
 
                 <InputGroup className={"mt-3"}>
                     <InputGroup.Text>URL</InputGroup.Text>
-                    <Form.Control type="text"
+                    <Form.Control id={"workflow-url"}
+                                  type="text"
                                   name="page-location"
                                   value={workflow.id["page-location"]}
                                   onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
                     />
                     <InputGroup.Text>Start Element Selector</InputGroup.Text>
                     <Form.Control
+                        id={"workflow-start-element-selector"}
                         type="text" name="start-element-click"
                         value={workflow.id["start-element-click"]}
                         onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
@@ -111,12 +114,12 @@ const CreateWorkflow: React.FC = () => {
                                            language={selectedLanguage}/>))}
                     </Accordion>
                     <ButtonGroup className={"mt-3"}>
-                        <Button className="btn-primary" onClick={handleAddStep}>Add Step</Button>
-                        <Button className="btn-danger"
+                        <Button className="btn-primary" id={"add-step"} onClick={handleAddStep}>Add Step</Button>
+                        <Button className="btn-danger" id={"remove-step"}
                                 onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                         </Button>
                     </ButtonGroup>
-                    <Button type="submit" className="mt-3 btn-success float-end">Create Workflow</Button>
+                    <Button type="submit" id={"create-workflow"} className="mt-3 btn-success float-end">Create Workflow</Button>
 
                 </div>
             </Form>
