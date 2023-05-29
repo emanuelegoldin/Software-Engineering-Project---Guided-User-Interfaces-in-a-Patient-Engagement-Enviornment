@@ -10,7 +10,10 @@ export type HintId = {
 export type Hint = {
     _id?: string;
     hints: HintElement[];
-    id: HintId;
+    id: {
+        "page-location": string;
+        "start-element-click": string;
+    }
     type: string;
     description: {
         [key: string]: string;
@@ -26,7 +29,7 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
     useEffect(() => {
             const fetchData = async () => {
                 setIsLoading(true);
-                if(startElement != ''){
+                if(startElement !== ''){
                     axios.get<Hint>(`http://localhost:8080/getHintById?url=${url}&startElement=${startElement}`)
                         .then(response => {
                             setHint(response.data);
@@ -35,7 +38,6 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
                     });
                 }else {
                     setHint({
-                        _id: "",
                         id: {
                             "page-location": '',
                             "start-element-click": '',
@@ -56,6 +58,8 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
         return {hint: null, isLoading, error};
     }
 
+
+
     const handleAddLanguage = (lang: string) => {
         if (availableLanguages.includes(lang) || lang.trim() === '') {
             return;
@@ -69,10 +73,10 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
         });
     }
 
-    const handleNestedChange = (data: string, lang: string, field: 'name' | 'description' | 'id') => {
+    const handleNestedChange = (data: string, lang: string, field: 'description' | 'id') => {
         setHint({
             ...hint,
-            [field]: {...hint, [lang]: data},
+            [field]: {...hint[field], [lang]: data},
         });
     };
 

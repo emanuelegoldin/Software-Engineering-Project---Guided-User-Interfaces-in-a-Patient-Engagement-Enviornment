@@ -6,6 +6,7 @@ import HintElementComponent from "./HintElementComponent";
 import {useHint} from "../../components/Hint/Hint";
 import axios from "axios";
 import { useNavigate } from 'react-router-dom';
+import { showAlert } from '../../components/alert';
 
 interface HintId {
     startElement : string,
@@ -30,6 +31,8 @@ const HintForm:React.FC<HintId> = ({ startElement, url, onSubmitEndpoint }) => {
     useEffect(() => {
         if (status === 'success') {
             navigate('/');
+        } else if (status !== 'none'){
+            alert("Message failed to send, please try again.");
         }
     }, [status])
 
@@ -40,16 +43,22 @@ const HintForm:React.FC<HintId> = ({ startElement, url, onSubmitEndpoint }) => {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if(hint._id != undefined){
+
+        if(hint._id !== undefined){
+            console.log("id is undefined")
             hint._id = undefined;
         }
+        console.log(hint)
         axios.post(onSubmitEndpoint, hint)
             .then(response => {
-                if(response.status == 200){
+                if(response.status === 200){
                     setStatus('success');
+                    showAlert('success', 'This is a success message!');
                 }
                 console.log(response.data)
-            });
+            }).catch((err) => {
+            console.log(err)
+        });
     };
 
     return (
