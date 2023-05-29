@@ -25,6 +25,7 @@ const (
 	getAllHintsEndpoint            = "/getAllHints"
 	getAllHintsInfoEndpoint        = "/getAllHintsInfo"
 	getHintByIdAndLanguageEndpoint = "/getHintByIdAndLanguage"
+	replaceHintEndpoint            = "/replaceHint"
 	getHintByIdEndpoint            = "/getHintById"
 	createHintEndpoint             = "/createHint"
 	overwriteHintEndpoint          = "/overwriteHint"
@@ -76,6 +77,8 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 			createHint(w, r)
 		case overwriteHintEndpoint:
 			overwriteHint(w, r)
+		case replaceHintEndpoint:
+			replaceHint(w, r)
 		}
 	case http.MethodGet:
 		w.Header().Set("Access-Control-Allow-Origin", origin)

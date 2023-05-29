@@ -166,3 +166,26 @@ func deleteHint(w http.ResponseWriter, r *http.Request) {
 
 	SendResult(w, "Hint has been deleted successfully")
 }
+
+func replaceHint(w http.ResponseWriter, r *http.Request) {
+	body, err := ioutil.ReadAll(r.Body)
+	if err != nil {
+		http.Error(w, "Error reading request body", http.StatusBadRequest)
+		return
+	}
+	hint, err := Hint.FromJson([]byte(body))
+
+	if err != nil {
+		http.Error(w, "Could not create hint: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	err = db.DBClient.ReplaceHint(hint)
+
+	if err != nil {
+		http.Error(w, "Could not store hint: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	SendResult(w, "Hint has been updated successfully")
+}

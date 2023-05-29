@@ -322,3 +322,17 @@ func (c *Client) UpdateHints(id hint.HintId, key string, value string) error {
 	}
 	return err
 }
+
+func (c *Client) ReplaceHint(h hint.Hint) error {
+	res, err := c.Collections.Hints.ReplaceOne(context.Background(), matchId(h.HintId.PageLocation, h.HintId.StartElementClick), h)
+	if err != nil {
+		return err
+	}
+	if res.MatchedCount == 0 {
+		return ErrDocumentNotFound
+	}
+	if res.ModifiedCount == 0 {
+		return ErrDocumentNotModified
+	}
+	return err
+}

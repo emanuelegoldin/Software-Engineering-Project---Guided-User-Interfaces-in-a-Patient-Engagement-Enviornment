@@ -8,7 +8,7 @@ export type HintId = {
 }
 
 export type Hint = {
-    _id: string;
+    _id?: string;
     hints: HintElement[];
     id: HintId;
     type: string;
@@ -27,13 +27,9 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
             const fetchData = async () => {
                 setIsLoading(true);
                 if(startElement != ''){
-                    console.log(startElement)
-                    console.log(url)
-                    console.log(`http://localhost:8080/getHintById?url=${url}&startElement=${startElement}`)
                     axios.get<Hint>(`http://localhost:8080/getHintById?url=${url}&startElement=${startElement}`)
                         .then(response => {
                             setHint(response.data);
-                            console.log(response.data)
                         }).catch(err => {
                         setError(err.message)
                     });
