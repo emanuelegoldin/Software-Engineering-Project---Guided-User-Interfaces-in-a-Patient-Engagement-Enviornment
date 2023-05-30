@@ -2,6 +2,7 @@ import HintForm from './HintForm';
 import React from "react";
 import {useHint} from "../../components/Hint/Hint";
 import axios from "axios";
+import { createHintEndpoint } from '../../structures/Endpoints';
 
 function CreateHint() {
     const {
@@ -12,7 +13,7 @@ function CreateHint() {
     const handleFormSubmit = (e: React.FormEvent, hint: any) => {
         console.log(JSON.stringify(hint));
         e.preventDefault();
-        axios.post('http://localhost:8080/createHint', hint)
+        axios.post(createHintEndpoint, hint)
             .then((response: { data: any; }) => {
                 console.log(response.data);
             });
