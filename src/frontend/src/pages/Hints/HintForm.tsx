@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -6,13 +7,19 @@ import HintElementComponent from "./HintElementComponent";
 import {useHint} from "../../components/Hint/Hint";
 import HintsPreviewModal from '../../components/Hint/HintsPreviewModal';
 import { Button } from 'react-bootstrap';
+import axios from "axios";
+import { useNavigate } from 'react-router-dom';
+import Notiflix from 'notiflix';
 
 interface HintId {
     startElement : string,
-    url : string
+    url : string,
+    onSubmitEndpoint: string;
 }
 
-const HintForm:React.FC<HintId> = ({ startElement, url }) => {
+const HintForm:React.FC<HintId> = ({ startElement, url, onSubmitEndpoint }) => {
+    const navigate = useNavigate();
+
     const {
         hint,
         setHint,
@@ -24,13 +31,36 @@ const HintForm:React.FC<HintId> = ({ startElement, url }) => {
     } = useHint(null, url, startElement);
     const [showPreview, setShowPreview] = useState<boolean>(false);
 
+    const [status, setStatus] = useState('none');
+    useEffect(() => {
+        if (status === 'success') {
+            navigate('/');
+        }
+    }, [status])
+
     if (hint === null) {
         return <div>Loading...</div>;
     }
 
 
     const handleSubmit = (e: React.FormEvent) => {
-        // TODO
+        e.preventDefault();
+        if(hint._id !== undefined){
+            hint._id = undefined;
+        }
+        axios.post(onSubmitEndpoint, hint)
+            .then(response => {
+                if(response.status === 200){
+                    setStatus('success');
+                    Notiflix.Notify.success("Hint has been saved successfully!")
+                }
+            }).catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
+        });
     };
 
     function preview(): void {

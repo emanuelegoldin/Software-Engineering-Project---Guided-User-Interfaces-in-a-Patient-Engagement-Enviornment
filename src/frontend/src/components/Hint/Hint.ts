@@ -3,15 +3,13 @@ import React, {useEffect, useState} from "react";
 import axios from "axios";
 import { getHintByIdEndpoint } from "../../structures/Endpoints";
 
-export type HintId = {
-    "page-location": string;
-    "start-element-click": string;
-}
-
 export type Hint = {
-    _id: string;
+    _id?: string;
     hints: HintElement[];
-    id: HintId;
+    id: {
+        "page-location": string;
+        "start-element-click": string;
+    }
     type: string;
     description: {
         [key: string]: string;
@@ -27,10 +25,7 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
     useEffect(() => {
             const fetchData = async () => {
                 setIsLoading(true);
-                if(startElement != ''){
-                    console.log(startElement)
-                    console.log(url)
-                    console.log(`http://localhost:8080/getHintById?url=${url}&startElement=${startElement}`)
+                if(startElement !== ''){
                     axios.get<Hint>(getHintByIdEndpoint(url, startElement))
                         .then(response => {
                             setHint(response.data);
@@ -74,10 +69,10 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
         });
     }
 
-    const handleNestedChange = (data: string, lang: string, field: 'name' | 'description' | 'id') => {
+    const handleNestedChange = (data: string, lang: string, field: 'description' | 'id') => {
         setHint({
             ...hint,
-            [field]: {...hint, [lang]: data},
+            [field]: {...hint[field], [lang]: data},
         });
     };
 

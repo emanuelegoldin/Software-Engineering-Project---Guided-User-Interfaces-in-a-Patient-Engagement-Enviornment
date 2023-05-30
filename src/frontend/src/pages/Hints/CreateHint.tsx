@@ -1,7 +1,6 @@
 import HintForm from './HintForm';
 import React from "react";
-import {useHint} from "../../components/Hint/Hint";
-import axios from "axios";
+import {createHintEndpoint} from "../../structures/Endpoints";
 import { createHintEndpoint } from '../../structures/Endpoints';
 
 function CreateHint() {
@@ -22,7 +21,7 @@ function CreateHint() {
     return (
         <div>
             <h1>Create Hint</h1>
-            <HintForm startElement= {""} url = {""}/>
+            <HintForm startElement= {""} url = {""} onSubmitEndpoint = {createHintEndpoint}/>
         </div>
     );
 }

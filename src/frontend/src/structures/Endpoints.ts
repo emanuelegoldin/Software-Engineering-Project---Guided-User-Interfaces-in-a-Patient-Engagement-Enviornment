@@ -28,6 +28,7 @@ export const getHintByIdAndLanguageEndpoint = (url: string, startElement: string
     return apiBase + '/getHintByIdAndLanguage?url=' + url + '&startElement=' + startElement + '&language=' + language;
 };
 export const createHintEndpoint = apiBase + '/createHint';
+export const replaceHintEndpoint = apiBase + "/replaceHint"
 export const overwriteHintEndpoint = apiBase + '/overwriteHint';
 export const deleteHintEndpoint = (url: string, startElement: string) => {
     return apiBase + '/deleteHint?url=' + url + '&startElement=' + startElement;

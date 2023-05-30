@@ -2,13 +2,13 @@ import { Id } from '../../structures/Entities';
 import HintForm from './HintForm';
 import React from "react";
 import { useLocation } from 'react-router-dom';
+import {replaceHintEndpoint} from "../../structures/Endpoints";
 
 const EditHint:React.FC = () => {
+
     const location = useLocation();
     const id: Id = location.state.elementId;
-    //const queryParameters = new URLSearchParams(window.location.search)
-    //const url_value = queryParameters.get("url")
-    //const startElement_value = queryParameters.get("startElement")
+
     if(id === null){
         return (
             <div>
@@ -19,7 +19,7 @@ const EditHint:React.FC = () => {
     return (
         <div>
             <h1>Edit Hint</h1>
-            <HintForm startElement = {id['start-element-click']} url = {id['page-location']}/>
+            <HintForm startElement = {id['start-element-click']} url = {id['page-location']} onSubmitEndpoint={replaceHintEndpoint}/>
         </div>
     );
 }
