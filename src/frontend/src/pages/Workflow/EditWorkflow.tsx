@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -10,9 +10,16 @@ import CreateAndEditorNavigationComponent from "../../CreateAndEditorNavigationC
 import "./workflow.css"
 import { replaceWorkflowEndpoint } from '../../structures/Endpoints';
 import StepComponent from "./StepComponent";
+import WorkflowModal from '../../components/Workflow/WorkflowPreviewModal';
+import { Id } from '../../structures/Entities';
+import { useLocation } from 'react-router-dom';
 
 
 const EditWorkflowComponent: React.FC = () => {
+    const location = useLocation();
+    const id: Id = location.state.elementId;
+    const [showPreview, setShowPreview] = useState<boolean>(false);
+
     const {
         workflow,
         handleNestedChange,
@@ -24,8 +31,7 @@ const EditWorkflowComponent: React.FC = () => {
         availableLanguages,
         setSelectedLanguage,
         selectedLanguage
-    } = useWorkflow(null, "group/physician-portal/overview", "on-load");
-
+    } = useWorkflow(null, id['page-location'], id['start-element-click']);
 
     if (workflow === null) {
         return <div>Loading...</div>;
@@ -42,8 +48,12 @@ const EditWorkflowComponent: React.FC = () => {
             });
     };
 
+    function preview(): void {
+        setShowPreview(true);
+    }
 
     return (
+        <>
         <Container>
             <CreateAndEditorNavigationComponent handleAddLanguage={handleAddLanguage}
                                                 setSelectedLanguage={setSelectedLanguage}
@@ -106,6 +116,9 @@ const EditWorkflowComponent: React.FC = () => {
                 </div>
             </Form>
         </Container>
+        <WorkflowModal show={showPreview} onHide={() => setShowPreview(false)} workflow={workflow} language={selectedLanguage}/>
+        <Button onClick={preview}>Preview</Button>
+        </>
     );
 };
 

@@ -3,8 +3,11 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import {createBrowserRouter, RouterProvider,} from "react-router-dom";
 import reportWebVitals from "./reportWebVitals";
-import CreateWorkflow from "./CreateWorkflow";
-import EditWorkflow from "./EditWorkflow";
+import CreateWorkflow from "./pages/Workflow/CreateWorkflow";
+import EditWorkflow from "./pages/Workflow/EditWorkflow";
+import StarterPage from './pages/starterPage';
+import CreateHint from './pages/Hints/CreateHint';
+import EditHint from './pages/Hints/EditHint';
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -12,12 +15,24 @@ const root = ReactDOM.createRoot(
 
 const router = createBrowserRouter([
     {
-        path: "/create",
+        path: "/",
+        element: <StarterPage/>,
+    },
+    {
+        path: "/createWorkflow",
         element: <CreateWorkflow/>,
     },
     {
-        path: "/edit",
+        path: "/editWorkflow",
         element: <EditWorkflow/>,
+    },
+    {
+        path: "/createHint",
+        element: <CreateHint/>,
+    },
+    {
+        path: "/editHint",
+        element: <EditHint/>,
     }
 ]);
 

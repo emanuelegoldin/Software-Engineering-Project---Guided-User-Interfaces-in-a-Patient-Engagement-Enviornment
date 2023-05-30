@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import HintElementComponent from "./HintElementComponent";
 import {useHint} from "../../components/Hint/Hint";
+import HintsPreviewModal from '../../components/Hint/HintsPreviewModal';
+import { Button } from 'react-bootstrap';
 
 interface HintId {
     startElement : string,
@@ -20,6 +22,7 @@ const HintForm:React.FC<HintId> = ({ startElement, url }) => {
         handleAddHintElement,
         handleRemoveHintElement,
     } = useHint(null, url, startElement);
+    const [showPreview, setShowPreview] = useState<boolean>(false);
 
     if (hint === null) {
         return <div>Loading...</div>;
@@ -30,6 +33,9 @@ const HintForm:React.FC<HintId> = ({ startElement, url }) => {
         // TODO
     };
 
+    function preview(): void {
+        setShowPreview(true);
+    }
 
     return (
         <div className={"container mt-5"}>
@@ -70,6 +76,8 @@ const HintForm:React.FC<HintId> = ({ startElement, url }) => {
                 </div>
                 <button type="submit" className="btn btn-success float-end">Save Hint</button>
             </form>
+            <HintsPreviewModal show={showPreview} onHide={() => setShowPreview(false)} hint={hint} language={'en'}/>
+            <Button onClick={preview}>Preview</Button>
         </div>);
 };
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import {render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
-import EditWorkflow from "./EditWorkflow";
+import EditWorkflow from "./pages/Workflow/EditWorkflow";
 import {rest} from 'msw'
 import {setupServer} from 'msw/node'
 

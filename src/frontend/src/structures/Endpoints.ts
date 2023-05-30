@@ -21,6 +21,9 @@ export const generateWorkflowsEndpoint = apiBase + '/generateWorkflows';
 // Hint endpoints
 export const getAllHintsEndpoint = apiBase + '/getAllHints';
 export const getAllHintsInfoEndpoint = apiBase + '/getAllHintsInfo';
+export const getHintByIdEndpoint = (url: string, startElement: string) => {
+    return apiBase + '/getHintById?url=' + url + '&startElement=' + startElement;
+};
 export const getHintByIdAndLanguageEndpoint = (url: string, startElement: string, language: string) => { 
     return apiBase + '/getHintByIdAndLanguage?url=' + url + '&startElement=' + startElement + '&language=' + language;
 };

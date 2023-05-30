@@ -36,7 +36,3 @@
     transform: rotate(360deg);
   }
 }
-
-.introjs-hint {
-  z-index: 999999999;
-}

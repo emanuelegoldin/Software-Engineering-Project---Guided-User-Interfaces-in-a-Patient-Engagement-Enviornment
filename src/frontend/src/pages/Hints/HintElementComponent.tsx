@@ -16,8 +16,8 @@ const HintElementComponent: React.FC<HintElementProps> = ({hintElement, index, h
         <h3>HintElement {index + 1}</h3>
         <div className="mb-3 input-group" key={`${index}-element-selector`}><span className={"input-group-text"}>Element Selector</span>
             <input type="text" className="form-control" id={`element-selector-${index}`}
-                   value={hintElement["element-selector"]}
-                   onChange={e => handleHintElementChange(e, 'element-selector', index)}/>
+                   value={hintElement.elementSelector}
+                   onChange={e => handleHintElementChange(e, "elementSelector", index)}/>
         </div>
         {Object.entries(hintElement.title).map(([lang, value]) => (
             <div className="mb-3 input-group" key={`${index}-title-${lang}`}>

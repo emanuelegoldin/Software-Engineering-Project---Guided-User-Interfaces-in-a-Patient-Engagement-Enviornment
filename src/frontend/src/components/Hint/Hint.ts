@@ -1,6 +1,7 @@
 import {HintElement, HintPosition} from "./HintElement";
 import React, {useEffect, useState} from "react";
 import axios from "axios";
+import { getHintByIdEndpoint } from "../../structures/Endpoints";
 
 export type HintId = {
     "page-location": string;
@@ -30,7 +31,7 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
                     console.log(startElement)
                     console.log(url)
                     console.log(`http://localhost:8080/getHintById?url=${url}&startElement=${startElement}`)
-                    axios.get<Hint>(`http://localhost:8080/getHintById?url=${url}&startElement=${startElement}`)
+                    axios.get<Hint>(getHintByIdEndpoint(url, startElement))
                         .then(response => {
                             setHint(response.data);
                             console.log(response.data)
@@ -108,7 +109,7 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
         setHint({
             ...hint,
             hints: [...hint.hints, {
-                "element-selector": '',
+                elementSelector: '',
                 title: Object.fromEntries(availableLanguages.map(lang => [lang, ''])),
                 description: Object.fromEntries(availableLanguages.map(lang => [lang, ''])),
                 position: HintPosition.TopLeft,

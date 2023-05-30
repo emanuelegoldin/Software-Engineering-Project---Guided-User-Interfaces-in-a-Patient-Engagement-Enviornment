@@ -4,6 +4,8 @@ import SmallPage from '../components/SmallPage';
 import axios from 'axios';
 import { DocumentInfo } from '../structures/Entities';
 import { getAllHintsInfoEndpoint, getAllWorkflowsInfoEndpoint } from '../structures/Endpoints';
+import "intro.js/introjs.css";
+import "./starterPage.css";
 
 const StarterPage: React.FC = () => {
 
