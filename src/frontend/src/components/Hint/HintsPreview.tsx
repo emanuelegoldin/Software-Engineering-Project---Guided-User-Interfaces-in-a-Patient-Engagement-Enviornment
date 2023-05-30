@@ -17,7 +17,7 @@ const HintsPreview: React.FC<HintsIntroJSProps> = ({ hint, language, showHits, s
         }));
         setIntroHints(newIntroHints);
       }
-    }, [hint]);
+    }, [hint, language]);
 
     function onClose(): void {
       setShowHits(false);
@@ -32,7 +32,7 @@ const HintsPreview: React.FC<HintsIntroJSProps> = ({ hint, language, showHits, s
             <>
             <div key={index} id={previewDummyId+'-'+index}>
               <Card>
-                <Card.Title>{hint.elementSelector}</Card.Title>
+                <Card.Title>{hint["element-selector"]}</Card.Title>
                 <Card.Body>
                   This would be the element on your page
                 </Card.Body>

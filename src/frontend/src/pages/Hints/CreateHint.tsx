@@ -1,14 +1,16 @@
 import HintForm from './HintForm';
 import React from "react";
 import {createHintEndpoint} from "../../structures/Endpoints";
-import { createHintEndpoint } from '../../structures/Endpoints';
+import {useHint} from "../../components/Hint/Hint";
+import axios from "axios";
 
 function CreateHint() {
     const {
-        hint
+        hint // TODO @Melanie: Unused variable
     } = useHint(null, '', '');
 
 
+    // TODO @Melanie: Unused function
     const handleFormSubmit = (e: React.FormEvent, hint: any) => {
         console.log(JSON.stringify(hint));
         e.preventDefault();
@@ -21,7 +23,7 @@ function CreateHint() {
     return (
         <div>
             <h1>Create Hint</h1>
-            <HintForm startElement= {""} url = {""} onSubmitEndpoint = {createHintEndpoint}/>
+            <HintForm startElement={""} url={""} onSubmitEndpoint={createHintEndpoint}/>
         </div>
     );
 }

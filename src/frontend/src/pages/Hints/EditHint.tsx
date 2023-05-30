@@ -1,15 +1,15 @@
-import { Id } from '../../structures/Entities';
+import {Id} from '../../structures/Entities';
 import HintForm from './HintForm';
 import React from "react";
-import { useLocation } from 'react-router-dom';
+import {useLocation} from 'react-router-dom';
 import {replaceHintEndpoint} from "../../structures/Endpoints";
 
-const EditHint:React.FC = () => {
+const EditHint: React.FC = () => {
 
     const location = useLocation();
     const id: Id = location.state.elementId;
 
-    if(id === null){
+    if (id === null) {
         return (
             <div>
                 TODO: error handling
@@ -19,7 +19,8 @@ const EditHint:React.FC = () => {
     return (
         <div>
             <h1>Edit Hint</h1>
-            <HintForm startElement = {id['start-element-click']} url = {id['page-location']} onSubmitEndpoint={replaceHintEndpoint}/>
+            <HintForm startElement={id['start-element-click']} url={id['page-location']}
+                      onSubmitEndpoint={replaceHintEndpoint}/>
         </div>
     );
 }

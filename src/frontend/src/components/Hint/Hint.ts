@@ -104,7 +104,7 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
         setHint({
             ...hint,
             hints: [...hint.hints, {
-                elementSelector: '',
+                "element-selector": '',
                 title: Object.fromEntries(availableLanguages.map(lang => [lang, ''])),
                 description: Object.fromEntries(availableLanguages.map(lang => [lang, ''])),
                 position: HintPosition.TopLeft,
