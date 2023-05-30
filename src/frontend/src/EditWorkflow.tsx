@@ -54,6 +54,7 @@ const EditWorkflowComponent: React.FC = () => {
                     <InputGroup.Text>Workflow Name</InputGroup.Text>
                     <Form.Control
                         type="text"
+                        id={"workflow-name"}
                         data-testid={"Workflow Name"}
                         value={workflow.name[selectedLanguage] || ''}
                         onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}/>
@@ -63,6 +64,7 @@ const EditWorkflowComponent: React.FC = () => {
                     <InputGroup.Text>URL</InputGroup.Text>
                     <Form.Control
                         type="text"
+                        id={"workflow-url"}
                         name="page-location"
                         data-testid={"Workflow URL"}
                         value={workflow.id["page-location"]}
@@ -70,6 +72,7 @@ const EditWorkflowComponent: React.FC = () => {
                     <InputGroup.Text>Start Element Selector</InputGroup.Text>
                     <Form.Control
                         type="text" name="start-element-click"
+                        id={"workflow-start-element-selector"}
                         data-testid={"Workflow Start Element Selector"}
                         value={workflow.id["start-element-click"]}
                         onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}/>
@@ -95,8 +98,9 @@ const EditWorkflowComponent: React.FC = () => {
                     </Accordion>
 
                     <ButtonGroup className={"mt-3"}>
-                        <Button className="btn-primary" onClick={handleAddStep}>Add Step</Button>
+                        <Button id={"add-step-button"} className="btn-primary" onClick={handleAddStep}>Add Step</Button>
                         <Button className="btn-danger"
+                                id={"remove-step-button"}
                                 onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                         </Button>
                     </ButtonGroup>

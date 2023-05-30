@@ -23,7 +23,7 @@ const StepComponent: React.FC<StepProps> = ({
                                             }) => {
 
     return (
-        <Accordion.Item eventKey={`${index}`} key={`step-item-${index}`} id={`step-item-${index}`}>
+        <Accordion.Item className={"step-item"} eventKey={`${index}`} key={`step-item-${index}`} id={`step-item-${index}`}>
             <Accordion.Header id={`accordion-step-${index}`}>Step {index + 1} {step["element-selector"] === '' ?
                 (<span></span>) : (
                     <span>- Selector: {step["element-selector"]} - Title (en): {step.title['en']}</span>)}
