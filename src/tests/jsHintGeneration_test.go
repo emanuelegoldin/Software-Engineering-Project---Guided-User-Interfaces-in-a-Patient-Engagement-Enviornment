@@ -19,14 +19,14 @@ import (
 
 func TestJavaScriptGenerationForHint(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint, _ := Hint.FromFile(path.Join(wd, "hints/patient-documents-hints.json"))
+	hint, _ := Hint.FromFile(path.Join(wd, "hints/physician-laboratory-hints.json"))
 
 	introJsCode, err := hint.GenerateIntroJSCode("en")
 	if err != nil {
 		t.Errorf("An unexpected error occurred: %s", err.Error())
 	}
 	introJSCode := strings.TrimSpace(introJsCode)
-	comparisonBytes, err := os.ReadFile("GeneratedIntroJS/patient-documents-hints.html")
+	comparisonBytes, err := os.ReadFile("GeneratedIntroJS/physician-laboratory-hints.html")
 	if err != nil {
 		panic(err)
 	}
@@ -42,7 +42,7 @@ func TestJavaScriptGenerationForHint(t *testing.T) {
 
 func TestIfJavaScriptGeneratedCodeIsScript(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint, _ := Hint.FromFile(path.Join(wd, "hints/patient-documents-hints.json"))
+	hint, _ := Hint.FromFile(path.Join(wd, "hints/physician-laboratory-hints.json"))
 
 	introJsCode, err := hint.GenerateIntroJSCode("en")
 	if err != nil {

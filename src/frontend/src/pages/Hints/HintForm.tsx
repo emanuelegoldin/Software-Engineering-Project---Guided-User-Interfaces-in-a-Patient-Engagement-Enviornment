@@ -6,7 +6,6 @@ import HintElementComponent from "./HintElementComponent";
 import {useHint} from "../../components/Hint/Hint";
 import axios from "axios";
 import { useNavigate } from 'react-router-dom';
-import {Alert} from "react-bootstrap";
 import Notiflix from 'notiflix';
 
 interface HintId {
@@ -28,15 +27,10 @@ const HintForm:React.FC<HintId> = ({ startElement, url, onSubmitEndpoint }) => {
         handleRemoveHintElement,
     } = useHint(null, url, startElement);
 
-    const [isValid, setIsValid] = useState(false);
-
-
     const [status, setStatus] = useState('none');
     useEffect(() => {
         if (status === 'success') {
             navigate('/');
-        } else if (status !== 'none'){
-            alert("Message failed to send, please try again.");
         }
     }, [status])
 
@@ -48,7 +42,6 @@ const HintForm:React.FC<HintId> = ({ startElement, url, onSubmitEndpoint }) => {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if(hint._id !== undefined){
-            console.log("id is undefined")
             hint._id = undefined;
         }
         axios.post(onSubmitEndpoint, hint)
@@ -58,15 +51,11 @@ const HintForm:React.FC<HintId> = ({ startElement, url, onSubmitEndpoint }) => {
                     Notiflix.Notify.success("Hint has been saved successfully!")
                 }
             }).catch((err) => {
-            console.log(err)
-            Notiflix.Notify.failure(
+            Notiflix.Report.failure(
+                "Error",
                 err.response.data,
-                {
-                    timeout: 20000,
-
-                },
+                "Okay"
             );
-
         });
     };
 

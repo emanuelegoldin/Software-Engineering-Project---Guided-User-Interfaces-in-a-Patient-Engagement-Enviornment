@@ -1,0 +1,38 @@
+<script>
+    var intro = introJs();
+    intro.setOptions({
+        hints: [
+            {
+                "hint": "Search the laboratory results by the patients first name",
+                "element": "#patient-list-scroll-target \u003e div \u003e div \u003e div \u003e form \u003e div \u003e div.ehs-input-field-wrapper.firstname \u003e div \u003e label \u003e input",
+                "hintPosition": "middle-right"
+            },
+            {
+                "hint": "Search the laboratory results by the patients last name",
+                "element": "#patient-list-scroll-target \u003e div \u003e div \u003e div \u003e form \u003e div \u003e div.ehs-input-field-wrapper.lastname \u003e div \u003e label \u003e input",
+                "hintPosition": "middle-right"
+            },
+            {
+                "hint": "Search the laboratory results by the patients birth date",
+                "element": "#patient-list-scroll-target \u003e div \u003e div \u003e div \u003e form \u003e div \u003e div:nth-child(4) \u003e div \u003e label \u003e input",
+                "hintPosition": "middle-right"
+            },
+            {
+                "hint": "Search the laboratory results by the patients gender",
+                "element": "#downshift-0-input",
+                "hintPosition": "middle-right"
+            },
+            {
+                "hint": "Show all the patiens where the search criteria fits",
+                "element": "#patient-list-scroll-target \u003e div \u003e div \u003e div \u003e form \u003e div \u003e button.ehs-button.button-primary.button-default",
+                "hintPosition": "middle-right"
+            },
+            {
+                "hint": "Create a new patient with prefilled data, which was defined in the search criteria",
+                "element": "#patient-list-scroll-target \u003e div \u003e div \u003e div \u003e form \u003e div \u003e button.ehs-button.button-gray.button-default",
+                "hintPosition": "middle-right"
+            },
+        ]
+    });
+    intro.addHints();
+</script>

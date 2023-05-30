@@ -2,11 +2,6 @@ import {HintElement, HintPosition} from "./HintElement";
 import React, {useEffect, useState} from "react";
 import axios from "axios";
 
-export type HintId = {
-    "page-location": string;
-    "start-element-click": string;
-}
-
 export type Hint = {
     _id?: string;
     hints: HintElement[];
@@ -57,8 +52,6 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
     if (hint === null) {
         return {hint: null, isLoading, error};
     }
-
-
 
     const handleAddLanguage = (lang: string) => {
         if (availableLanguages.includes(lang) || lang.trim() === '') {
