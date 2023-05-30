@@ -5,7 +5,7 @@
       },
     "hints": [
         {
-            "elementSelector": "",
+            "element-selector": "",
             "title": {
                 "en": "This field denotes a group of documents.",
                 "it": "Questo campo indica un gruppo di documenti."
@@ -18,7 +18,7 @@
             "step": 1
         },
         {
-            "elementSelector": "#test2",
+            "element-selector": "#test2",
             "title": {
                 "en": "This field denotes a group of documents.",
                 "it": "Questo campo indica un gruppo di documenti."
@@ -31,7 +31,7 @@
             "step": 2
         },
         {
-            "elementSelector": "#test3",
+            "element-selector": "#test3",
             "title": {
                 "en": "This field denotes a group of documents.",
                 "it": "Questo campo indica un gruppo di documenti."
