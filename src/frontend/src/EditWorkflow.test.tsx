@@ -1,10 +1,11 @@
 import React from 'react';
-import {render, screen} from '@testing-library/react';
+import {fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import EditWorkflow from "./EditWorkflow";
 import {rest} from 'msw'
 import {setupServer} from 'msw/node'
-import {Actions, Builder, By} from "selenium-webdriver";
+import {Builder, By} from "selenium-webdriver";
+import axios from "axios";
 
 jest.mock('@ckeditor/ckeditor5-react');
 jest.mock('@ckeditor/ckeditor5-build-classic');
@@ -102,7 +103,21 @@ const server = setupServer(
     }),
 )
 // establish API mocking before all tests
-beforeAll(() => server.listen())
+beforeAll(() => {
+    // load workflow from json file
+    const workflow = require('./test/workflowtestdata.json');
+
+    axios.post('http://localhost:8080/createWorkflow', workflow)
+        .then(response => {
+            console.log(response.data);
+        })
+        .catch(error => {
+            console.log(error);
+        });
+
+    server.listen();
+})
+
 // reset any request handlers that are declared as a part of our tests
 // (i.e. for testing one-time error scenarios)
 afterEach(() => server.resetHandlers())
@@ -206,29 +221,57 @@ test('renders edit workflow and allows adding of steps', async () => {
 });
 
 test('renders edit workflow and allows to change individual steps', async () => {
-    let driver = await new Builder().forBrowser('chrome').build();
+     render(<EditWorkflow/>); // directly use your component here
 
-    try {
 
-        await driver.get('http://localhost:3000/edit');
-        await driver.sleep(1500);
+    // wait for the data to load
+    await screen.findByTestId('Workflow Name', undefined, {timeout: 10000});
 
-        const stepElements = await driver.findElements(By.className('accordion-button'));
+    // get all steps
+    const stepItems = screen.getAllByTestId('step-item');
 
-        expect(stepElements.length).toBe(5);
+    // check if all steps are present
+    expect(stepItems.length).toBe(5);
 
-        for (var i = 0; i < stepElements.length; i++) {
-            // scroll element into view (otherwise it is not clickable) its a pain to do so i have to do it multiple times
-            await driver.executeScript("arguments[0].scrollIntoView(true);", stepElements[i]);
-            await driver.executeScript("arguments[0].scrollIntoView(true);", stepElements[i]);
-            await driver.executeScript("arguments[0].scrollIntoView(true);", stepElements[i]);
-            await driver.executeScript("arguments[0].scrollIntoView(true);", stepElements[i]);
-            await driver.sleep(1000);
-            await stepElements[i].click();
-            await driver.sleep(100);
-        }
+    // go through all steps
+    for (var i = 0; i < stepItems.length; i++) {
+        // open step
+        fireEvent.click(stepItems[i]);
+        await screen.findByTestId(`element-selector-${i}`, undefined, {timeout: 10000});
 
-    } finally {
-        await driver.quit();
+        // get all step fields
+        const stepTitle = screen.getByTestId(`title-en-${i}`);
+        // const stepDescription = screen.getByTestId('Step Description');
+        const stepElementSelector = screen.getByTestId(`element-selector-${i}`);
+        const stepPosition = screen.getByTestId(`position-${i}`);
+
+        // check if all step fields are present
+        expect(stepTitle).toBeInTheDocument();
+        // expect(stepDescription).toBeInTheDocument();
+        expect(stepElementSelector).toBeInTheDocument();
+        expect(stepPosition).toBeInTheDocument();
+
+        // clear all step fields
+        fireEvent.change(stepTitle, { target: { value: '' } });
+        // fireEvent.change(stepDescription, { target: { value: '' } });
+        fireEvent.change(stepElementSelector, { target: { value: '' } });
+
+        // check if all step fields have the correct values
+        expect(stepTitle).toHaveValue('');
+        // expect(stepDescription).toHaveValue('Search by last name of the physician you are looking for');
+        expect(stepElementSelector).toHaveValue('');
+
+        // change step fields
+        fireEvent.change(stepTitle, { target: { value: 'Search by last name 2' } });
+        // fireEvent.change(stepDescription, { target: { value: 'Search by last name of the physician you are looking for 2' } });
+        fireEvent.change(stepElementSelector, { target: { value: 'newElementSelector' } });
+        fireEvent.select(stepPosition, { target: { value: 'left' } });
+
+        // check if all step fields have the correct values
+        expect(stepTitle).toHaveValue('Search by last name 2');
+        // expect(stepDescription).toHaveValue('Search by last name of the physician you are looking for 2');
+        expect(stepElementSelector).toHaveValue('newElementSelector');
+        expect(stepPosition).toHaveValue('left');
     }
+
 });

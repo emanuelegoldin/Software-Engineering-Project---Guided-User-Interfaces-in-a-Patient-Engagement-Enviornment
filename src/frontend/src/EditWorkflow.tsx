@@ -43,7 +43,7 @@ const EditWorkflowComponent: React.FC = () => {
 
 
     return (
-        <Container>
+        <Container className={"pb-5"}>
             <CreateAndEditorNavigationComponent handleAddLanguage={handleAddLanguage}
                                                 setSelectedLanguage={setSelectedLanguage}
                                                 selectedLanguage={selectedLanguage}
