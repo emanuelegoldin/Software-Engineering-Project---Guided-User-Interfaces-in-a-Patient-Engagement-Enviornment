@@ -19,11 +19,11 @@ const StarterPage: React.FC = () => {
         window.addEventListener('resize', handleWindowResize);
 
         return () => window.removeEventListener('resize', handleWindowResize);
-    }, []);
+    }, [width]);
 
     useEffect(() => {
         getWorkflowsAndHints();
-    }, []);
+    }, [workflows, hints]);
 
     const getWorkflowsAndHints = async () => {
         const endpoints = [getAllWorkflowsInfoEndpoint, getAllHintsInfoEndpoint]
