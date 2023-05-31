@@ -1,12 +1,11 @@
 import {Builder, By} from 'selenium-webdriver';
-import '@testing-library/jest-dom/extend-expect';
 
 
-(async function CreateWorkflowTest() {
+(async function EditWorkflowTest() {
     // CreateWorkflow test
     let driver = await new Builder().forBrowser('chrome').build();
     try {
-        await driver.get('http://localhost:3000/create');
+        await driver.get('http://localhost:3000/edit');
         await driver.findElement(By.id('workflow-name')).sendKeys('Workflow test name english');
         await driver.findElement(By.id('workflow-url')).sendKeys('guidance/test/test');
         await driver.findElement(By.id('workflow-start-element-selector')).sendKeys('#on-load');
@@ -85,5 +84,3 @@ import '@testing-library/jest-dom/extend-expect';
         await driver.quit();
     }
 })();
-
-
