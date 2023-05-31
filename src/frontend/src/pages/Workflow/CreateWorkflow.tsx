@@ -76,6 +76,7 @@ const CreateWorkflow: React.FC = () => {
                         type="text"
                         value={workflow.name[selectedLanguage]}
                         onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}
+                        required={true}
                     /></InputGroup>
 
                 <InputGroup className={"mt-3"}>
@@ -84,13 +85,14 @@ const CreateWorkflow: React.FC = () => {
                                   name="page-location"
                                   value={workflow.id["page-location"]}
                                   onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
+                                  required={true}
                     />
                     <InputGroup.Text>Start Element Selector</InputGroup.Text>
                     <Form.Control
                         type="text" name="start-element-click"
                         value={workflow.id["start-element-click"]}
                         onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
-                        className="form-control"/>
+                        className="form-control" required={true}/>
                 </InputGroup>
                 <Form.Group className="mt-3">
                     <Form.Label>Description:</Form.Label>

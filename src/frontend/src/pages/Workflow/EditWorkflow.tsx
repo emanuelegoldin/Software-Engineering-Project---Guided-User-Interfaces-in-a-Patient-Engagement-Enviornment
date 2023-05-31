@@ -77,13 +77,17 @@ const EditWorkflowComponent: React.FC = () => {
                         name="page-location"
                         data-testid={"Workflow URL"}
                         value={workflow.id["page-location"]}
-                        onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}/>
+                        onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
+                        required={true}
+                    />
                     <InputGroup.Text>Start Element Selector</InputGroup.Text>
                     <Form.Control
                         type="text" name="start-element-click"
                         data-testid={"Workflow Start Element Selector"}
                         value={workflow.id["start-element-click"]}
-                        onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}/>
+                        onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
+                        required={true}
+                    />
                 </InputGroup>
                 <div className="mt-3">
                     <Form.Label>Description:</Form.Label>

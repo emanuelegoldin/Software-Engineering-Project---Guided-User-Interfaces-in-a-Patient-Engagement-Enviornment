@@ -33,13 +33,17 @@ const StepComponent: React.FC<StepProps> = ({
                     <InputGroup.Text>Element Selector</InputGroup.Text>
                     <Form.Control type="text" id={`element-selector-${index}`}
                                   value={step["element-selector"]}
-                                  onChange={e => handleStepChange(e.target.value, 'element-selector', index)}/>
+                                  onChange={e => handleStepChange(e.target.value, 'element-selector', index)}
+                                  required={true}
+                    />
                 </InputGroup>
 
                 <InputGroup className="mt-3" key={`${index}-title-${language}`}>
                     <InputGroup.Text>Title {language}</InputGroup.Text>
                     <Form.Control type="text" id={`title-${language}-${index}`} value={step.title[language]}
-                                  onChange={e => handleNestedStepChange(e.target.value, "title", language, index)}/>
+                                  onChange={e => handleNestedStepChange(e.target.value, "title", language, index)}
+                                  required={true}
+                    />
                 </InputGroup>
 
                 <div className="mt-3" key={`${index}-description-${language}`}>
