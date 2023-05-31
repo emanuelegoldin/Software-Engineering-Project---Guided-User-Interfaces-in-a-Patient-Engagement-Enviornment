@@ -12,10 +12,10 @@
     "axios": "^1.4.0",
     "bootstrap": "^5.2.3",
     "intro.js-react": "^1.0.0",
+    "notiflix": "^3.2.6",
     "jest-environment-jsdom": "^29.5.0",
     "jsdom": "^22.1.0",
     "msw": "^1.2.1",
-    "notiflix": "^3.2.6",
     "react": "^18.2.0",
     "react-bootstrap": "^2.7.4",
     "react-dom": "^18.2.0",
@@ -30,9 +30,8 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "selenium": "ts-node ./src/test/CreateWorkflowTest.ts"
+    "test": "jest test",
+    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [

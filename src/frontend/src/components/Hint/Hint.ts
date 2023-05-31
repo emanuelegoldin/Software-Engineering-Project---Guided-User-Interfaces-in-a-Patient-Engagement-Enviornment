@@ -28,11 +28,13 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
                     axios.get<Hint>(getHintByIdEndpoint(url, startElement))
                         .then(response => {
                             setHint(response.data);
+                            console.log(response.data)
                         }).catch(err => {
                         setError(err.message)
                     });
                 }else {
                     setHint({
+                        _id: "",
                         id: {
                             "page-location": '',
                             "start-element-click": '',
@@ -101,7 +103,7 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
         setHint({
             ...hint,
             hints: [...hint.hints, {
-                elementSelector: '',
+                "element-selector": '',
                 title: Object.fromEntries(availableLanguages.map(lang => [lang, ''])),
                 description: Object.fromEntries(availableLanguages.map(lang => [lang, ''])),
                 position: HintPosition.TopLeft,

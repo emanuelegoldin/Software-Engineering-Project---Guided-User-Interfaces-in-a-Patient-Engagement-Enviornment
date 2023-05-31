@@ -5,18 +5,18 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import HintElementComponent from "./HintElementComponent";
 import {useHint} from "../../components/Hint/Hint";
 import HintsPreviewModal from '../../components/Hint/HintsPreviewModal';
-import { Button } from 'react-bootstrap';
+import {Button} from 'react-bootstrap';
 import axios from "axios";
-import { useNavigate } from 'react-router-dom';
+import {useNavigate} from 'react-router-dom';
 import Notiflix from 'notiflix';
 
 interface HintId {
-    startElement : string,
-    url : string,
+    startElement: string,
+    url: string,
     onSubmitEndpoint: string;
 }
 
-const HintForm:React.FC<HintId> = ({ startElement, url, onSubmitEndpoint }) => {
+const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
     const navigate = useNavigate();
 
     const {
@@ -44,12 +44,12 @@ const HintForm:React.FC<HintId> = ({ startElement, url, onSubmitEndpoint }) => {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if(hint._id !== undefined){
+        if (hint._id !== undefined) {
             hint._id = undefined;
         }
         axios.post(onSubmitEndpoint, hint)
             .then(response => {
-                if(response.status === 200){
+                if (response.status === 200) {
                     setStatus('success');
                     Notiflix.Notify.success("Hint has been saved successfully!")
                 }
@@ -90,6 +90,7 @@ const HintForm:React.FC<HintId> = ({ startElement, url, onSubmitEndpoint }) => {
                 </div>
                 <div className="mb-3"><h2>HintElements</h2>
                     {hint.hints.map((hint, index) => (
+                        // TODO @Melanie: No key prop
                         <HintElementComponent hintElement={hint} index={index}
                                               handleHintElementChange={handleHintElementChange}
                                               handleNestedHintElementChange={handleNestedHintElementChange}/>))}
