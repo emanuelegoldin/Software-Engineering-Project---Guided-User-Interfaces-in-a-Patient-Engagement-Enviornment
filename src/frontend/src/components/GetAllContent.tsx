@@ -1,19 +1,12 @@
 import React, { useState } from 'react';
-import { Button, Card } from 'react-bootstrap';
-import { EntitiesProps, Entity } from '../structures/Entities';
-import { useNavigate } from 'react-router-dom';
+import { Card } from 'react-bootstrap';
+import { GetAllContentProps } from '../structures/Entities';
+import EditButton from './EditEntityButton';
 
-const GetAllContent : React.FC<EntitiesProps> = ({ entities, editPage }) => {
+const GetAllContent : React.FC<GetAllContentProps> = ({ documentsInfo, editPage }) => {
 
     const [showDetails, setShowDetails] = useState(false);
     const [selectedElementIndex, setSelectedElementIndex] = useState<number>(-1);
-
-    const navigate = useNavigate();
-
-    function editElement(event: React.MouseEvent<HTMLButtonElement, MouseEvent>, element: Entity): void {
-        event.stopPropagation();
-        navigate(editPage, { state: { elementId: element.id } });
-    }
 
     function expand(elementIndex:number): void {
         setShowDetails(!showDetails);
@@ -22,22 +15,27 @@ const GetAllContent : React.FC<EntitiesProps> = ({ entities, editPage }) => {
 
     return (
         <>
-            {entities && entities.length > 0 && entities.map((entity, index) => {
+            {documentsInfo && documentsInfo.length > 0 && documentsInfo.map((documentInfo, index) => {
                 return(
                 <Card key={index} onClick={() => expand(index)}>
-                    <Card.Title>{entity.id['page-location']}</Card.Title>
+                    <Card.Title>{documentInfo.id['page-location']}</Card.Title>
                     {showDetails && index === selectedElementIndex && (
                         <>
-                        <Card.Text>{entity.description['en']}</Card.Text>
-                        <Button onClick={(e) => editElement(e, entity)}>edit</Button>
+                        <Card.Text>{documentInfo.description['en']}</Card.Text>
+                        <EditButton redirectTo={editPage} documentId={documentInfo.id}/>
                         </>
                     )}
                 </Card>
                 )
             })}
-            {entities && entities.length === 0 && (
+            {documentsInfo && documentsInfo.length === 0 && (
                 <Card>
                     <Card.Title>No elements found</Card.Title>
+                </Card>
+            )}
+            {!documentsInfo && (
+                <Card>
+                    <Card.Title>Loading...</Card.Title>
                 </Card>
             )}
         </>

@@ -11,7 +11,6 @@ const StarterPage: React.FC = () => {
 
     const [width, setWidth] = useState(window.innerWidth);
     const breakpoint = 768;
-
     const [workflows, setWorkflows] = useState<DocumentInfo[]>([]);
     const [hints, setHints] = useState<DocumentInfo[]>([]);
 
@@ -20,6 +19,10 @@ const StarterPage: React.FC = () => {
         window.addEventListener('resize', handleWindowResize);
 
         return () => window.removeEventListener('resize', handleWindowResize);
+    }, []);
+
+    useEffect(() => {
+        getWorkflowsAndHints();
     }, []);
 
     const getWorkflowsAndHints = async () => {
@@ -31,10 +34,6 @@ const StarterPage: React.FC = () => {
             console.log(error);
         });
     };
-
-    useEffect(() => {
-        getWorkflowsAndHints();
-    }, []);
  
     return (
         <>
