@@ -9,6 +9,7 @@ import {Button} from 'react-bootstrap';
 import axios from "axios";
 import {useNavigate} from 'react-router-dom';
 import Notiflix from 'notiflix';
+import {hasInvalidDescription, isValidUrl, mapHasInvalidValue} from "../FormValidatorHelper";
 
 interface HintId {
     startElement: string,
@@ -18,6 +19,11 @@ interface HintId {
 
 const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
     const navigate = useNavigate();
+
+    // we need this for the new line
+    Notiflix.Report.init({
+        plainText: false,
+    });
 
     const {
         hint,
@@ -42,24 +48,50 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
     }
 
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (hint._id !== undefined) {
-            hint._id = undefined;
+    function isFormValid() {
+        let errorMsg: string = '';
+        console.log(hint?.description)
+        if(hint?.description === undefined || mapHasInvalidValue(hint?.description)){
+            errorMsg += "The description can not be empty!<br>"
         }
-        axios.post(onSubmitEndpoint, hint)
-            .then(response => {
-                if (response.status === 200) {
-                    setStatus('success');
-                    Notiflix.Notify.success("Hint has been saved successfully!")
-                }
-            }).catch((err) => {
-            Notiflix.Report.failure(
-                "Error",
-                err.response.data,
+        if(!isValidUrl(hint?.id["page-location"])){
+            errorMsg += "The page location is not a valid url!<br>"
+        }
+        if(hasInvalidDescription(hint?.hints)){
+            errorMsg += "All of the hint elements must have a valid description!<br>"
+        }
+
+        if(errorMsg !== ''){
+            Notiflix.Report.warning(
+                "Warning",
+                errorMsg,
                 "Okay"
             );
-        });
+            return false;
+        }
+        return true;
+    }
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        if(isFormValid()){
+            if (hint._id !== undefined) {
+                hint._id = undefined;
+            }
+            axios.post(onSubmitEndpoint, hint)
+                .then(response => {
+                    if (response.status === 200) {
+                        setStatus('success');
+                        Notiflix.Notify.success("Hint has been saved successfully!")
+                    }
+                }).catch((err) => {
+                Notiflix.Report.failure(
+                    "Error",
+                    err.response.data,
+                    "Okay"
+                );
+            });
+        }
     };
 
     function preview(): void {
@@ -75,12 +107,14 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
                                                                                             value={hint.id["page-location"]}
                                                                                             onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
                                                                                             className="form-control"
+                                                                                            placeholder={"Please enter the url of the page"}
                                                                                             required/>
                     <span className="input-group-text" id="addon-wrapping">Start Element Selector</span><input
                                                                                             type="text" name="start-element-click"
                                                                                             value={hint.id["start-element-click"]}
                                                                                             onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
                                                                                             className="form-control"
+                                                                                            placeholder={"Please enter the trigger element"}
                                                                                             required/>
                 </div>
                 <div className="mb-3">
