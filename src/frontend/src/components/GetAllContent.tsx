@@ -1,15 +1,21 @@
 import React, { useState } from 'react';
 import { Card } from 'react-bootstrap';
-import { GetAllContentProps } from '../structures/Entities';
+import { DocumentId, GetAllContentProps } from '../structures/Entities';
 import EditButton from './EditEntityButton';
+import ConfirmDeletionModal from './ConfirmDeletetionModal';
+import DeleteButton from './DeleteEntityButton';
 
-const GetAllContent : React.FC<GetAllContentProps> = ({ documentsInfo, editPage }) => {
+const GetAllContent : React.FC<GetAllContentProps> = ({ documentsInfo, editPage, deleteEndpoint }) => {
 
     const [showDetails, setShowDetails] = useState(false);
+    const [showConfirmDeletionModal, setShowConfirmDeletionModal] = useState(false);
+    const [currentDocumentId, setCurrentDocumentId] = useState<DocumentId>({"page-location": '', "start-element-click": ''});
     const [selectedElementIndex, setSelectedElementIndex] = useState<number>(-1);
 
     function expand(elementIndex:number): void {
-        setShowDetails(!showDetails);
+        if(showDetails && elementIndex === selectedElementIndex)
+            setShowDetails(false);
+        else setShowDetails(true);
         setSelectedElementIndex(elementIndex);
     }
 
@@ -23,6 +29,9 @@ const GetAllContent : React.FC<GetAllContentProps> = ({ documentsInfo, editPage 
                         <>
                         <Card.Text>{documentInfo.description['en']}</Card.Text>
                         <EditButton redirectTo={editPage} documentId={documentInfo.id}/>
+                        <DeleteButton 
+                            setId={() => setCurrentDocumentId(documentInfo.id)}
+                            setShowConfirmModal={() => setShowConfirmDeletionModal(true)}/>
                         </>
                     )}
                 </Card>
@@ -38,6 +47,11 @@ const GetAllContent : React.FC<GetAllContentProps> = ({ documentsInfo, editPage 
                     <Card.Title>Loading...</Card.Title>
                 </Card>
             )}
+            <ConfirmDeletionModal 
+                show={showConfirmDeletionModal} 
+                onHide={() => setShowConfirmDeletionModal(false)}
+                documentId={currentDocumentId}
+                endpoint={deleteEndpoint}/>
         </>
     )
 };
