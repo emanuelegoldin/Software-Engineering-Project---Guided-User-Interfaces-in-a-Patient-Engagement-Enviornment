@@ -13,9 +13,7 @@ export const getWorkflowByIdAndLanguageEndpoint = (url: string, startElement: st
 export const createWorkflowEndpoint = apiBase + '/createWorkflow';
 export const replaceWorkflowEndpoint = apiBase + '/replaceWorkflow';
 export const overwriteWorkflowEndpoint = apiBase + '/overwriteWorkflow';
-export const deleteWorkflowEndpoint = (url: string, startElement: string) => {
-    return apiBase + '/deleteWorkflow?url=' + url + '&startElement=' + startElement;
-};
+export const deleteWorkflowEndpoint = apiBase + '/deleteWorkflow';
 export const generateWorkflowsEndpoint = apiBase + '/generateWorkflows';
 
 // Hint endpoints
@@ -30,7 +28,5 @@ export const getHintByIdAndLanguageEndpoint = (url: string, startElement: string
 export const createHintEndpoint = apiBase + '/createHint';
 export const replaceHintEndpoint = apiBase + "/replaceHint"
 export const overwriteHintEndpoint = apiBase + '/overwriteHint';
-export const deleteHintEndpoint = (url: string, startElement: string) => {
-    return apiBase + '/deleteHint?url=' + url + '&startElement=' + startElement;
-};
+export const deleteHintEndpoint = apiBase + '/deleteHint';
 export const generateHintsEndpoint = apiBase + '/generateHints';
