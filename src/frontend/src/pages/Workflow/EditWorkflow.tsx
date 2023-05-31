@@ -13,6 +13,7 @@ import StepComponent from "./StepComponent";
 import WorkflowModal from '../../components/Workflow/WorkflowPreviewModal';
 import { DocumentId } from '../../structures/Entities';
 import { useLocation } from 'react-router-dom';
+import {isFormValid} from "./WorkflowValidator";
 
 
 const EditWorkflowComponent: React.FC = () => {
@@ -39,6 +40,7 @@ const EditWorkflowComponent: React.FC = () => {
 
     const handleSubmit = (e: React.FormEvent) => {
         console.log(workflow);
+        if(!isFormValid(workflow)) { return }
         e.preventDefault();
         // remove the mongo id field from the workflow object
         workflow._id = undefined;

@@ -9,7 +9,7 @@ import {Button} from 'react-bootstrap';
 import axios from "axios";
 import {useNavigate} from 'react-router-dom';
 import Notiflix from 'notiflix';
-import {hasInvalidDescription, isValidUrl, mapHasInvalidValue} from "../FormValidatorHelper";
+import {isFormValid} from "./HintValidator";
 
 interface HintId {
     startElement: string,
@@ -47,51 +47,28 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
         return <div>Loading...</div>;
     }
 
-
-    function isFormValid() {
-        let errorMsg: string = '';
-        console.log(hint?.description)
-        if(hint?.description === undefined || mapHasInvalidValue(hint?.description)){
-            errorMsg += "The description can not be empty!<br>"
-        }
-        if(!isValidUrl(hint?.id["page-location"])){
-            errorMsg += "The page location is not a valid url!<br>"
-        }
-        if(hasInvalidDescription(hint?.hints)){
-            errorMsg += "All of the hint elements must have a valid description!<br>"
-        }
-
-        if(errorMsg !== ''){
-            Notiflix.Report.warning(
-                "Warning",
-                errorMsg,
-                "Okay"
-            );
-            return false;
-        }
-        return true;
-    }
-
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if(isFormValid()){
-            if (hint._id !== undefined) {
-                hint._id = undefined;
-            }
-            axios.post(onSubmitEndpoint, hint)
-                .then(response => {
-                    if (response.status === 200) {
-                        setStatus('success');
-                        Notiflix.Notify.success("Hint has been saved successfully!")
-                    }
-                }).catch((err) => {
-                Notiflix.Report.failure(
-                    "Error",
-                    err.response.data,
-                    "Okay"
-                );
-            });
+
+        if(!isFormValid(hint)){ return}
+
+        if (hint._id !== undefined) {
+            hint._id = undefined;
         }
+        axios.post(onSubmitEndpoint, hint)
+            .then(response => {
+                if (response.status === 200) {
+                    setStatus('success');
+                    Notiflix.Notify.success("Hint has been saved successfully!")
+                }
+            }).catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
+        });
+
     };
 
     function preview(): void {

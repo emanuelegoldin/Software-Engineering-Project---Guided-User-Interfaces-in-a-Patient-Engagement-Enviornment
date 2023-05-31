@@ -11,6 +11,7 @@ import Accordion from "react-bootstrap/Accordion";
 import './workflow.css';
 import CreateAndEditorNavigationComponent from "../../CreateAndEditorNavigationComponent";
 import { createWorkflowEndpoint } from '../../structures/Endpoints';
+import {isFormValid} from "./WorkflowValidator";
 
 
 const CreateWorkflow: React.FC = () => {
@@ -52,6 +53,7 @@ const CreateWorkflow: React.FC = () => {
 
     const handleSubmit = (e: React.FormEvent) => {
         console.log(workflow);
+        if(!isFormValid(workflow)) { return }
         e.preventDefault();
         axios.post(createWorkflowEndpoint, workflow)
             .then(response => {

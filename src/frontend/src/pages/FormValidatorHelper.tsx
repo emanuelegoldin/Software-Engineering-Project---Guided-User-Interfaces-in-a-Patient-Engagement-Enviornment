@@ -1,6 +1,7 @@
-import {resolveObjectURL} from "buffer";
 import {HintElement} from "../components/Hint/HintElement";
 import {Step} from "../Step";
+import {Workflow} from "../Workflow";
+import {Hint} from "intro.js-react";
 
 
 export function mapHasInvalidValue(description: { [key: string]: string }): boolean {
