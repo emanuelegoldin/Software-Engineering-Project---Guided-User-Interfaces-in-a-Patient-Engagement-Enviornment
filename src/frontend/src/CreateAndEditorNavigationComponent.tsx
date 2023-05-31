@@ -1,6 +1,6 @@
 import React from "react";
 import {Button, Container, Form, Navbar} from "react-bootstrap";
-import "./workflow.css";
+import "./pages/Workflow/workflow.css";
 
 
 type CreateAndEditorNavigationProps = {

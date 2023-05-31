@@ -1,6 +1,7 @@
 import {HintElement, HintPosition} from "./HintElement";
 import React, {useEffect, useState} from "react";
 import axios from "axios";
+import { getHintByIdEndpoint } from "../../structures/Endpoints";
 
 export type Hint = {
     _id?: string;
