@@ -3,7 +3,7 @@ import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-import {Workflow} from "./Workflow";
+import {Workflow} from "./components/Workflow/Workflow";
 import { getWorkflowByIdAndLanguageEndpoint } from './structures/Endpoints';
 
 

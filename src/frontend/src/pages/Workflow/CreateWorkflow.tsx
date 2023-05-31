@@ -4,7 +4,7 @@ import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import StepComponent from "../../components/Workflow/StepComponent";
-import {useWorkflow} from "../../Workflow";
+import {useWorkflow} from "../../components/Workflow/Workflow";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
 // import css

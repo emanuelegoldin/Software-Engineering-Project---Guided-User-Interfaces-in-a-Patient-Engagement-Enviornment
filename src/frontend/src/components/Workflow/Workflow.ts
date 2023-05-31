@@ -1,7 +1,7 @@
 import {Step} from "./Step";
 import React, {useEffect, useState} from "react";
 import axios from "axios";
-import { getWorkflowById } from "./structures/Endpoints";
+import {getWorkflowById} from "../../structures/Endpoints";
 
 export type Workflow = {
     _id?: string;
