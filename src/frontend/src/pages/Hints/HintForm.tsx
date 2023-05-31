@@ -74,12 +74,14 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
                                                                                             name="page-location"
                                                                                             value={hint.id["page-location"]}
                                                                                             onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
-                                                                                            className="form-control"/>
+                                                                                            className="form-control"
+                                                                                            required/>
                     <span className="input-group-text" id="addon-wrapping">Start Element Selector</span><input
-                    type="text" name="start-element-click"
-                    value={hint.id["start-element-click"]}
-                    onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
-                    className="form-control"/>
+                                                                                            type="text" name="start-element-click"
+                                                                                            value={hint.id["start-element-click"]}
+                                                                                            onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
+                                                                                            className="form-control"
+                                                                                            required/>
                 </div>
                 <div className="mb-3">
                     <label>Description (English):</label>
@@ -90,8 +92,8 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
                 </div>
                 <div className="mb-3"><h2>HintElements</h2>
                     {hint.hints.map((hint, index) => (
-                        // TODO @Melanie: No key prop
-                        <HintElementComponent hintElement={hint} index={index}
+                        <HintElementComponent key={`hint-${hint["element-selector"]}`}
+                                              hintElement={hint} index={index}
                                               handleHintElementChange={handleHintElementChange}
                                               handleNestedHintElementChange={handleNestedHintElementChange}/>))}
                     <div className={"btn-group"}>

@@ -22,13 +22,13 @@ const HintElementComponent: React.FC<HintElementProps> = ({
         <div className="mb-3 input-group" key={`${index}-element-selector`}><span className={"input-group-text"}>Element Selector</span>
             <input type="text" className="form-control" id={`element-selector-${index}`}
                    value={hintElement["element-selector"]}
-                   onChange={e => handleHintElementChange(e, "element-selector", index)}/>
+                   onChange={e => handleHintElementChange(e, "element-selector", index)} required/>
         </div>
         {Object.entries(hintElement.title).map(([lang, value]) => (
             <div className="mb-3 input-group" key={`${index}-title-${lang}`}>
                 <span className={"input-group-text"}>Title</span>
                 <input type="text" className="form-control" id={`title-${lang}-${index}`} value={value}
-                       onChange={e => handleNestedHintElementChange(e, "title", lang, index)}/>
+                       onChange={e => handleNestedHintElementChange(e, "title", lang, index)} required/>
             </div>
         ))}
         {Object.entries(hintElement.description).map(([lang, value]) => (
@@ -45,11 +45,17 @@ const HintElementComponent: React.FC<HintElementProps> = ({
         ))}
         <div className="mb-3 input-group">
             <span className={"input-group-text"}>Position</span>
-
             <select className="form-select" id={`position-${index}`} value={hintElement.position}
                     onChange={e => handleHintElementChange(e, "position", index)}>
-                <option value="bottom-right">Bottom</option>
-                <option value="top-left">Top</option>
+                <option value="bottom-right">Bottom Right</option>
+                <option value="bottom-middle">Bottom Middle</option>
+                <option value="bottom-left">Bottom Left</option>
+                <option value="top-right">Top Right</option>
+                <option value="top-middle">Top Middle</option>
+                <option value="top-left">Top Left</option>
+                <option value="middle-right">Middle Right</option>
+                <option value="middle-middle">Middle Middle</option>
+                <option value="middle-left">Middle Left</option>
             </select>
         </div>
     </div>
