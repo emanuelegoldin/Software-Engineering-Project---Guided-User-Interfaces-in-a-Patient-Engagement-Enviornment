@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 const GetAllContent : React.FC<EntitiesProps> = ({ entities, editPage }) => {
 
     const [showDetails, setShowDetails] = useState(false);
+    const [selectedElementIndex, setSelectedElementIndex] = useState<number>(-1);
 
     const navigate = useNavigate();
 
@@ -14,17 +15,18 @@ const GetAllContent : React.FC<EntitiesProps> = ({ entities, editPage }) => {
         navigate(editPage, { state: { elementId: element.id } });
     }
 
-    function expand(): void {
+    function expand(elementIndex:number): void {
         setShowDetails(!showDetails);
+        setSelectedElementIndex(elementIndex);
     }
 
     return (
         <>
             {entities && entities.length > 0 && entities.map((entity, index) => {
                 return(
-                <Card key={index} onClick={expand}>
+                <Card key={index} onClick={() => expand(index)}>
                     <Card.Title>{entity.id['page-location']}</Card.Title>
-                    {showDetails && (
+                    {showDetails && index === selectedElementIndex && (
                         <>
                         <Card.Text>{entity.description['en']}</Card.Text>
                         <Button onClick={(e) => editElement(e, entity)}>edit</Button>
