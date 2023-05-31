@@ -21,6 +21,7 @@ export type DocumentInfo = {
 export interface GetAllContentProps {
     documentsInfo: DocumentInfo[];
     editPage: string;
+    deleteEndpoint: string;
 };
 
 export interface HintsAndWorkflowsInfo {
@@ -36,6 +37,18 @@ export interface EditButtonProps {
     redirectTo: string;
     documentId: DocumentId;
 };
+
+export interface DeleteButtonProps {
+    setId: () => void;
+    setShowConfirmModal: (show: boolean) => void;
+};
+
+export interface ConfirmDeletionProps{
+    show: boolean;
+    onHide: () => void;
+    documentId: DocumentId;
+    endpoint: string;
+}
 
 export interface HintsViewerProps {
     show: boolean;
