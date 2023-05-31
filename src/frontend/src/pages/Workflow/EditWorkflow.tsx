@@ -6,10 +6,10 @@ import {useWorkflow} from "../../Workflow";
 import axios from "axios";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
-import CreateAndEditorNavigationComponent from "../../CreateAndEditorNavigationComponent";
+import WorkflowNavigationComponent from "../../components/Workflow/WorkflowNavigationComponent";
 import "./workflow.css"
 import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
-import StepComponent from "./StepComponent";
+import StepComponent from "../../components/Workflow/StepComponent";
 import WorkflowModal from '../../components/Workflow/WorkflowPreviewModal';
 import {DocumentId} from '../../structures/Entities';
 import {useLocation} from 'react-router-dom';
@@ -64,11 +64,11 @@ const EditWorkflowComponent: React.FC = () => {
     return (
         <>
             <Container>
-                <CreateAndEditorNavigationComponent handleAddLanguage={handleAddLanguage}
-                                                    setSelectedLanguage={setSelectedLanguage}
-                                                    selectedLanguage={selectedLanguage}
-                                                    availableLanguages={availableLanguages}
-                                                    title={"Edit Workflow"}/>
+                <WorkflowNavigationComponent handleAddLanguage={handleAddLanguage}
+                                             setSelectedLanguage={setSelectedLanguage}
+                                             selectedLanguage={selectedLanguage}
+                                             availableLanguages={availableLanguages}
+                                             title={"Edit Workflow"}/>
                 <Form onSubmit={handleSubmit}>
                     <InputGroup className="mt-3">
                         <InputGroup.Text>Workflow Name</InputGroup.Text>

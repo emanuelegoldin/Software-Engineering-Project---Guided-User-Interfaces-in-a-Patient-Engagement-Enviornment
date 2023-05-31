@@ -3,13 +3,13 @@ import axios from 'axios';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import StepComponent from "./StepComponent";
+import StepComponent from "../../components/Workflow/StepComponent";
 import {useWorkflow} from "../../Workflow";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
 // import css
 import './workflow.css';
-import CreateAndEditorNavigationComponent from "../../CreateAndEditorNavigationComponent";
+import WorkflowNavigationComponent from "../../components/Workflow/WorkflowNavigationComponent";
 import { createWorkflowEndpoint } from '../../structures/Endpoints';
 
 
@@ -64,10 +64,10 @@ const CreateWorkflow: React.FC = () => {
 
     return (
         <Container className={"container pb-5"}>
-            <CreateAndEditorNavigationComponent title={"Create Workflow"} setSelectedLanguage={setSelectedLanguage}
-                                                availableLanguages={availableLanguages}
-                                                selectedLanguage={selectedLanguage}
-                                                handleAddLanguage={handleAddLanguage}/>
+            <WorkflowNavigationComponent title={"Create Workflow"} setSelectedLanguage={setSelectedLanguage}
+                                         availableLanguages={availableLanguages}
+                                         selectedLanguage={selectedLanguage}
+                                         handleAddLanguage={handleAddLanguage}/>
 
             <Form onSubmit={handleSubmit} className={"mt-3"}>
                 <InputGroup className="mb-3">

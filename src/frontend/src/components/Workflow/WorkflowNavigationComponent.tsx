@@ -1,6 +1,6 @@
 import React from "react";
 import {Button, Container, Form, Navbar} from "react-bootstrap";
-import "./pages/Workflow/workflow.css";
+import "../../pages/Workflow/workflow.css";
 
 
 type CreateAndEditorNavigationProps = {
@@ -12,7 +12,7 @@ type CreateAndEditorNavigationProps = {
 
 };
 
-const CreateAndEditorNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
+const WorkflowNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
                                                                                           title,
                                                                                           setSelectedLanguage,
                                                                                           availableLanguages,
@@ -54,4 +54,4 @@ const CreateAndEditorNavigationComponent: React.FC<CreateAndEditorNavigationProp
     );
 }
 
-export default CreateAndEditorNavigationComponent;
+export default WorkflowNavigationComponent;
