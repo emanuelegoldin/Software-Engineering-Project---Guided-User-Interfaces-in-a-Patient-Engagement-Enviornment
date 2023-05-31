@@ -11,13 +11,13 @@ import "./workflow.css"
 import { replaceWorkflowEndpoint } from '../../structures/Endpoints';
 import StepComponent from "./StepComponent";
 import WorkflowModal from '../../components/Workflow/WorkflowPreviewModal';
-import { Id } from '../../structures/Entities';
+import { DocumentId } from '../../structures/Entities';
 import { useLocation } from 'react-router-dom';
 
 
 const EditWorkflowComponent: React.FC = () => {
     const location = useLocation();
-    const id: Id = location.state.elementId;
+    const id: DocumentId = location.state.documentId;
     const [showPreview, setShowPreview] = useState<boolean>(false);
 
     const {

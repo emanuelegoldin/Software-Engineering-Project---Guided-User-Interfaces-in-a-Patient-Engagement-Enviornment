@@ -79,6 +79,10 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 			overwriteHint(w, r)
 		case replaceHintEndpoint:
 			replaceHint(w, r)
+		case deleteWorkflowEndpoint:
+			deleteWorkflow(w, r)
+		case deletehintEndpoint:
+			deleteHint(w, r)
 		}
 	case http.MethodGet:
 		w.Header().Set("Access-Control-Allow-Origin", origin)

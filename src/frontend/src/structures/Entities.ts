@@ -2,13 +2,13 @@ import { Workflow } from "../Workflow";
 import { Hint } from "../components/Hint/Hint";
 
 // Types
-export type Id = {
+export type DocumentId = {
     "page-location": string;
     "start-element-click": string;
 };
 
 export type DocumentInfo = {
-    id: Id;
+    id: DocumentId;
     name:{
         [key: string]: string;
     };
@@ -17,17 +17,14 @@ export type DocumentInfo = {
     };
 }
 
-export type Entity = DocumentInfo;
-
-type Document = Workflow | Hint | undefined;
-
 // Interfaces
-export interface EntitiesProps {
-    entities: Entity[];
+export interface GetAllContentProps {
+    documentsInfo: DocumentInfo[];
     editPage: string;
+    deleteEndpoint: string;
 };
 
-export interface AllDocumentsProps {
+export interface HintsAndWorkflowsInfo {
     workflows: DocumentInfo[];
     hints: DocumentInfo[];
 };
@@ -36,9 +33,22 @@ export interface CreateButtonProps {
     redirectTo: string;
 };
 
-export interface EditProps {
-    id: Id;
+export interface EditButtonProps {
+    redirectTo: string;
+    documentId: DocumentId;
 };
+
+export interface DeleteButtonProps {
+    setId: () => void;
+    setShowConfirmModal: (show: boolean) => void;
+};
+
+export interface ConfirmDeletionProps{
+    show: boolean;
+    onHide: () => void;
+    documentId: DocumentId;
+    endpoint: string;
+}
 
 export interface HintsViewerProps {
     show: boolean;
@@ -54,16 +64,16 @@ export interface HintsIntroJSProps {
     setShowHits: (showHits: boolean) => void;
 };
 
-export interface WorkflowIntroJSProps {
-    workflow: Workflow | undefined;
-    language: string;
-    enableStep: boolean;
-    setEnableStep: (enableStep: boolean) => void;
-}
-
 export interface WorkflowViewerProps {
     show: boolean;
     onHide: () => void;
     workflow: Workflow | undefined;
     language: string;
+}
+
+export interface WorkflowIntroJSProps {
+    workflow: Workflow | undefined;
+    language: string;
+    enableStep: boolean;
+    setEnableStep: (enableStep: boolean) => void;
 }

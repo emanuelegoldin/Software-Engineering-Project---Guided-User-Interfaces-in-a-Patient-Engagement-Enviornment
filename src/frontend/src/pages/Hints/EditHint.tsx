@@ -1,4 +1,4 @@
-import {Id} from '../../structures/Entities';
+import {DocumentId} from '../../structures/Entities';
 import HintForm from './HintForm';
 import React from "react";
 import {useLocation} from 'react-router-dom';
@@ -7,7 +7,7 @@ import {replaceHintEndpoint} from "../../structures/Endpoints";
 const EditHint: React.FC = () => {
 
     const location = useLocation();
-    const id: Id = location.state.elementId;
+    const id: DocumentId = location.state.documentId;
 
     if (id === null) {
         return (

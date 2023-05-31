@@ -1,43 +1,57 @@
 import React, { useState } from 'react';
-import { Button, Card } from 'react-bootstrap';
-import { EntitiesProps, Entity } from '../structures/Entities';
-import { useNavigate } from 'react-router-dom';
+import { Card } from 'react-bootstrap';
+import { DocumentId, GetAllContentProps } from '../structures/Entities';
+import EditButton from './EditEntityButton';
+import ConfirmDeletionModal from './ConfirmDeletetionModal';
+import DeleteButton from './DeleteEntityButton';
 
-const GetAllContent : React.FC<EntitiesProps> = ({ entities, editPage }) => {
+const GetAllContent : React.FC<GetAllContentProps> = ({ documentsInfo, editPage, deleteEndpoint }) => {
 
     const [showDetails, setShowDetails] = useState(false);
+    const [showConfirmDeletionModal, setShowConfirmDeletionModal] = useState(false);
+    const [currentDocumentId, setCurrentDocumentId] = useState<DocumentId>({"page-location": '', "start-element-click": ''});
+    const [selectedElementIndex, setSelectedElementIndex] = useState<number>(-1);
 
-    const navigate = useNavigate();
-
-    function editElement(event: React.MouseEvent<HTMLButtonElement, MouseEvent>, element: Entity): void {
-        event.stopPropagation();
-        navigate(editPage, { state: { elementId: element.id } });
-    }
-
-    function expand(): void {
-        setShowDetails(!showDetails);
+    function expand(elementIndex:number): void {
+        if(showDetails && elementIndex === selectedElementIndex)
+            setShowDetails(false);
+        else setShowDetails(true);
+        setSelectedElementIndex(elementIndex);
     }
 
     return (
         <>
-            {entities && entities.length > 0 && entities.map((entity, index) => {
+            {documentsInfo && documentsInfo.length > 0 && documentsInfo.map((documentInfo, index) => {
                 return(
-                <Card key={index} onClick={expand}>
-                    <Card.Title>{entity.id['page-location']}</Card.Title>
-                    {showDetails && (
+                <Card key={index} onClick={() => expand(index)}>
+                    <Card.Title>{documentInfo.id['page-location']}</Card.Title>
+                    {showDetails && index === selectedElementIndex && (
                         <>
-                        <Card.Text>{entity.description['en']}</Card.Text>
-                        <Button onClick={(e) => editElement(e, entity)}>edit</Button>
+                        <Card.Text>{documentInfo.description['en']}</Card.Text>
+                        <EditButton redirectTo={editPage} documentId={documentInfo.id}/>
+                        <DeleteButton 
+                            setId={() => setCurrentDocumentId(documentInfo.id)}
+                            setShowConfirmModal={() => setShowConfirmDeletionModal(true)}/>
                         </>
                     )}
                 </Card>
                 )
             })}
-            {entities && entities.length === 0 && (
+            {documentsInfo && documentsInfo.length === 0 && (
                 <Card>
                     <Card.Title>No elements found</Card.Title>
                 </Card>
             )}
+            {!documentsInfo && (
+                <Card>
+                    <Card.Title>Loading...</Card.Title>
+                </Card>
+            )}
+            <ConfirmDeletionModal 
+                show={showConfirmDeletionModal} 
+                onHide={() => setShowConfirmDeletionModal(false)}
+                documentId={currentDocumentId}
+                endpoint={deleteEndpoint}/>
         </>
     )
 };

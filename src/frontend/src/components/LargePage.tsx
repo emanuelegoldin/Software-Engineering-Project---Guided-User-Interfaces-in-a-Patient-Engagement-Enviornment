@@ -1,11 +1,12 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import GetAllContent from './GetAllContent';
-import { AllDocumentsProps } from '../structures/Entities';
+import { HintsAndWorkflowsInfo } from '../structures/Entities';
 import CreateEntityButton from './CreateEntityButton';
+import { deleteHintEndpoint, deleteWorkflowEndpoint } from '../structures/Endpoints';
 
 
-const LargePage : React.FC<AllDocumentsProps> = ({ workflows, hints}) => {
+const LargePage : React.FC<HintsAndWorkflowsInfo> = ({ workflows, hints}) => {
   
     return (
       <>
@@ -14,7 +15,10 @@ const LargePage : React.FC<AllDocumentsProps> = ({ workflows, hints}) => {
             <Col>
               <Row>
                 <h2>Workflows</h2>
-                <GetAllContent entities={workflows} editPage='/editWorkflow'/>
+                <GetAllContent
+                  documentsInfo={workflows}
+                  editPage='/editWorkflow'
+                  deleteEndpoint={deleteWorkflowEndpoint}/>
               </Row>
               <div className='d-flex justify-content-end'>
                 <CreateEntityButton redirectTo='/createWorkflow'/>
@@ -23,7 +27,10 @@ const LargePage : React.FC<AllDocumentsProps> = ({ workflows, hints}) => {
             <Col>
               <Row>
                 <h2>Hints</h2>
-                <GetAllContent entities={hints} editPage='/editHint'/>
+                <GetAllContent
+                  documentsInfo={hints}
+                  editPage='/editHint'
+                  deleteEndpoint={deleteHintEndpoint}/>
               </Row>
               <div className='d-flex justify-content-end'>
                 <CreateEntityButton redirectTo='/createHint'/>
