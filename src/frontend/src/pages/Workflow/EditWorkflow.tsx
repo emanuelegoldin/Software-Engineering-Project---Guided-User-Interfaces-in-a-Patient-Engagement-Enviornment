@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -12,7 +12,7 @@ import { replaceWorkflowEndpoint } from '../../structures/Endpoints';
 import StepComponent from "./StepComponent";
 import WorkflowModal from '../../components/Workflow/WorkflowPreviewModal';
 import { DocumentId } from '../../structures/Entities';
-import { useLocation } from 'react-router-dom';
+import {useLocation, useNavigate} from 'react-router-dom';
 import Notiflix from "notiflix";
 import {isFormValid} from "./WorkflowValidator";
 
@@ -21,6 +21,7 @@ const EditWorkflowComponent: React.FC = () => {
     const location = useLocation();
     const id: DocumentId = location.state.documentId;
     const [showPreview, setShowPreview] = useState<boolean>(false);
+    const navigate = useNavigate();
 
     const {
         workflow,
@@ -35,6 +36,13 @@ const EditWorkflowComponent: React.FC = () => {
         selectedLanguage
     } = useWorkflow(null, id['page-location'], id['start-element-click']);
 
+    const [status, setStatus] = useState('none');
+    useEffect(() => {
+        if (status === 'success') {
+             navigate('/');
+        }
+    }, [status])
+
     if (workflow === null) {
         return <div>Loading...</div>;
     }
@@ -47,8 +55,17 @@ const EditWorkflowComponent: React.FC = () => {
         workflow._id = undefined;
         axios.post(replaceWorkflowEndpoint, workflow)
             .then(response => {
-                console.log(response.data);
-            });
+                if (response.status === 200) {
+                    setStatus('success');
+                    Notiflix.Notify.success("Workflow has been updated successfully!")
+                }
+            }).catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
+        });
     };
 
     // we need this for the new line

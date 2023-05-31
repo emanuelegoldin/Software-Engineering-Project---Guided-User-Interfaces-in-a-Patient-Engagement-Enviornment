@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import axios from 'axios';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -13,9 +13,12 @@ import CreateAndEditorNavigationComponent from "../../CreateAndEditorNavigationC
 import { createWorkflowEndpoint } from '../../structures/Endpoints';
 import {isFormValid} from "./WorkflowValidator";
 import Notiflix from "notiflix";
+import {useNavigate} from "react-router-dom";
 
 
 const CreateWorkflow: React.FC = () => {
+    const navigate = useNavigate();
+
     const {
         workflow,
         handleNestedChange,
@@ -47,6 +50,12 @@ const CreateWorkflow: React.FC = () => {
         },
     }, "", "");
 
+    const [status, setStatus] = useState('none');
+    useEffect(() => {
+        if (status === 'success') {
+            navigate('/');
+        }
+    }, [status])
 
     if (workflow === null) {
         return <div>Loading...</div>;
@@ -63,8 +72,17 @@ const CreateWorkflow: React.FC = () => {
         if(!isFormValid(workflow)) { return }
         axios.post(createWorkflowEndpoint, workflow)
             .then(response => {
-                console.log(response.data);
-            });
+                if (response.status === 200) {
+                    setStatus('success');
+                    Notiflix.Notify.success("Workflow has been created successfully!")
+                }
+            }).catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
+        });
     };
 
 
