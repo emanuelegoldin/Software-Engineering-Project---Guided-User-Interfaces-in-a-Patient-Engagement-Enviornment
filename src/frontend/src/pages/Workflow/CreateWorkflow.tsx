@@ -12,6 +12,7 @@ import './workflow.css';
 import CreateAndEditorNavigationComponent from "../../CreateAndEditorNavigationComponent";
 import { createWorkflowEndpoint } from '../../structures/Endpoints';
 import {isFormValid} from "./WorkflowValidator";
+import Notiflix from "notiflix";
 
 
 const CreateWorkflow: React.FC = () => {
@@ -51,10 +52,15 @@ const CreateWorkflow: React.FC = () => {
         return <div>Loading...</div>;
     }
 
+    // we need this for the new line
+    Notiflix.Report.init({
+        plainText: false,
+    });
+
     const handleSubmit = (e: React.FormEvent) => {
         console.log(workflow);
-        if(!isFormValid(workflow)) { return }
         e.preventDefault();
+        if(!isFormValid(workflow)) { return }
         axios.post(createWorkflowEndpoint, workflow)
             .then(response => {
                 console.log(response.data);

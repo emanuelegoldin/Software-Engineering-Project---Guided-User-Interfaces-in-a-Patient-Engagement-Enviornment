@@ -15,7 +15,7 @@ export function isFormValid(workflow: Workflow) {
         errorMsg += "The workflow must have at least one step! <br>"
     }
     if(hasInvalidDescription(workflow?.steps)){
-        errorMsg += "All the workflow elements must have a valid description!<br>"
+        errorMsg += "All the workflow steps must have a valid description!<br>"
     }
 
     if(errorMsg !== ''){

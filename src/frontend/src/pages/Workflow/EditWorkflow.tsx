@@ -13,6 +13,7 @@ import StepComponent from "./StepComponent";
 import WorkflowModal from '../../components/Workflow/WorkflowPreviewModal';
 import { DocumentId } from '../../structures/Entities';
 import { useLocation } from 'react-router-dom';
+import Notiflix from "notiflix";
 import {isFormValid} from "./WorkflowValidator";
 
 
@@ -40,8 +41,8 @@ const EditWorkflowComponent: React.FC = () => {
 
     const handleSubmit = (e: React.FormEvent) => {
         console.log(workflow);
-        if(!isFormValid(workflow)) { return }
         e.preventDefault();
+        if(!isFormValid(workflow)) { return }
         // remove the mongo id field from the workflow object
         workflow._id = undefined;
         axios.post(replaceWorkflowEndpoint, workflow)
@@ -49,6 +50,11 @@ const EditWorkflowComponent: React.FC = () => {
                 console.log(response.data);
             });
     };
+
+    // we need this for the new line
+    Notiflix.Report.init({
+        plainText: false,
+    });
 
     function preview(): void {
         setShowPreview(true);
