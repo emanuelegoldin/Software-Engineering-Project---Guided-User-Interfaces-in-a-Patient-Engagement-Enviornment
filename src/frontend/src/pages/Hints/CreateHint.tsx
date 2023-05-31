@@ -8,8 +8,7 @@ function CreateHint() {
 
     return (
         <div>
-            <h1>Create Hint</h1>
-            <HintForm startElement={""} url={""} onSubmitEndpoint={createHintEndpoint}/>
+            <HintForm startElement={""} url={""} onSubmitEndpoint={createHintEndpoint} title={"Create Hint"}/>
         </div>
     );
 }

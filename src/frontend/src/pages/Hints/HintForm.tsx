@@ -10,14 +10,16 @@ import axios from "axios";
 import {useNavigate} from 'react-router-dom';
 import Notiflix from 'notiflix';
 import {isFormValid} from "./HintValidator";
+import CreateAndEditorNavigationComponent from "../../CreateAndEditorNavigationComponent";
 
 interface HintId {
     startElement: string,
     url: string,
     onSubmitEndpoint: string;
+    title: string
 }
 
-const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
+const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}) => {
     const navigate = useNavigate();
 
     // we need this for the new line
@@ -33,6 +35,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
         handleHintElementChange,
         handleAddHintElement,
         handleRemoveHintElement,
+        availableLanguages, setSelectedLanguage, selectedLanguage, handleAddLanguage
     } = useHint(null, url, startElement);
     const [showPreview, setShowPreview] = useState<boolean>(false);
 
@@ -77,6 +80,10 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
 
     return (
         <div className={"container mt-5"}>
+            <CreateAndEditorNavigationComponent title={title} setSelectedLanguage={setSelectedLanguage}
+                                                availableLanguages={availableLanguages}
+                                                selectedLanguage={selectedLanguage}
+                                                handleAddLanguage={handleAddLanguage}/>
             <form onSubmit={handleSubmit} className={"mt-3"}>
                 <div className={"input-group mb-3"}>
                     <span className="input-group-text" id="addon-wrapping">URL</span><input type="text"
@@ -96,10 +103,13 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
                 </div>
                 <div className="mb-3">
                     <label>Description (English):</label>
-                    <CKEditor editor={ClassicEditor} data={hint.description.en || ''} onChange={(event, editor) => {
-                        const data = editor.getData();
-                        setHint({...hint, description: {...hint.description, en: data}});
-                    }}/>
+                    <CKEditor key={`ckeditor-edit-${selectedLanguage}`} editor={ClassicEditor}
+                              data={hint.description[selectedLanguage] || ''}
+                              data-testid={"Hint Description"}
+                              onChange={(event, editor) => {
+                                  const data = editor.getData();
+                                  handleNestedChange(data, selectedLanguage, 'description');
+                              }}/>
                 </div>
                 <div className="mb-3"><h2>HintElements</h2>
                     {hint.hints.map((hint, index) => (

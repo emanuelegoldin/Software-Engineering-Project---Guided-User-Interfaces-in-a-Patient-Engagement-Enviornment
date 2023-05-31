@@ -1,13 +1,11 @@
 import {HintElement} from "../components/Hint/HintElement";
 import {Step} from "../Step";
-import {Workflow} from "../Workflow";
-import {Hint} from "intro.js-react";
 
 
 export function mapHasInvalidValue(description: { [key: string]: string }): boolean {
     for (const key in description) {
         if (!description[key]) {
-            return true; // Found an invalid value
+            return true;
         }
     }
     return Object.keys(description).length === 0;

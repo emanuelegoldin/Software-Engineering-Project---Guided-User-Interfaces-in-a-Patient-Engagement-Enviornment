@@ -18,9 +18,8 @@ const EditHint: React.FC = () => {
     }
     return (
         <div>
-            <h1>Edit Hint</h1>
             <HintForm startElement={id['start-element-click']} url={id['page-location']}
-                      onSubmitEndpoint={replaceHintEndpoint}/>
+                      onSubmitEndpoint={replaceHintEndpoint} title={"Edit Hint"}/>
         </div>
     );
 }

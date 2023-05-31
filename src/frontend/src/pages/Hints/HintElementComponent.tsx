@@ -26,7 +26,7 @@ const HintElementComponent: React.FC<HintElementProps> = ({
         </div>
         {Object.entries(hintElement.title).map(([lang, value]) => (
             <div className="mb-3 input-group" key={`${index}-title-${lang}`}>
-                <span className={"input-group-text"}>Title</span>
+                <span className={"input-group-text"}>Title ({lang})</span>
                 <input type="text" className="form-control" id={`title-${lang}-${index}`} value={value}
                        onChange={e => handleNestedHintElementChange(e, "title", lang, index)} required/>
             </div>

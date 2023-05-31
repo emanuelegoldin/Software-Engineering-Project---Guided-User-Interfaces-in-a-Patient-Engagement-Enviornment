@@ -4,7 +4,6 @@ import {Hint} from "../../components/Hint/Hint";
 
 export function isFormValid(hint: Hint) {
     let errorMsg: string = '';
-    console.log(hint?.description)
     if(hint?.description === undefined || mapHasInvalidValue(hint?.description)){
         errorMsg += "The description can not be empty!<br>"
     }
