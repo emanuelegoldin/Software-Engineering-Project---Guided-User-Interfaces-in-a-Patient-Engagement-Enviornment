@@ -27,6 +27,8 @@ const StarterPage: React.FC = () => {
         Promise.all(endpoints.map(async (endpoint) => await axios.get<DocumentInfo[]>(endpoint))).then(([workflows, hints] )=> {
             setWorkflows(workflows.data);
             setHints(hints.data);
+        }).catch((error) => {
+            console.log(error);
         });
     };
 
