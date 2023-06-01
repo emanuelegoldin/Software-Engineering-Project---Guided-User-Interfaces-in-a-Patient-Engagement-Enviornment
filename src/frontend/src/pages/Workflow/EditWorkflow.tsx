@@ -132,7 +132,7 @@ const EditWorkflowComponent: React.FC = () => {
                         <CKEditor key={`ckeditor-edit-${selectedLanguage}`} editor={ClassicEditor}
                                   data={workflow.description[selectedLanguage] || ''}
                                   data-testid={"Workflow Description"}
-                                  onChange={(event, editor) => {
+                                  onChange={(_, editor) => {
                                       const data = editor.getData();
                                       handleNestedChange(data, selectedLanguage, 'description');
                                   }}/>
