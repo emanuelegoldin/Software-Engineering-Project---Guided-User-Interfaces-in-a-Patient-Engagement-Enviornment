@@ -3,7 +3,7 @@ import CreateWorkflow from "./pages/Workflow/CreateWorkflow";
 import StarterPage from "./pages/StarterPage/starterPage";
 import CreateHint from "./pages/Hints/CreateHint";
 import EditHint from "./pages/Hints/EditHint";
-import EditWorkflowComponent from './pages/Workflow/EditWorkflow';
+import EditWorkflow from './pages/Workflow/EditWorkflow';
 
 const App = () => {
   return (
@@ -12,7 +12,7 @@ const App = () => {
           <Route path="/createHint" element={<CreateHint/>} />
           <Route path="/editHint" element={<EditHint/>} />
           <Route path="/createWorkflow" element={<CreateWorkflow/>} />
-          <Route path="/editWorkflow" element={<EditWorkflowComponent/>} />
+          <Route path="/editWorkflow" element={<EditWorkflow/>} />
       </Routes>
   );
 };
