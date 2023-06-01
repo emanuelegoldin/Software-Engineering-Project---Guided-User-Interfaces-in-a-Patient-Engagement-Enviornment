@@ -9,7 +9,7 @@ import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap"
 import Accordion from "react-bootstrap/Accordion";
 // import css
 import './workflow.css';
-import WorkflowNavigationComponent from "../../components/Workflow/WorkflowNavigationComponent";
+import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import { createWorkflowEndpoint } from '../../structures/Endpoints';
 import {isFormValid} from "./WorkflowValidator";
 import Notiflix from "notiflix";
@@ -92,7 +92,7 @@ const CreateWorkflow: React.FC = () => {
 
     return (
         <Container className={"container pb-5"}>
-            <WorkflowNavigationComponent title={"Create Workflow"} setSelectedLanguage={setSelectedLanguage}
+            <LanguageNavigationComponent title={"Create Workflow"} setSelectedLanguage={setSelectedLanguage}
                                          availableLanguages={availableLanguages}
                                          selectedLanguage={selectedLanguage}
                                          handleAddLanguage={handleAddLanguage}/>

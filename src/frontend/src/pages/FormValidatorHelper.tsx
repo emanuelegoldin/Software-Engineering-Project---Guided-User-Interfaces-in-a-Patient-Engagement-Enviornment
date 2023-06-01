@@ -1,6 +1,5 @@
 import {HintElement} from "../components/Hint/HintElement";
-import {Step} from "../Step";
-
+import {Step} from "../components/Workflow/Step";
 
 export function mapHasInvalidValue(description: { [key: string]: string }): boolean {
     for (const key in description) {

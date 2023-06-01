@@ -56,6 +56,7 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
     }
 
     const handleAddLanguage = (lang: string) => {
+        console.log(lang)
         if (availableLanguages.includes(lang) || lang.trim() === '') {
             return;
         }

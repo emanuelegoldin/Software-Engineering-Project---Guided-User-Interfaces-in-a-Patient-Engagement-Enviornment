@@ -1,6 +1,6 @@
 import {hasInvalidDescription, isValidUrl, mapHasInvalidValue} from "../FormValidatorHelper";
 import Notiflix from "notiflix";
-import {Workflow} from "../../Workflow";
+import {Workflow} from "../../components/Workflow/Workflow";
 
 export function isFormValid(workflow: Workflow) {
     let errorMsg: string = '';
@@ -11,7 +11,7 @@ export function isFormValid(workflow: Workflow) {
     if(!isValidUrl(workflow?.id["page-location"])){
         errorMsg += "The page location is not a valid url!<br>"
     }
-    if(workflow.steps.length == 0){
+    if(workflow.steps.length === 0){
         errorMsg += "The workflow must have at least one step! <br>"
     }
     if(hasInvalidDescription(workflow?.steps)){

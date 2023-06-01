@@ -4,14 +4,12 @@ import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import HintElementComponent from "./HintElementComponent";
 import {useHint} from "../../components/Hint/Hint";
-import HintsPreviewModal from '../../components/Hint/HintsPreviewModal';
-import {Button} from 'react-bootstrap';
 import axios from "axios";
 import {useNavigate} from 'react-router-dom';
 import Notiflix from 'notiflix';
 import {isFormValid} from "./HintValidator";
-import CreateAndEditorNavigationComponent from "../../CreateAndEditorNavigationComponent";
 import PreviewAndSaveComponent from "./PreviewAndSaveComponent";
+import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 
 interface HintId {
     startElement: string,
@@ -77,7 +75,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
 
     return (
         <div className={"container mt-5"}>
-            <CreateAndEditorNavigationComponent title={title} setSelectedLanguage={setSelectedLanguage}
+            <LanguageNavigationComponent        title={title} setSelectedLanguage={setSelectedLanguage}
                                                 availableLanguages={availableLanguages}
                                                 selectedLanguage={selectedLanguage}
                                                 handleAddLanguage={handleAddLanguage}/>

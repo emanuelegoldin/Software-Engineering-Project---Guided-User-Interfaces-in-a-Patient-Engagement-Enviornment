@@ -6,7 +6,7 @@ import {useWorkflow} from "../../components/Workflow/Workflow";
 import axios from "axios";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
-import WorkflowNavigationComponent from "../../components/Workflow/WorkflowNavigationComponent";
+import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import "./workflow.css"
 import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
 import StepComponent from "../../components/Workflow/StepComponent";
@@ -18,6 +18,7 @@ import {isFormValid} from "./WorkflowValidator";
 
 
 const EditWorkflowComponent: React.FC = () => {
+    const navigate = useNavigate();
     const location = useLocation();
     let id: DocumentId;
     if (location.state === null) {
@@ -90,7 +91,7 @@ const EditWorkflowComponent: React.FC = () => {
     return (
         <>
             <Container>
-                <WorkflowNavigationComponent handleAddLanguage={handleAddLanguage}
+                <LanguageNavigationComponent handleAddLanguage={handleAddLanguage}
                                              setSelectedLanguage={setSelectedLanguage}
                                              selectedLanguage={selectedLanguage}
                                              availableLanguages={availableLanguages}
