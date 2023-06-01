@@ -1,5 +1,5 @@
 import {DocumentId} from '../../structures/Entities';
-import HintForm from './HintForm';
+import HintForm from '../../components/Hint/HintForm';
 import React from "react";
 import {useLocation} from 'react-router-dom';
 import {replaceHintEndpoint} from "../../structures/Endpoints";

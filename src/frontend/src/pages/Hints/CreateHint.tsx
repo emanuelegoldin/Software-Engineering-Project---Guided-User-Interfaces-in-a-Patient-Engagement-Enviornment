@@ -1,4 +1,4 @@
-import HintForm from './HintForm';
+import HintForm from '../../components/Hint/HintForm';
 import React from "react";
 import {createHintEndpoint} from "../../structures/Endpoints";
 import {useHint} from "../../components/Hint/Hint";

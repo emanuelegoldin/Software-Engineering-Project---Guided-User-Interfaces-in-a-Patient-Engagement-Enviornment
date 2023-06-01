@@ -3,12 +3,12 @@ import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import HintElementComponent from "./HintElementComponent";
-import {useHint} from "../../components/Hint/Hint";
+import {useHint} from "./Hint";
 import {Button} from 'react-bootstrap';
 import axios from "axios";
 import {useNavigate} from 'react-router-dom';
 import Notiflix from 'notiflix';
-import PreviewModal from '../../components/PreviewModal';
+import PreviewModal from '../PreviewModal';
 import { DocumentType } from '../../structures/Entities';
 
 interface HintId {
