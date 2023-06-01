@@ -1,7 +1,8 @@
 import React, {useState} from "react";
 import {Button, Container, Navbar} from "react-bootstrap";
-import HintsPreviewModal from "../../components/Hint/HintsPreviewModal";
-import {Hint} from "../../components/Hint/Hint";
+import {Hint} from "./Hint/Hint";
+import PreviewModal from "./PreviewModal";
+import {DocumentType} from "../structures/Entities";
 
 type PreviewAndSaveComponentProps = {
     hint: Hint
@@ -22,7 +23,7 @@ const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ hint 
                 <div className={"d-flex gap-2"}>
                     <button type="submit" className="btn btn-success float-end">Save Hint</button>
                     <Button onClick={preview}>Preview</Button>
-                    <HintsPreviewModal show={showPreview} onHide={() => setShowPreview(false)} hint={hint} language={'en'}/>
+                    <PreviewModal show={showPreview} onHide={() => setShowPreview(false)} elements={hint.hints} language={'en'} documentType={DocumentType.HINT}/>
                 </div>
             </Container>
         </Navbar>

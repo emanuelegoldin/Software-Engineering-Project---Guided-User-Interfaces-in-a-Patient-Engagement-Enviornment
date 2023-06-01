@@ -6,7 +6,6 @@ import {useWorkflow} from "../../components/Workflow/Workflow";
 import axios from "axios";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
-import "./workflow.css"
 import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
 import StepComponent from "../../components/Workflow/StepComponent";
 import { DocumentId, DocumentType } from '../../structures/Entities';
@@ -15,6 +14,7 @@ import PreviewModal from '../../components/PreviewModal';
 import Notiflix from "notiflix";
 import {isFormValid} from "./WorkflowValidator";
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
+import "./workflow.css"
 
 
 const EditWorkflowComponent: React.FC = () => {

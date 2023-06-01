@@ -7,13 +7,12 @@ import StepComponent from "../../components/Workflow/StepComponent";
 import {useWorkflow} from "../../components/Workflow/Workflow";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
-// import css
-import './workflow.css';
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import { createWorkflowEndpoint } from '../../structures/Endpoints';
 import {isFormValid} from "./WorkflowValidator";
 import Notiflix from "notiflix";
 import {useNavigate} from "react-router-dom";
+import './workflow.css';
 
 
 const CreateWorkflow: React.FC = () => {
