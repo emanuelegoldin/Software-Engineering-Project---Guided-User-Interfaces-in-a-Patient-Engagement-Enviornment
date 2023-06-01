@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {Steps, Step as IntroStep} from 'intro.js-react';
 import { WorkflowIntroJSProps } from '../../structures/Entities';
-import { Step } from '../../Step';
+import { Step } from './Step';
 import { Card } from 'react-bootstrap';
 
 const WorkflowViewer: React.FC<WorkflowIntroJSProps> = ({ workflow, language, enableStep, setEnableStep }) => {

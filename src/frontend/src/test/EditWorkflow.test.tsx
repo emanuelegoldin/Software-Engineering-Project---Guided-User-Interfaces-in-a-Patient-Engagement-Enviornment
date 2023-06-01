@@ -1,11 +1,12 @@
 import React from 'react';
 import {fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
-import EditWorkflow from "./pages/Workflow/EditWorkflow";
+import EditWorkflow from "../pages/Workflow/EditWorkflow";
 import {rest} from 'msw'
 import {setupServer} from 'msw/node'
 import {Builder, By} from "selenium-webdriver";
 import axios from "axios";
+import {MemoryRouter} from "react-router-dom";
 
 jest.mock('@ckeditor/ckeditor5-react');
 jest.mock('@ckeditor/ckeditor5-build-classic');
@@ -105,8 +106,9 @@ const server = setupServer(
 // establish API mocking before all tests
 beforeAll(() => {
     // load workflow from json file
-    const workflow = require('./test/workflowtestdata.json');
+    const workflow = require('./workflowtestdata.json');
 
+    // create workflow
     axios.post('http://localhost:8080/createWorkflow', workflow)
         .then(response => {
             console.log(response.data);
@@ -127,8 +129,13 @@ afterAll(() => server.close())
 
 test('renders edit workflow form', async () => {
 
-
-    render(<EditWorkflow/>); // directly use your component here
+    // directly use your component here
+    render(
+        // mock router
+        <MemoryRouter initialEntries={['/']}>
+            <EditWorkflow/>
+        </MemoryRouter>
+    );
 
     // wait for the data to load
     await screen.findByTestId('Workflow Name', undefined, {timeout: 10000});
@@ -145,8 +152,7 @@ test('renders edit workflow and allows to change the and id of workflows', async
     let driver = await new Builder().forBrowser('chrome').build();
 
     try {
-
-        await driver.get('http://localhost:3000/edit');
+        await driver.get('http://localhost:3000/editWorkflow');
         await driver.sleep(2000);
 
         const workflowName = await driver.findElement(By.id('workflow-name'));
@@ -178,7 +184,7 @@ test('renders edit workflow and allows removing of steps', async () => {
 
     try {
 
-        await driver.get('http://localhost:3000/edit');
+        await driver.get('http://localhost:3000/editWorkflow');
         await driver.sleep(2000);
 
         const removeStepButton = await driver.findElement(By.id('remove-step-button'));
@@ -201,7 +207,7 @@ test('renders edit workflow and allows adding of steps', async () => {
 
     try {
 
-        await driver.get('http://localhost:3000/edit');
+        await driver.get('http://localhost:3000/editWorkflow');
         await driver.sleep(2000);
 
         const addStepButton = await driver.findElement(By.id('add-step-button'));
@@ -221,8 +227,12 @@ test('renders edit workflow and allows adding of steps', async () => {
 });
 
 test('renders edit workflow and allows to change individual steps', async () => {
-     render(<EditWorkflow/>); // directly use your component here
-
+    render(
+        // mock router
+        <MemoryRouter initialEntries={['/']}>
+            <EditWorkflow/>
+        </MemoryRouter>
+    );
 
     // wait for the data to load
     await screen.findByTestId('Workflow Name', undefined, {timeout: 10000});
@@ -252,9 +262,9 @@ test('renders edit workflow and allows to change individual steps', async () => 
         expect(stepPosition).toBeInTheDocument();
 
         // clear all step fields
-        fireEvent.change(stepTitle, { target: { value: '' } });
+        fireEvent.change(stepTitle, {target: {value: ''}});
         // fireEvent.change(stepDescription, { target: { value: '' } });
-        fireEvent.change(stepElementSelector, { target: { value: '' } });
+        fireEvent.change(stepElementSelector, {target: {value: ''}});
 
         // check if all step fields have the correct values
         expect(stepTitle).toHaveValue('');
@@ -262,10 +272,10 @@ test('renders edit workflow and allows to change individual steps', async () => 
         expect(stepElementSelector).toHaveValue('');
 
         // change step fields
-        fireEvent.change(stepTitle, { target: { value: 'Search by last name 2' } });
+        fireEvent.change(stepTitle, {target: {value: 'Search by last name 2'}});
         // fireEvent.change(stepDescription, { target: { value: 'Search by last name of the physician you are looking for 2' } });
-        fireEvent.change(stepElementSelector, { target: { value: 'newElementSelector' } });
-        fireEvent.select(stepPosition, { target: { value: 'left' } });
+        fireEvent.change(stepElementSelector, {target: {value: 'newElementSelector'}});
+        fireEvent.select(stepPosition, {target: {value: 'left'}});
 
         // check if all step fields have the correct values
         expect(stepTitle).toHaveValue('Search by last name 2');

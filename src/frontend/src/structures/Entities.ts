@@ -1,4 +1,4 @@
-import { Workflow } from "../Workflow";
+import { Workflow } from "../components/Workflow/Workflow";
 import { Hint } from "../components/Hint/Hint";
 
 // Types

@@ -5,7 +5,7 @@ import {createBrowserRouter, RouterProvider,} from "react-router-dom";
 import reportWebVitals from "./reportWebVitals";
 import CreateWorkflow from "./pages/Workflow/CreateWorkflow";
 import EditWorkflow from "./pages/Workflow/EditWorkflow";
-import StarterPage from './pages/starterPage';
+import StarterPage from './pages/StarterPage/starterPage';
 import CreateHint from './pages/Hints/CreateHint';
 import EditHint from './pages/Hints/EditHint';
 

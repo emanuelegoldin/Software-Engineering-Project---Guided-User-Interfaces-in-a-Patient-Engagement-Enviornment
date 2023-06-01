@@ -2,14 +2,14 @@ import React, {useEffect, useState} from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-import {useWorkflow} from "../../Workflow";
+import {useWorkflow} from "../../components/Workflow/Workflow";
 import axios from "axios";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
-import CreateAndEditorNavigationComponent from "../../CreateAndEditorNavigationComponent";
+import WorkflowNavigationComponent from "../../components/Workflow/WorkflowNavigationComponent";
 import "./workflow.css"
-import { replaceWorkflowEndpoint } from '../../structures/Endpoints';
-import StepComponent from "./StepComponent";
+import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
+import StepComponent from "../../components/Workflow/StepComponent";
 import WorkflowModal from '../../components/Workflow/WorkflowPreviewModal';
 import { DocumentId } from '../../structures/Entities';
 import {useLocation, useNavigate} from 'react-router-dom';
@@ -19,9 +19,17 @@ import {isFormValid} from "./WorkflowValidator";
 
 const EditWorkflowComponent: React.FC = () => {
     const location = useLocation();
-    const id: DocumentId = location.state.documentId;
+    let id: DocumentId;
+    if (location.state === null) {
+        id = {
+            "page-location": "group/physician-portal/overview",
+            "start-element-click": "on-load"
+        }
+    } else {
+        id = location.state.documentId;
+    }
     const [showPreview, setShowPreview] = useState<boolean>(false);
-    const navigate = useNavigate();
+
 
     const {
         workflow,
@@ -81,74 +89,79 @@ const EditWorkflowComponent: React.FC = () => {
 
     return (
         <>
-        <Container>
-            <CreateAndEditorNavigationComponent handleAddLanguage={handleAddLanguage}
-                                                setSelectedLanguage={setSelectedLanguage}
-                                                selectedLanguage={selectedLanguage}
-                                                availableLanguages={availableLanguages}
-                                                title={"Edit Workflow"}/>
-            <Form onSubmit={handleSubmit}>
-                <InputGroup className="mt-3">
-                    <InputGroup.Text>Workflow Name</InputGroup.Text>
-                    <Form.Control
-                        type="text"
-                        data-testid={"Workflow Name"}
-                        value={workflow.name[selectedLanguage] || ''}
-                        onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}/>
-                </InputGroup>
+            <Container>
+                <WorkflowNavigationComponent handleAddLanguage={handleAddLanguage}
+                                             setSelectedLanguage={setSelectedLanguage}
+                                             selectedLanguage={selectedLanguage}
+                                             availableLanguages={availableLanguages}
+                                             title={"Edit Workflow"}/>
+                <Form onSubmit={handleSubmit}>
+                    <InputGroup className="mt-3">
+                        <InputGroup.Text>Workflow Name</InputGroup.Text>
+                        <Form.Control
+                            type="text"
+                            id={"workflow-name"}
+                            data-testid={"Workflow Name"}
+                            value={workflow.name[selectedLanguage] || ''}
+                            onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}/>
+                    </InputGroup>
 
-                <InputGroup className={"mt-3"}>
-                    <InputGroup.Text>URL</InputGroup.Text>
-                    <Form.Control
-                        type="text"
-                        name="page-location"
-                        data-testid={"Workflow URL"}
-                        value={workflow.id["page-location"]}
-                        onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
-                        required={true}
-                    />
-                    <InputGroup.Text>Start Element Selector</InputGroup.Text>
-                    <Form.Control
-                        type="text" name="start-element-click"
-                        data-testid={"Workflow Start Element Selector"}
-                        value={workflow.id["start-element-click"]}
-                        onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
-                        required={true}
-                    />
-                </InputGroup>
-                <div className="mt-3">
-                    <Form.Label>Description:</Form.Label>
-                    <CKEditor key={`ckeditor-edit-${selectedLanguage}`} editor={ClassicEditor}
-                              data={workflow.description[selectedLanguage] || ''}
-                              data-testid={"Workflow Description"}
-                              onChange={(event, editor) => {
-                                  const data = editor.getData();
-                                  handleNestedChange(data, selectedLanguage, 'description');
-                              }}/>
-                </div>
-                <div className="mt-3"><h2>Steps</h2>
-                    <Accordion>
-                        {workflow.steps.map((step, index) => (
-                            <StepComponent key={`step-coermponent-${step.step}`} step={step} index={index}
-                                           handleStepChange={handleStepChange}
-                                           handleNestedStepChange={handleNestedStepChange}
-                                           language={selectedLanguage}/>
-                        ))}
-                    </Accordion>
+                    <InputGroup className={"mt-3"}>
+                        <InputGroup.Text>URL</InputGroup.Text>
+                        <Form.Control
+                            type="text"
+                            name="page-location"
+                            id={"workflow-url"}
+                            data-testid={"Workflow URL"}
+                            value={workflow.id["page-location"]}
+                            onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
+                            required={true}
+                        />
+                        <InputGroup.Text>Start Element Selector</InputGroup.Text>
+                        <Form.Control
+                            type="text" name="start-element-click"
+                            id={"workflow-start-element-selector"}
+                            data-testid={"Workflow Start Element Selector"}
+                            value={workflow.id["start-element-click"]}
+                            onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
+                            required={true}
+                        />
+                    </InputGroup>
+                    <div className="mt-3">
+                        <Form.Label>Description:</Form.Label>
+                        <CKEditor key={`ckeditor-edit-${selectedLanguage}`} editor={ClassicEditor}
+                                  data={workflow.description[selectedLanguage] || ''}
+                                  data-testid={"Workflow Description"}
+                                  onChange={(event, editor) => {
+                                      const data = editor.getData();
+                                      handleNestedChange(data, selectedLanguage, 'description');
+                                  }}/>
+                    </div>
+                    <div className="mt-3"><h2>Steps</h2>
+                        <Accordion>
+                            {workflow.steps.map((step, index) => (
+                                <StepComponent key={`step-coermponent-${step.step}`} step={step} index={index}
+                                               handleStepChange={handleStepChange}
+                                               handleNestedStepChange={handleNestedStepChange}
+                                               language={selectedLanguage}/>
+                            ))}
+                        </Accordion>
 
-                    <ButtonGroup className={"mt-3"}>
-                        <Button className="btn-primary" onClick={handleAddStep}>Add Step</Button>
-                        <Button className="btn-danger"
-                                onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
-                        </Button>
-                    </ButtonGroup>
-                    <Button type={'submit'} className={'mt-3 float-end btn-primary'}>Update Workflow</Button>
+                        <ButtonGroup className={"mt-3"}>
+                            <Button className="btn-primary" id={"add-step-button"} onClick={handleAddStep}>Add Step</Button>
+                            <Button className="btn-danger"
+                                    id={"remove-step-button"}
+                                    onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
+                            </Button>
+                        </ButtonGroup>
+                        <Button type={'submit'} className={'mt-3 float-end btn-primary'}>Update Workflow</Button>
 
-                </div>
-            </Form>
-        </Container>
-        <WorkflowModal show={showPreview} onHide={() => setShowPreview(false)} workflow={workflow} language={selectedLanguage}/>
-        <Button onClick={preview}>Preview</Button>
+                    </div>
+                </Form>
+            </Container>
+            <WorkflowModal show={showPreview} onHide={() => setShowPreview(false)} workflow={workflow}
+                           language={selectedLanguage}/>
+            <Button onClick={preview}>Preview</Button>
         </>
     );
 };

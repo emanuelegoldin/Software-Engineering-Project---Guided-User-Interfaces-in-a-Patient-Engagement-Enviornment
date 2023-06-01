@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import LargePage from '../components/LargePage';
-import SmallPage from '../components/SmallPage';
+import LargePage from '../../components/LargePage';
+import SmallPage from '../../components/SmallPage';
 import axios from 'axios';
-import { DocumentInfo } from '../structures/Entities';
-import { getAllHintsInfoEndpoint, getAllWorkflowsInfoEndpoint } from '../structures/Endpoints';
+import { DocumentInfo } from '../../structures/Entities';
+import { getAllHintsInfoEndpoint, getAllWorkflowsInfoEndpoint } from '../../structures/Endpoints';
 import "intro.js/introjs.css";
 import "./starterPage.css";
 

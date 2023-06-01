@@ -1,11 +1,16 @@
-import {Builder, By} from 'selenium-webdriver';
+import React from 'react';
+import '@testing-library/jest-dom/extend-expect';
+import {Builder, By} from "selenium-webdriver";
 
 
-(async function EditWorkflowTest() {
+// Selenium tests take a long time to run, so we set the timeout to 30 seconds
+jest.setTimeout(30000);
+test('renders edit workflow form and handles input', async () => {
     // CreateWorkflow test
     let driver = await new Builder().forBrowser('chrome').build();
     try {
-        await driver.get('http://localhost:3000/edit');
+        await driver.get('http://localhost:3000/createWorkflow');
+
         await driver.findElement(By.id('workflow-name')).sendKeys('Workflow test name english');
         await driver.findElement(By.id('workflow-url')).sendKeys('guidance/test/test');
         await driver.findElement(By.id('workflow-start-element-selector')).sendKeys('#on-load');
@@ -30,7 +35,8 @@ import {Builder, By} from 'selenium-webdriver';
 
         const workflow_start_element_selector = await driver.findElement(By.id('workflow-start-element-selector')).getAttribute('value');
 
-        workflow_url === 'guidance/test/test' && workflow_start_element_selector === '#on-load' ? console.log('Test passed') : console.log('Test failed');
+        expect(workflow_url).toBe('guidance/test/test');
+        expect(workflow_start_element_selector).toBe('#on-load');
 
         await driver.findElement(By.id('workflow-name')).sendKeys('Workflow test name german');
         await driver.findElement(By.id('workflow-url')).sendKeys('guidance/test/test');
@@ -39,7 +45,9 @@ import {Builder, By} from 'selenium-webdriver';
 
         await driver.manage().setTimeouts({implicit: 500});
         const step_0_element_selector = await driver.findElement(By.id('element-selector-0')).getAttribute('value');
-        step_0_element_selector === '#step0-selector' ? console.log('Test passed') : console.log('Test failed');
+
+        expect(step_0_element_selector).toBe('#step0-selector');
+
         await driver.findElement(By.id('title-de-0')).sendKeys('Step 0 title german');
         await driver.findElement(By.css('#step-item-0.accordion-item div.accordion-collapse.collapse.show div.accordion-body div.mt-3 div.ck.ck-reset.ck-editor.ck-rounded-corners div.ck.ck-editor__main div.ck.ck-content.ck-editor__editable.ck-rounded-corners.ck-editor__editable_inline.ck-blurred')).sendKeys('Step 0 description german');
 
@@ -66,7 +74,7 @@ import {Builder, By} from 'selenium-webdriver';
         await driver.findElement(By.id('title-en-1')).sendKeys('Step 1 title english');
         await driver.findElement(By.css('#step-item-1.accordion-item div.accordion-collapse.collapse.show div.accordion-body div.mt-3 div.ck.ck-reset.ck-editor.ck-rounded-corners div.ck.ck-editor__main div.ck.ck-content.ck-editor__editable.ck-rounded-corners.ck-editor__editable_inline.ck-blurred')).sendKeys('Step 1 description english');
         const step_1_element_selector = await driver.findElement(By.id('element-selector-1')).getAttribute('value');
-        step_1_element_selector === '#step1-selector' ? console.log('Test passed') : console.log('Test failed');
+        expect(step_1_element_selector).toBe('#step1-selector');
 
         await driver.sleep(1000);
 
@@ -77,10 +85,10 @@ import {Builder, By} from 'selenium-webdriver';
 
         await driver.findElement(By.id('create-workflow')).click();
 
-        await driver.sleep(90000);
+        await driver.sleep(1000);
 
 
     } finally {
         await driver.quit();
     }
-})();
+});
