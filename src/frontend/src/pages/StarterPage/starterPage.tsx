@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import DesktopPage from '../../components/DesktopPage';
-import MobilePage from '../../components/SmallPage';
+import MobilePage from '../../components/MobilePage';
 import axios from 'axios';
 import { DocumentInfo } from '../../structures/Entities';
 import { getAllHintsInfoEndpoint, getAllWorkflowsInfoEndpoint } from '../../structures/Endpoints';
