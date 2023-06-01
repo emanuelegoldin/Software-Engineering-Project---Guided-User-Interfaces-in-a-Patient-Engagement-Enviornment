@@ -17,7 +17,7 @@ const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ hint 
 
     return (
         <Navbar fixed={"bottom"} bg={"white"}>
-            <Container fluid>
+            <Container>
                 <Navbar.Brand href=""></Navbar.Brand>
                 <div className={"d-flex gap-2"}>
                     <button type="submit" className="btn btn-success float-end">Save Hint</button>

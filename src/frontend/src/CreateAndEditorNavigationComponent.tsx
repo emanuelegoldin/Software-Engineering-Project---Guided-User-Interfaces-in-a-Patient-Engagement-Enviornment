@@ -22,7 +22,6 @@ const CreateAndEditorNavigationComponent: React.FC<CreateAndEditorNavigationProp
 
     const [newLanguage, setNewLanguage] = React.useState("");
 
-
     return (
         <Navbar sticky="top" bg={"white"} className={"mb-2"}>
             <Container fluid>
@@ -36,8 +35,9 @@ const CreateAndEditorNavigationComponent: React.FC<CreateAndEditorNavigationProp
                             className="me-2"
                             value={newLanguage}
                             onChange={(e) => setNewLanguage(e.target.value)}
+                            required={true}
                         />
-                        <Button id={"add-language-button"} variant="outline-success" onClick={() => {
+                        <Button type="submit" id={"add-language-button"} variant="outline-success" onClick={() => {
                             handleAddLanguage(newLanguage);
                             setNewLanguage("");
                         }}>Add

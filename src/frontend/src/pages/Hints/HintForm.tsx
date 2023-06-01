@@ -4,6 +4,8 @@ import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import HintElementComponent from "./HintElementComponent";
 import {useHint} from "../../components/Hint/Hint";
+import HintsPreviewModal from '../../components/Hint/HintsPreviewModal';
+import {Button} from 'react-bootstrap';
 import axios from "axios";
 import {useNavigate} from 'react-router-dom';
 import Notiflix from 'notiflix';
@@ -28,6 +30,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
 
     const {
         hint,
+        setHint,
         handleNestedChange,
         handleNestedHintElementChange,
         handleHintElementChange,
@@ -68,7 +71,6 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                 "Okay"
             );
         });
-
     };
 
     return (
@@ -78,7 +80,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                                 selectedLanguage={selectedLanguage}
                                                 handleAddLanguage={handleAddLanguage}/>
             <form onSubmit={handleSubmit} className={"mt-3"}>
-                <div className={"input-group mb-3"}>
+                <div className={"input-group mb-3 main-content"}>
                     <span className="input-group-text" id="addon-wrapping">URL</span><input type="text"
                                                                                             name="page-location"
                                                                                             value={hint.id["page-location"]}
@@ -104,20 +106,24 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                   handleNestedChange(data, selectedLanguage, 'description');
                               }}/>
                 </div>
-                <div className="mb-3"><h2>HintElements</h2>
+                <div className="mb-3 something"><h2>HintElements</h2>
                     {hint.hints.map((hint, index) => (
                         <HintElementComponent key={`hint-${hint["element-selector"]}`}
                                               hintElement={hint} index={index}
                                               handleHintElementChange={handleHintElementChange}
                                               handleNestedHintElementChange={handleNestedHintElementChange}/>))}
-                    <div className={"btn-group"}>
-                        <button type="button" className="btn btn-primary" onClick={handleAddHintElement}>Add
+                    <div className={"btn-group something"}>
+                        <button type="button" className="btn btn-primary something" onClick={handleAddHintElement}>Add
                             HintElement
                         </button>
-                        <button type={"button"} className="btn btn-danger"
-                                onClick={() => handleRemoveHintElement(hint.hints.length - 1)}>Remove HintElement
+                        <button type={"button"} className="btn btn-danger something"
+                                onClick={(e) => handleRemoveHintElement(hint.hints.length - 1)}>Remove HintElement
                         </button>
                     </div>
+                </div>
+                <div>
+                    {/* TODO: this <br> looks very bad, i just did not manage to avoid the buttons to stick to the end */}
+                    <br/><br/>
                 </div>
                 <PreviewAndSaveComponent hint={hint}/>
             </form>
