@@ -14,6 +14,7 @@ import Notiflix from "notiflix";
 import {useNavigate} from "react-router-dom";
 import './workflow.css';
 import PreviewAndSaveComponent from '../../components/PreviewAndSaveComponent';
+import { DocumentType } from '../../structures/Entities';
 
 
 const CreateWorkflow: React.FC = () => {
@@ -152,7 +153,7 @@ const CreateWorkflow: React.FC = () => {
                                 onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                         </Button>
                     </ButtonGroup>
-                    <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage}/>
+                    <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage} documentType={DocumentType.WORKFLOW}/>
                 </div>
             </Form>
         </Container>);

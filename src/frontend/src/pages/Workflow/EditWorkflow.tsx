@@ -8,7 +8,7 @@ import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap"
 import Accordion from "react-bootstrap/Accordion";
 import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
 import StepComponent from "../../components/Workflow/StepComponent";
-import { DocumentId } from '../../structures/Entities';
+import { DocumentId, DocumentType } from '../../structures/Entities';
 import {useLocation, useNavigate} from 'react-router-dom';
 import Notiflix from "notiflix";
 import {isFormValid} from "./WorkflowValidator";
@@ -154,7 +154,7 @@ const EditWorkflowComponent: React.FC = () => {
                                     onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                             </Button>
                         </ButtonGroup>
-                        <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage}/>
+                        <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage} documentType={DocumentType.WORKFLOW}/>
                     </div>
                 </Form>
             </Container>

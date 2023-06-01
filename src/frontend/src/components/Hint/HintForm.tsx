@@ -10,6 +10,7 @@ import Notiflix from 'notiflix';
 import {isFormValid} from "../../pages/Hints/HintValidator";
 import PreviewAndSaveComponent from "../PreviewAndSaveComponent";
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
+import { DocumentType } from '../../structures/Entities';
 
 interface HintId {
     startElement: string,
@@ -125,7 +126,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                     {/* TODO: this <br> looks very bad, i just did not manage to avoid the buttons to stick to the end */}
                     <br/><br/>
                 </div>
-                <PreviewAndSaveComponent previewElements={hint.hints} language={selectedLanguage}/>
+                <PreviewAndSaveComponent previewElements={hint.hints} language={selectedLanguage} documentType={DocumentType.HINT}/>
             </form>
         </div>);
 };

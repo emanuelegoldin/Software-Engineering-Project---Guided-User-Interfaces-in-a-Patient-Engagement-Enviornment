@@ -7,9 +7,10 @@ import {DocumentType, PreviewElement} from "../structures/Entities";
 type PreviewAndSaveComponentProps = {
     previewElements: PreviewElement[];
     language: string;
+    documentType: DocumentType;
 };
 
-const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previewElements, language }) => {
+const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previewElements, language, documentType }) => {
 
     const [showPreview, setShowPreview] = useState<boolean>(false);
 
@@ -24,7 +25,7 @@ const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previ
                 <div className={"d-flex gap-2"}>
                     <button type="submit" className="btn btn-success float-end">Save</button>
                     <Button onClick={preview}>Preview</Button>
-                    <PreviewModal show={showPreview} onHide={() => setShowPreview(false)} elements={previewElements} language={language} documentType={DocumentType.HINT}/>
+                    <PreviewModal show={showPreview} onHide={() => setShowPreview(false)} elements={previewElements} language={language} documentType={documentType}/>
                 </div>
             </Container>
         </Navbar>
