@@ -10,11 +10,11 @@ import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
 import StepComponent from "../../components/Workflow/StepComponent";
 import { DocumentId, DocumentType } from '../../structures/Entities';
 import {useLocation, useNavigate} from 'react-router-dom';
-import PreviewModal from '../../components/PreviewModal';
 import Notiflix from "notiflix";
 import {isFormValid} from "./WorkflowValidator";
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import "./workflow.css"
+import PreviewAndSaveComponent from '../../components/PreviewAndSaveComponent';
 
 
 const EditWorkflowComponent: React.FC = () => {
@@ -154,14 +154,10 @@ const EditWorkflowComponent: React.FC = () => {
                                     onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                             </Button>
                         </ButtonGroup>
-                        <Button type={'submit'} className={'mt-3 float-end btn-primary'}>Update Workflow</Button>
-
+                        <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage}/>
                     </div>
                 </Form>
             </Container>
-            <PreviewModal show={showPreview} onHide={() => setShowPreview(false)} elements={workflow.steps}
-                           language={selectedLanguage} documentType={DocumentType.WORKFLOW}/>
-            <Button onClick={preview}>Preview</Button>
         </>
     );
 };

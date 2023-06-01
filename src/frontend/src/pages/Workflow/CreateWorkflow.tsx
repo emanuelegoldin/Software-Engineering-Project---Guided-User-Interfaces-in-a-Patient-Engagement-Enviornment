@@ -13,6 +13,7 @@ import {isFormValid} from "./WorkflowValidator";
 import Notiflix from "notiflix";
 import {useNavigate} from "react-router-dom";
 import './workflow.css';
+import PreviewAndSaveComponent from '../../components/PreviewAndSaveComponent';
 
 
 const CreateWorkflow: React.FC = () => {
@@ -151,9 +152,7 @@ const CreateWorkflow: React.FC = () => {
                                 onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                         </Button>
                     </ButtonGroup>
-                    <Button type="submit" id={"create-workflow"} className="mt-3 btn-success float-end">Create
-                        Workflow</Button>
-
+                    <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage}/>
                 </div>
             </Form>
         </Container>);

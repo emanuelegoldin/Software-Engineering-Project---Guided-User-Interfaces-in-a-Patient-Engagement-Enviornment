@@ -125,7 +125,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                     {/* TODO: this <br> looks very bad, i just did not manage to avoid the buttons to stick to the end */}
                     <br/><br/>
                 </div>
-                <PreviewAndSaveComponent hint={hint}/>
+                <PreviewAndSaveComponent previewElements={hint.hints} language={selectedLanguage}/>
             </form>
         </div>);
 };
