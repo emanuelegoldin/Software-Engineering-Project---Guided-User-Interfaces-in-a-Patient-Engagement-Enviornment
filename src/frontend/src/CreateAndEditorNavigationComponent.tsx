@@ -31,11 +31,10 @@ const CreateAndEditorNavigationComponent: React.FC<CreateAndEditorNavigationProp
                         <Form.Control
                             id={"addLanguage"}
                             type="text"
-                            placeholder="New Language"
+                            placeholder="New Language to add..."
                             className="me-2"
                             value={newLanguage}
                             onChange={(e) => setNewLanguage(e.target.value)}
-                            required={true}
                         />
                         <Button type="submit" id={"add-language-button"} variant="outline-success" onClick={() => {
                             handleAddLanguage(newLanguage);
