@@ -13,14 +13,15 @@ type CreateAndEditorNavigationProps = {
 };
 
 const LanguageNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
-                                                                                          title,
-                                                                                          setSelectedLanguage,
-                                                                                          availableLanguages,
-                                                                                          selectedLanguage,
-                                                                                          handleAddLanguage
-                                                                                      }) => {
+                                                                                   title,
+                                                                                   setSelectedLanguage,
+                                                                                   availableLanguages,
+                                                                                   selectedLanguage,
+                                                                                   handleAddLanguage
+                                                                               }) => {
 
     const [newLanguage, setNewLanguage] = React.useState("");
+
 
     return (
         <Navbar sticky="top" bg={"white"} className={"mb-2"}>
@@ -36,7 +37,7 @@ const LanguageNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
                             value={newLanguage}
                             onChange={(e) => setNewLanguage(e.target.value)}
                         />
-                        <Button type="submit" id={"add-language-button"} variant="outline-success" onClick={() => {
+                        <Button id={"add-language-button"} variant="outline-success" onClick={() => {
                             handleAddLanguage(newLanguage);
                             setNewLanguage("");
                         }}>Add

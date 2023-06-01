@@ -6,7 +6,6 @@ import {useWorkflow} from "../../components/Workflow/Workflow";
 import axios from "axios";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
-import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import "./workflow.css"
 import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
 import StepComponent from "../../components/Workflow/StepComponent";
@@ -15,10 +14,10 @@ import { DocumentId } from '../../structures/Entities';
 import {useLocation, useNavigate} from 'react-router-dom';
 import Notiflix from "notiflix";
 import {isFormValid} from "./WorkflowValidator";
+import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 
 
 const EditWorkflowComponent: React.FC = () => {
-    const navigate = useNavigate();
     const location = useLocation();
     let id: DocumentId;
     if (location.state === null) {
@@ -30,7 +29,7 @@ const EditWorkflowComponent: React.FC = () => {
         id = location.state.documentId;
     }
     const [showPreview, setShowPreview] = useState<boolean>(false);
-
+    const navigate = useNavigate();
 
     const {
         workflow,
