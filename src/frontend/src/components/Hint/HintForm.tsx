@@ -108,7 +108,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                 </div>
                 <div className="mb-3 something"><h2>HintElements</h2>
                     {hint.hints.map((hint, index) => (
-                        <HintElementComponent key={`hint-${hint["element-selector"]}`}
+                        <HintElementComponent key={`hint-element-selector-${index}`}
                                               hintElement={hint} index={index}
                                               handleHintElementChange={handleHintElementChange}
                                               handleNestedHintElementChange={handleNestedHintElementChange}/>))}
