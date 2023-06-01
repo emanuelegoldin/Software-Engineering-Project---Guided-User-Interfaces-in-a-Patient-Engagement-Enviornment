@@ -29,7 +29,6 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
                     axios.get<Hint>(getHintByIdEndpoint(url, startElement))
                         .then(response => {
                             setHint(response.data);
-                            console.log(response.data)
                         }).catch(err => {
                         setError(err.message)
                     });

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -6,13 +6,15 @@ import {useWorkflow} from "../../components/Workflow/Workflow";
 import axios from "axios";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
-import WorkflowNavigationComponent from "../../components/Workflow/WorkflowNavigationComponent";
-import "./workflow.css"
 import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
 import StepComponent from "../../components/Workflow/StepComponent";
-import {DocumentId, DocumentType} from '../../structures/Entities';
-import {useLocation} from 'react-router-dom';
+import { DocumentId, DocumentType } from '../../structures/Entities';
+import {useLocation, useNavigate} from 'react-router-dom';
 import PreviewModal from '../../components/PreviewModal';
+import Notiflix from "notiflix";
+import {isFormValid} from "./WorkflowValidator";
+import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
+import "./workflow.css"
 
 
 const EditWorkflowComponent: React.FC = () => {
@@ -27,7 +29,7 @@ const EditWorkflowComponent: React.FC = () => {
         id = location.state.documentId;
     }
     const [showPreview, setShowPreview] = useState<boolean>(false);
-
+    const navigate = useNavigate();
 
     const {
         workflow,
@@ -42,6 +44,13 @@ const EditWorkflowComponent: React.FC = () => {
         selectedLanguage
     } = useWorkflow(null, id['page-location'], id['start-element-click']);
 
+    const [status, setStatus] = useState('none');
+    useEffect(() => {
+        if (status === 'success') {
+             navigate('/');
+        }
+    }, [status])
+
     if (workflow === null) {
         return <div>Loading...</div>;
     }
@@ -49,13 +58,30 @@ const EditWorkflowComponent: React.FC = () => {
     const handleSubmit = (e: React.FormEvent) => {
         console.log(workflow);
         e.preventDefault();
+        if(!isFormValid(workflow)) { return }
         // remove the mongo id field from the workflow object
         workflow._id = undefined;
         axios.post(replaceWorkflowEndpoint, workflow)
             .then(response => {
-                console.log(response.data);
-            });
+                if (response.status === 200) {
+                    setStatus('success');
+                    Notiflix.Notify.success("Workflow has been updated successfully!")
+                } else if (response.status !== 200){
+                    Notiflix.Notify.warning(response.data)
+                }
+            }).catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
+        });
     };
+
+    // we need this for the new line
+    Notiflix.Report.init({
+        plainText: false,
+    });
 
     function preview(): void {
         setShowPreview(true);
@@ -64,7 +90,7 @@ const EditWorkflowComponent: React.FC = () => {
     return (
         <>
             <Container>
-                <WorkflowNavigationComponent handleAddLanguage={handleAddLanguage}
+                <LanguageNavigationComponent handleAddLanguage={handleAddLanguage}
                                              setSelectedLanguage={setSelectedLanguage}
                                              selectedLanguage={selectedLanguage}
                                              availableLanguages={availableLanguages}
@@ -88,21 +114,25 @@ const EditWorkflowComponent: React.FC = () => {
                             id={"workflow-url"}
                             data-testid={"Workflow URL"}
                             value={workflow.id["page-location"]}
-                            onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}/>
+                            onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
+                            required={true}
+                        />
                         <InputGroup.Text>Start Element Selector</InputGroup.Text>
                         <Form.Control
                             type="text" name="start-element-click"
                             id={"workflow-start-element-selector"}
                             data-testid={"Workflow Start Element Selector"}
                             value={workflow.id["start-element-click"]}
-                            onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}/>
+                            onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
+                            required={true}
+                        />
                     </InputGroup>
                     <div className="mt-3">
                         <Form.Label>Description:</Form.Label>
                         <CKEditor key={`ckeditor-edit-${selectedLanguage}`} editor={ClassicEditor}
                                   data={workflow.description[selectedLanguage] || ''}
                                   data-testid={"Workflow Description"}
-                                  onChange={(event, editor) => {
+                                  onChange={(_, editor) => {
                                       const data = editor.getData();
                                       handleNestedChange(data, selectedLanguage, 'description');
                                   }}/>
