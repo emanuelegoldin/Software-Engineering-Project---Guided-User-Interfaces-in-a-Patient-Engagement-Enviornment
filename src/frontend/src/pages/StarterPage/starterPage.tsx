@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import LargePage from '../../components/LargePage';
-import SmallPage from '../../components/SmallPage';
+import DesktopPage from '../../components/DesktopPage';
+import MobilePage from '../../components/SmallPage';
 import axios from 'axios';
 import { DocumentInfo } from '../../structures/Entities';
 import { getAllHintsInfoEndpoint, getAllWorkflowsInfoEndpoint } from '../../structures/Endpoints';
@@ -38,9 +38,9 @@ const StarterPage: React.FC = () => {
     return (
         <>
         {width < breakpoint ? (
-            <SmallPage workflows={workflows} hints={hints}/>
+            <MobilePage workflows={workflows} hints={hints}/>
         ) : (
-            <LargePage workflows={workflows} hints={hints}/>
+            <DesktopPage workflows={workflows} hints={hints}/>
         )}
         </>
     );

@@ -6,7 +6,7 @@ import CreateEntityButton from './CreateEntityButton';
 import { deleteHintEndpoint, deleteWorkflowEndpoint } from '../structures/Endpoints';
 
 
-const LargePage : React.FC<HintsAndWorkflowsInfo> = ({ workflows, hints}) => {
+const DesktopPage : React.FC<HintsAndWorkflowsInfo> = ({ workflows, hints}) => {
   
     return (
       <>
@@ -42,4 +42,4 @@ const LargePage : React.FC<HintsAndWorkflowsInfo> = ({ workflows, hints}) => {
     )
 };
 
-export default LargePage;
+export default DesktopPage;
