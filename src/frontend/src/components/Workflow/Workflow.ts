@@ -34,6 +34,30 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
     useEffect(() => {
             const fetchData = async () => {
                 setIsLoading(true);
+
+                if (startElement === '') {
+                    setWorkflow({
+                        id: {
+                            "page-location": '',
+                            "start-element-click": '',
+                        },
+                        type: 'workflow-guidance',
+                        name: {
+                            "en": '',
+                        },
+                        description: {
+                            "en": '',
+                        },
+                        steps: [],
+                        labels: {
+                            next: '>',
+                            prev: '<',
+                            done: 'Done',
+                        }
+                    })
+                    return;
+                }
+
                 axios.get<Workflow>(getWorkflowById(url, startElement))
                     .then(response => {
                         setWorkflow(response.data);
@@ -44,7 +68,9 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
                 });
             };
             if (workflow === null) {
-                fetchData().then(() => setIsLoading(false));
+                fetchData().then(() => setIsLoading(false)).catch(err => {
+                    setError(err.message)
+                });
             }
         }, [workflow, url, startElement]
     );

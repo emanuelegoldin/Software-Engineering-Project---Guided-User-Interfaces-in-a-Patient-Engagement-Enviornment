@@ -1,6 +1,5 @@
 import React, {useState} from "react";
 import {Button, Container, Navbar} from "react-bootstrap";
-import {Hint} from "./Hint/Hint";
 import PreviewModal from "./PreviewModal";
 import {DocumentType, PreviewElement} from "../structures/Entities";
 
@@ -9,7 +8,7 @@ type PreviewAndSaveComponentProps = {
     language: string;
 };
 
-const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previewElements, language }) => {
+const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({previewElements, language}) => {
 
     const [showPreview, setShowPreview] = useState<boolean>(false);
 
@@ -22,9 +21,10 @@ const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previ
             <Container>
                 <Navbar.Brand href=""></Navbar.Brand>
                 <div className={"d-flex gap-2"}>
-                    <button type="submit" className="btn btn-success float-end">Save</button>
+                    <Button id={"save-submit-button"} type="submit" className="btn-success float-end">Save</Button>
                     <Button onClick={preview}>Preview</Button>
-                    <PreviewModal show={showPreview} onHide={() => setShowPreview(false)} elements={previewElements} language={language} documentType={DocumentType.HINT}/>
+                    <PreviewModal show={showPreview} onHide={() => setShowPreview(false)} elements={previewElements}
+                                  language={language} documentType={DocumentType.HINT}/>
                 </div>
             </Container>
         </Navbar>

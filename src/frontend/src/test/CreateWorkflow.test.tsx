@@ -1,11 +1,10 @@
-import React from 'react';
 import '@testing-library/jest-dom/extend-expect';
 import {Builder, By} from "selenium-webdriver";
 
 
 // Selenium tests take a long time to run, so we set the timeout to 30 seconds
 jest.setTimeout(30000);
-test('renders edit workflow form and handles input', async () => {
+test('renders create workflow form and handles input', async () => {
     // CreateWorkflow test
     let driver = await new Builder().forBrowser('chrome').build();
     try {
@@ -14,11 +13,11 @@ test('renders edit workflow form and handles input', async () => {
         await driver.findElement(By.id('workflow-name')).sendKeys('Workflow test name english');
         await driver.findElement(By.id('workflow-url')).sendKeys('guidance/test/test');
         await driver.findElement(By.id('workflow-start-element-selector')).sendKeys('#on-load');
-        await driver.findElement(By.css('div.ck-editor:nth-child(2) > div:nth-child(3) > div:nth-child(1)')).sendKeys('Test description english');
+        await driver.findElement(By.css('body div#root div.container form div.mt-3 div.ck.ck-reset.ck-editor.ck-rounded-corners div.ck.ck-editor__main div.ck.ck-content.ck-editor__editable.ck-rounded-corners.ck-editor__editable_inline.ck-blurred')).sendKeys('Test description english');
 
 
         // click step
-        await driver.findElement(By.id('add-step')).click();
+        await driver.findElement(By.id('add-step-button')).click();
         await driver.manage().setTimeouts({implicit: 500});
         await driver.findElement(By.css('#accordion-step-0 > button')).click();
         await driver.findElement(By.id('element-selector-0')).sendKeys('#step0-selector');
@@ -41,7 +40,7 @@ test('renders edit workflow form and handles input', async () => {
         await driver.findElement(By.id('workflow-name')).sendKeys('Workflow test name german');
         await driver.findElement(By.id('workflow-url')).sendKeys('guidance/test/test');
         await driver.findElement(By.id('workflow-start-element-selector')).sendKeys('#on-load');
-        await driver.findElement(By.css('div.ck-editor:nth-child(2) > div:nth-child(3) > div:nth-child(1)')).sendKeys('Test description german');
+        await driver.findElement(By.css('body div#root div.container form div.mt-3 div.ck.ck-reset.ck-editor.ck-rounded-corners div.ck.ck-editor__main div.ck.ck-content.ck-editor__editable.ck-rounded-corners.ck-editor__editable_inline.ck-blurred')).sendKeys('Test description german');
 
         await driver.manage().setTimeouts({implicit: 500});
         const step_0_element_selector = await driver.findElement(By.id('element-selector-0')).getAttribute('value');
@@ -59,7 +58,7 @@ test('renders edit workflow form and handles input', async () => {
         // create new step (german selected)
         // click step
 
-        await driver.findElement(By.id('add-step')).click();
+        await driver.findElement(By.id('add-step-button')).click();
         await driver.manage().setTimeouts({implicit: 500});
         await driver.findElement(By.css('#accordion-step-1 > button')).click();
         await driver.findElement(By.id('element-selector-1')).sendKeys('#step1-selector');
@@ -83,7 +82,7 @@ test('renders edit workflow form and handles input', async () => {
 
         await driver.sleep(1000);
 
-        await driver.findElement(By.id('create-workflow')).click();
+        await driver.findElement(By.id('save-submit-button')).click();
 
         await driver.sleep(1000);
 
