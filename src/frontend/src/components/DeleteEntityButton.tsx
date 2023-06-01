@@ -1,9 +1,9 @@
 import React from 'react';
-import { DeleteButtonProps } from '../structures/Entities';
-import { Button } from 'react-bootstrap';
+import {DeleteButtonProps} from '../structures/Entities';
+import {Button} from 'react-bootstrap';
 
 
-const DeleteButton : React.FC<DeleteButtonProps> = ({ setShowConfirmModal, setId }) => {
+const DeleteButton: React.FC<DeleteButtonProps> = ({setShowConfirmModal, setId}) => {
 
     const handleDelete = () => {
         setId();
@@ -12,12 +12,13 @@ const DeleteButton : React.FC<DeleteButtonProps> = ({ setShowConfirmModal, setId
 
 
     return (
-      <>
-        <Button 
-        onClick={handleDelete}>
-            delete
-        </Button>
-      </>
+        <>
+            <Button
+                className={"btn-danger"}
+                onClick={handleDelete}>
+                delete
+            </Button>
+        </>
     )
 };
 

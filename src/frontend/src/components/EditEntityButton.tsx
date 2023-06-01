@@ -12,7 +12,7 @@ const EditButton : React.FC<EditButtonProps> = ({ redirectTo, documentId }) => {
     };
     return (
       <>
-        <Button 
+        <Button className={"btn-primary"}
         onClick={handleRedirect}>
             edit
         </Button>
