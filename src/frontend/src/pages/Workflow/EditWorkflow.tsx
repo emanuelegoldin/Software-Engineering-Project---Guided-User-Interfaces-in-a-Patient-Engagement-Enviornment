@@ -8,7 +8,7 @@ import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap"
 import Accordion from "react-bootstrap/Accordion";
 import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
 import StepComponent from "../../components/Workflow/StepComponent";
-import { DocumentId, DocumentType } from '../../structures/Entities';
+import { DocumentId } from '../../structures/Entities';
 import {useLocation, useNavigate} from 'react-router-dom';
 import Notiflix from "notiflix";
 import {isFormValid} from "./WorkflowValidator";
