@@ -4,11 +4,12 @@ import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import HintElementComponent from "./HintElementComponent";
 import {useHint} from "../../components/Hint/Hint";
-import HintsPreviewModal from '../../components/Hint/HintsPreviewModal';
 import {Button} from 'react-bootstrap';
 import axios from "axios";
 import {useNavigate} from 'react-router-dom';
 import Notiflix from 'notiflix';
+import PreviewModal from '../../components/PreviewModal';
+import { DocumentType } from '../../structures/Entities';
 
 interface HintId {
     startElement: string,
@@ -106,7 +107,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint}) => {
                 </div>
                 <button type="submit" className="btn btn-success float-end">Save Hint</button>
             </form>
-            <HintsPreviewModal show={showPreview} onHide={() => setShowPreview(false)} hint={hint} language={'en'}/>
+            <PreviewModal show={showPreview} onHide={() => setShowPreview(false)} elements={hint.hints} language={'en'} documentType={DocumentType.HINT}/>
             <Button onClick={preview}>Preview</Button>
         </div>);
 };

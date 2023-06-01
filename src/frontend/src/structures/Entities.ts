@@ -1,5 +1,14 @@
-import { Workflow } from "../components/Workflow/Workflow";
-import { Hint } from "../components/Hint/Hint";
+import { Step } from "../components/Workflow/Step";
+import { HintElement } from "../components/Hint/HintElement";
+
+// Constants
+export const previewDummyId = "id";
+
+// Enums
+export enum DocumentType {
+    HINT = "hint",
+    WORKFLOW = "workflow"
+};
 
 // Types
 export type DocumentId = {
@@ -16,6 +25,8 @@ export type DocumentInfo = {
         [key: string]: string;
     };
 }
+
+export type PreviewElement = Step | HintElement;
 
 // Interfaces
 export interface GetAllContentProps {
@@ -50,30 +61,17 @@ export interface ConfirmDeletionProps{
     endpoint: string;
 }
 
-export interface HintsViewerProps {
+export interface PreviewProps {
     show: boolean;
     onHide: () => void;
-    hint: Hint | undefined;
+    documentType: DocumentType;
+    elements: PreviewElement[];
     language: string;
 };
 
-export interface HintsIntroJSProps {
-    hint: Hint | undefined;
+export interface IntroJSPreviewProps {
+    elements: PreviewElement[];
+    enable: boolean;
+    setEnable: (enable: boolean) => void;
     language: string;
-    showHits: boolean;
-    setShowHits: (showHits: boolean) => void;
 };
-
-export interface WorkflowViewerProps {
-    show: boolean;
-    onHide: () => void;
-    workflow: Workflow | undefined;
-    language: string;
-}
-
-export interface WorkflowIntroJSProps {
-    workflow: Workflow | undefined;
-    language: string;
-    enableStep: boolean;
-    setEnableStep: (enableStep: boolean) => void;
-}

@@ -10,9 +10,9 @@ import WorkflowNavigationComponent from "../../components/Workflow/WorkflowNavig
 import "./workflow.css"
 import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
 import StepComponent from "../../components/Workflow/StepComponent";
-import WorkflowModal from '../../components/Workflow/WorkflowPreviewModal';
-import {DocumentId} from '../../structures/Entities';
+import {DocumentId, DocumentType} from '../../structures/Entities';
 import {useLocation} from 'react-router-dom';
+import PreviewModal from '../../components/PreviewModal';
 
 
 const EditWorkflowComponent: React.FC = () => {
@@ -129,8 +129,8 @@ const EditWorkflowComponent: React.FC = () => {
                     </div>
                 </Form>
             </Container>
-            <WorkflowModal show={showPreview} onHide={() => setShowPreview(false)} workflow={workflow}
-                           language={selectedLanguage}/>
+            <PreviewModal show={showPreview} onHide={() => setShowPreview(false)} elements={workflow.steps}
+                           language={selectedLanguage} documentType={DocumentType.WORKFLOW}/>
             <Button onClick={preview}>Preview</Button>
         </>
     );
