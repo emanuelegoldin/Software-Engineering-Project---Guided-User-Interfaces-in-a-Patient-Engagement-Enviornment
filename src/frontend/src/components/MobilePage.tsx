@@ -6,7 +6,7 @@ import CreateEntityButton from './CreateEntityButton';
 import { deleteHintEndpoint, deleteWorkflowEndpoint } from '../structures/Endpoints';
 
 
-const SmallPage : React.FC<HintsAndWorkflowsInfo> = ({ workflows, hints }) => {
+const MobilePage : React.FC<HintsAndWorkflowsInfo> = ({ workflows, hints }) => {
   const [key, setKey] = useState<string>('workflows');
   
   return (
@@ -40,4 +40,4 @@ const SmallPage : React.FC<HintsAndWorkflowsInfo> = ({ workflows, hints }) => {
   );
 };
 
-export default SmallPage;
+export default MobilePage;

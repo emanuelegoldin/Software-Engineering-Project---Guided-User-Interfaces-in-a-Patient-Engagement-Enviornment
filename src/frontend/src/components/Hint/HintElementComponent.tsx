@@ -1,7 +1,7 @@
 import React from "react";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import {CKEditor} from "@ckeditor/ckeditor5-react";
-import {HintElement} from "../../components/Hint/HintElement";
+import {HintElement} from "./HintElement";
 
 type HintElementProps = {
     hintElement: HintElement;

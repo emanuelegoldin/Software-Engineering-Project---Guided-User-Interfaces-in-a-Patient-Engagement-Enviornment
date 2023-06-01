@@ -6,15 +6,15 @@ import {useWorkflow} from "../../components/Workflow/Workflow";
 import axios from "axios";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
-import "./workflow.css"
 import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
 import StepComponent from "../../components/Workflow/StepComponent";
-import WorkflowModal from '../../components/Workflow/WorkflowPreviewModal';
 import { DocumentId } from '../../structures/Entities';
 import {useLocation, useNavigate} from 'react-router-dom';
 import Notiflix from "notiflix";
 import {isFormValid} from "./WorkflowValidator";
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
+import "./workflow.css"
+import PreviewAndSaveComponent from '../../components/PreviewAndSaveComponent';
 
 
 const EditWorkflowComponent: React.FC = () => {
@@ -132,7 +132,7 @@ const EditWorkflowComponent: React.FC = () => {
                         <CKEditor key={`ckeditor-edit-${selectedLanguage}`} editor={ClassicEditor}
                                   data={workflow.description[selectedLanguage] || ''}
                                   data-testid={"Workflow Description"}
-                                  onChange={(event, editor) => {
+                                  onChange={(_, editor) => {
                                       const data = editor.getData();
                                       handleNestedChange(data, selectedLanguage, 'description');
                                   }}/>
@@ -154,14 +154,10 @@ const EditWorkflowComponent: React.FC = () => {
                                     onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                             </Button>
                         </ButtonGroup>
-                        <Button type={'submit'} className={'mt-3 float-end btn-primary'}>Update Workflow</Button>
-
+                        <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage}/>
                     </div>
                 </Form>
             </Container>
-            <WorkflowModal show={showPreview} onHide={() => setShowPreview(false)} workflow={workflow}
-                           language={selectedLanguage}/>
-            <Button onClick={preview}>Preview</Button>
         </>
     );
 };

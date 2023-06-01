@@ -7,21 +7,20 @@ import {useHint} from "../../components/Hint/Hint";
 import axios from "axios";
 import {useNavigate} from 'react-router-dom';
 import Notiflix from 'notiflix';
-import {isFormValid} from "./HintValidator";
-import PreviewAndSaveComponent from "./PreviewAndSaveComponent";
+import {isFormValid} from "../../pages/Hints/HintValidator";
+import PreviewAndSaveComponent from "../PreviewAndSaveComponent";
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 
 interface HintId {
     startElement: string,
     url: string,
     onSubmitEndpoint: string;
-    title: string
+    title: string;
 }
 
 const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}) => {
     const navigate = useNavigate();
 
-    // we need this for the new line
     Notiflix.Report.init({
         plainText: false,
     });
@@ -48,11 +47,12 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
         return <div>Loading...</div>;
     }
 
+
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
         if(!isFormValid(hint)){ return}
-
+        
         if (hint._id !== undefined) {
             hint._id = undefined;
         }
@@ -108,7 +108,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                 </div>
                 <div className="mb-3 something"><h2>HintElements</h2>
                     {hint.hints.map((hint, index) => (
-                        <HintElementComponent key={`hint-${hint["element-selector"]}`}
+                        <HintElementComponent key={`hint-element-selector-${index}`}
                                               hintElement={hint} index={index}
                                               handleHintElementChange={handleHintElementChange}
                                               handleNestedHintElementChange={handleNestedHintElementChange}/>))}
@@ -125,7 +125,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                     {/* TODO: this <br> looks very bad, i just did not manage to avoid the buttons to stick to the end */}
                     <br/><br/>
                 </div>
-                <PreviewAndSaveComponent hint={hint}/>
+                <PreviewAndSaveComponent previewElements={hint.hints} language={selectedLanguage}/>
             </form>
         </div>);
 };

@@ -1,8 +1,5 @@
-import HintForm from './HintForm';
-import React from "react";
+import HintForm from '../../components/Hint/HintForm';
 import {createHintEndpoint} from "../../structures/Endpoints";
-import {useHint} from "../../components/Hint/Hint";
-import axios from "axios";
 
 function CreateHint() {
 

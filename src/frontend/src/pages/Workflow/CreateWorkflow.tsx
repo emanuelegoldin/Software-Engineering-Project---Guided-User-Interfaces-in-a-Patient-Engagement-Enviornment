@@ -7,13 +7,13 @@ import StepComponent from "../../components/Workflow/StepComponent";
 import {useWorkflow} from "../../components/Workflow/Workflow";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
 import Accordion from "react-bootstrap/Accordion";
-// import css
-import './workflow.css';
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import { createWorkflowEndpoint } from '../../structures/Endpoints';
 import {isFormValid} from "./WorkflowValidator";
 import Notiflix from "notiflix";
 import {useNavigate} from "react-router-dom";
+import './workflow.css';
+import PreviewAndSaveComponent from '../../components/PreviewAndSaveComponent';
 
 
 const CreateWorkflow: React.FC = () => {
@@ -152,9 +152,7 @@ const CreateWorkflow: React.FC = () => {
                                 onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                         </Button>
                     </ButtonGroup>
-                    <Button type="submit" id={"create-workflow"} className="mt-3 btn-success float-end">Create
-                        Workflow</Button>
-
+                    <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage}/>
                 </div>
             </Form>
         </Container>);
