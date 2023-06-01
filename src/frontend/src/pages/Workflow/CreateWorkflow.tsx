@@ -75,6 +75,8 @@ const CreateWorkflow: React.FC = () => {
                 if (response.status === 200) {
                     setStatus('success');
                     Notiflix.Notify.success("Workflow has been created successfully!")
+                } else if (response.status !== 200){
+                    Notiflix.Notify.warning(response.data)
                 }
             }).catch((err) => {
             Notiflix.Report.failure(

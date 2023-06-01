@@ -63,6 +63,8 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                 if (response.status === 200) {
                     setStatus('success');
                     Notiflix.Notify.success("Hint has been saved successfully!")
+                } else if (response.status !== 200){
+                    Notiflix.Notify.warning(response.data)
                 }
             }).catch((err) => {
             Notiflix.Report.failure(
