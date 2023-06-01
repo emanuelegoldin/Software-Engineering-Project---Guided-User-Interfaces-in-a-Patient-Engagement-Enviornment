@@ -1,6 +1,6 @@
 import React from "react";
 import {Button, Container, Form, Navbar} from "react-bootstrap";
-import "../../pages/Workflow/workflow.css";
+import "../pages/Workflow/workflow.css";
 
 
 type CreateAndEditorNavigationProps = {
@@ -12,13 +12,13 @@ type CreateAndEditorNavigationProps = {
 
 };
 
-const WorkflowNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
-                                                                                          title,
-                                                                                          setSelectedLanguage,
-                                                                                          availableLanguages,
-                                                                                          selectedLanguage,
-                                                                                          handleAddLanguage
-                                                                                      }) => {
+const LanguageNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
+                                                                                   title,
+                                                                                   setSelectedLanguage,
+                                                                                   availableLanguages,
+                                                                                   selectedLanguage,
+                                                                                   handleAddLanguage
+                                                                               }) => {
 
     const [newLanguage, setNewLanguage] = React.useState("");
 
@@ -32,7 +32,7 @@ const WorkflowNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
                         <Form.Control
                             id={"addLanguage"}
                             type="text"
-                            placeholder="New Language"
+                            placeholder="New Language to add..."
                             className="me-2"
                             value={newLanguage}
                             onChange={(e) => setNewLanguage(e.target.value)}
@@ -54,4 +54,4 @@ const WorkflowNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
     );
 }
 
-export default WorkflowNavigationComponent;
+export default LanguageNavigationComponent;

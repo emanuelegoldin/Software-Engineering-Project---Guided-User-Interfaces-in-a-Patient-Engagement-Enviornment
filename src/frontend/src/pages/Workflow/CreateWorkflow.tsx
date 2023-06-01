@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import axios from 'axios';
 import {CKEditor} from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -9,11 +9,16 @@ import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap"
 import Accordion from "react-bootstrap/Accordion";
 // import css
 import './workflow.css';
-import WorkflowNavigationComponent from "../../components/Workflow/WorkflowNavigationComponent";
+import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import { createWorkflowEndpoint } from '../../structures/Endpoints';
+import {isFormValid} from "./WorkflowValidator";
+import Notiflix from "notiflix";
+import {useNavigate} from "react-router-dom";
 
 
 const CreateWorkflow: React.FC = () => {
+    const navigate = useNavigate();
+
     const {
         workflow,
         handleNestedChange,
@@ -45,18 +50,41 @@ const CreateWorkflow: React.FC = () => {
         },
     }, "", "");
 
+    const [status, setStatus] = useState('none');
+    useEffect(() => {
+        if (status === 'success') {
+            navigate('/');
+        }
+    }, [status])
 
     if (workflow === null) {
         return <div>Loading...</div>;
     }
 
+    // we need this for the new line
+    Notiflix.Report.init({
+        plainText: false,
+    });
+
     const handleSubmit = (e: React.FormEvent) => {
         console.log(workflow);
         e.preventDefault();
+        if(!isFormValid(workflow)) { return }
         axios.post(createWorkflowEndpoint, workflow)
             .then(response => {
-                console.log(response.data);
-            });
+                if (response.status === 200) {
+                    setStatus('success');
+                    Notiflix.Notify.success("Workflow has been created successfully!")
+                } else if (response.status !== 200){
+                    Notiflix.Notify.warning(response.data)
+                }
+            }).catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
+        });
     };
 
 
@@ -64,7 +92,7 @@ const CreateWorkflow: React.FC = () => {
 
     return (
         <Container className={"container pb-5"}>
-            <WorkflowNavigationComponent title={"Create Workflow"} setSelectedLanguage={setSelectedLanguage}
+            <LanguageNavigationComponent title={"Create Workflow"} setSelectedLanguage={setSelectedLanguage}
                                          availableLanguages={availableLanguages}
                                          selectedLanguage={selectedLanguage}
                                          handleAddLanguage={handleAddLanguage}/>
@@ -78,6 +106,7 @@ const CreateWorkflow: React.FC = () => {
                         type="text"
                         value={workflow.name[selectedLanguage]}
                         onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}
+                        required={true}
                     /></InputGroup>
 
                 <InputGroup className={"mt-3"}>
@@ -88,6 +117,7 @@ const CreateWorkflow: React.FC = () => {
                                   name="page-location"
                                   value={workflow.id["page-location"]}
                                   onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
+                                  required={true}
                     />
                     <InputGroup.Text>Start Element Selector</InputGroup.Text>
                     <Form.Control
@@ -95,7 +125,7 @@ const CreateWorkflow: React.FC = () => {
                         type="text" name="start-element-click"
                         value={workflow.id["start-element-click"]}
                         onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
-                        className="form-control"/>
+                        className="form-control" required={true}/>
                 </InputGroup>
                 <Form.Group className="mt-3">
                     <Form.Label>Description:</Form.Label>
