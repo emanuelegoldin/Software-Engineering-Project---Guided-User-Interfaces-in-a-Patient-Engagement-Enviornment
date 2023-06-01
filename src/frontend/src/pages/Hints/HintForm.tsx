@@ -4,13 +4,12 @@ import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import HintElementComponent from "./HintElementComponent";
 import {useHint} from "../../components/Hint/Hint";
-import HintsPreviewModal from '../../components/Hint/HintsPreviewModal';
-import {Button} from 'react-bootstrap';
 import axios from "axios";
 import {useNavigate} from 'react-router-dom';
 import Notiflix from 'notiflix';
 import {isFormValid} from "./HintValidator";
 import CreateAndEditorNavigationComponent from "../../CreateAndEditorNavigationComponent";
+import PreviewAndSaveComponent from "./PreviewAndSaveComponent";
 
 interface HintId {
     startElement: string,
@@ -29,7 +28,6 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
 
     const {
         hint,
-        setHint,
         handleNestedChange,
         handleNestedHintElementChange,
         handleHintElementChange,
@@ -37,7 +35,6 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
         handleRemoveHintElement,
         availableLanguages, setSelectedLanguage, selectedLanguage, handleAddLanguage
     } = useHint(null, url, startElement);
-    const [showPreview, setShowPreview] = useState<boolean>(false);
 
     const [status, setStatus] = useState('none');
     useEffect(() => {
@@ -73,10 +70,6 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
         });
 
     };
-
-    function preview(): void {
-        setShowPreview(true);
-    }
 
     return (
         <div className={"container mt-5"}>
@@ -122,15 +115,12 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                             HintElement
                         </button>
                         <button type={"button"} className="btn btn-danger"
-                                onClick={(e) => handleRemoveHintElement(hint.hints.length - 1)}>Remove HintElement
+                                onClick={() => handleRemoveHintElement(hint.hints.length - 1)}>Remove HintElement
                         </button>
                     </div>
-
                 </div>
-                <button type="submit" className="btn btn-success float-end">Save Hint</button>
+                <PreviewAndSaveComponent hint={hint}/>
             </form>
-            <HintsPreviewModal show={showPreview} onHide={() => setShowPreview(false)} hint={hint} language={'en'}/>
-            <Button onClick={preview}>Preview</Button>
         </div>);
 };
 
