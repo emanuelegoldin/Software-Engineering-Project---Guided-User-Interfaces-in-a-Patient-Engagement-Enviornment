@@ -1,0 +1,7 @@
+# Avoid copying unnecessary folders
+build
+node_modules
+# Avoid copying unnecessary files
+.dockerignore
+.gitignore
+Dockerfile

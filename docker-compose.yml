@@ -1,6 +1,6 @@
 version: '3.7'
 services:
-  js-generator:
+  backend:
     depends_on:
       mongodb:
         condition: service_healthy
@@ -28,7 +28,9 @@ services:
     volumes:
       - mongodb-data:/data/db
       - ${PWD}/docker-entrypoint-initdb.d/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
-  ui:
+  frontend:
+    depends_on:
+      - backend
     build:
       context: ./src/frontend
       dockerfile: Dockerfile
