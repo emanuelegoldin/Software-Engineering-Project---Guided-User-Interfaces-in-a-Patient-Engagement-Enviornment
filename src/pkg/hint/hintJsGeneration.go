@@ -7,6 +7,23 @@ import (
 	"html/template"
 )
 
+const (
+	hintTemplate = `<script>
+    var intro = introJs();
+    intro.setOptions({
+        hints: [{{range .}}
+            {
+                "hint": "{{.Hint}}",
+                "element": "{{.Element}}",
+                "hintPosition": "{{.Position}}"
+            },{{end}}
+        ]
+    });
+    intro.addHints();
+</script>
+`
+)
+
 func GenerateHintFromJson(content string) Hint {
 	var hint Hint
 	err := json.Unmarshal([]byte(content), &hint)
@@ -41,7 +58,7 @@ func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []IntroJSH
 }
 
 func loadIntroJSGenerationHintTemplate() (*template.Template, error) {
-	tmpl, err := template.ParseFiles("../resources/templates/introjs-hint.tmpl")
+	tmpl, err := template.New("introJSHints").Parse(hintTemplate)
 	if err != nil {
 		panic(err)
 	}

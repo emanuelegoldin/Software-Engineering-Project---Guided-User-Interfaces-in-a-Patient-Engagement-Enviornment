@@ -6,6 +6,29 @@ import (
 	"html/template"
 )
 
+const (
+	workflowTemplate = `<script>
+    var intro = introJs();
+    intro.setOptions({
+        steps: [{{range .Steps}}
+            {
+                "title": "{{.Title}}",
+                "intro": "{{.Intro}}",
+                "element": "{{.Element}}",
+                "position": "{{.Position}}",
+                "step": "{{.Step}}",
+                "tooltipClass": "{{.TooltipClass}}"
+            },{{end}}
+        ],
+        nextLabel: "{{.NextLabel}}",
+        prevLabel: "{{.PrevLabel}}",
+        doneLabel: "{{.DoneLabel}}"
+    });
+    intro.start();
+</script>
+`
+)
+
 func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow IntroJSWorkflow) (bytes.Buffer, error) {
 	var jsCode bytes.Buffer
 	err := tmpl.Execute(&jsCode, introJsWorkflow)
@@ -15,7 +38,7 @@ func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow IntroJSWork
 
 func loadIntroJSGenerationTemplate() (*template.Template, error) {
 
-	tmpl, err := template.ParseFiles("../resources/templates/introjs-workflow.tmpl")
+	tmpl, err := template.New("introJSWorkflow").Parse(workflowTemplate)
 	if err != nil {
 		panic(err)
 	}
