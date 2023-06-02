@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 
@@ -296,7 +297,11 @@ func (c *Client) UpdateWorkflow(id workflows.WorkflowId, key string, value strin
 
 // overwrite / update entire workflow
 func (c *Client) ReplaceWorkflow(w workflows.Workflow) error {
-	res, err := c.Collections.Workflows.ReplaceOne(context.Background(), matchId(w.WorkflowId.PageLocation, w.WorkflowId.StartElementClick), w)
+	_id, err := primitive.ObjectIDFromHex(w.MongoID)
+	if err != nil {
+		return fmt.Errorf("error converting mongo id to object id: %w", err)
+	}
+	res, err := c.Collections.Workflows.ReplaceOne(context.Background(), bson.D{{Key: "_id", Value: _id}}, w.DropDBId())
 	if err != nil {
 		return err
 	}
@@ -324,7 +329,11 @@ func (c *Client) UpdateHints(id hint.HintId, key string, value string) error {
 }
 
 func (c *Client) ReplaceHint(h hint.Hint) error {
-	res, err := c.Collections.Hints.ReplaceOne(context.Background(), matchId(h.HintId.PageLocation, h.HintId.StartElementClick), h)
+	_id, err := primitive.ObjectIDFromHex(h.MongoId)
+	if err != nil {
+		return fmt.Errorf("error converting mongo id to object id: %w", err)
+	}
+	res, err := c.Collections.Hints.ReplaceOne(context.Background(), bson.D{{Key: "_id", Value: _id}}, h.DropDBId())
 	if err != nil {
 		return err
 	}

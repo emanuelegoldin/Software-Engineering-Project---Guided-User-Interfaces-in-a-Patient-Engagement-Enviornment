@@ -4,7 +4,6 @@ import axios from "axios";
 import { getHintByIdEndpoint } from "../../structures/Endpoints";
 
 export type Hint = {
-    _id?: string;
     hints: HintElement[];
     id: {
         "page-location": string;
@@ -34,7 +33,6 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
                     });
                 }else {
                     setHint({
-                        _id: "",
                         id: {
                             "page-location": '',
                             "start-element-click": '',

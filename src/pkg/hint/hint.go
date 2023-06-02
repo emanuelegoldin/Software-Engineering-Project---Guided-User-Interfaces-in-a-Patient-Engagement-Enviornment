@@ -13,6 +13,13 @@ type (
 		Type        string            `json:"type" bson:"itemType"`
 		Description map[string]string `json:"description" bson:"description"`
 	}
+
+	HintUpdateContent struct {
+		HintId      HintId            `json:"id" bson:"id"`
+		Hints       []HintElement     `json:"hints" bson:"hints"`
+		Type        string            `json:"type" bson:"itemType"`
+		Description map[string]string `json:"description" bson:"description"`
+	}
 )
 
 func FromFile(filePath string) (Hint, error) {
@@ -63,4 +70,13 @@ func checkHintElements(hints []HintElement, missingFields *[]string) {
 
 func (h Hint) ErrParsing(err error) error {
 	return fmt.Errorf("error parsing hint: %w", err)
+}
+
+func (h Hint) DropDBId() HintUpdateContent {
+	return HintUpdateContent{
+		HintId:      h.HintId,
+		Hints:       h.Hints,
+		Type:        h.Type,
+		Description: h.Description,
+	}
 }

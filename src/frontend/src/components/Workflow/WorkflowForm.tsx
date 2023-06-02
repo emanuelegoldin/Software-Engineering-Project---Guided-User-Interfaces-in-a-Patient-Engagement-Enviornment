@@ -55,8 +55,6 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
         if (!isFormValid(workflow)) {
             return
         }
-        // remove the mongo id field from the workflow object
-        workflow._id = undefined;
         axios.post(onSubmitEndpoint, workflow)
             .then(response => {
                 if (response.status === 200) {
