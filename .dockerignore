@@ -1,0 +1,13 @@
+# The context for the backend is currently the root directory
+
+# Avoid copying unecessary files into the backend container
+.env*
+.gitlab-ci.yml
+.gitignore
+Dockerfile
+docker-compose.yml
+Readme.md
+
+# Do not copy frontend files into the backend container
+src/frontend
+src/Readme.md

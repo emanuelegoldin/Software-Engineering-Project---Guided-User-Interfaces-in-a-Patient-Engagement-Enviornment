@@ -23,7 +23,7 @@ import (
 
 const (
 	workflowPageLocation = "/group/patient-portal/health-record"
-	workflowStartElement = "#guidanceStart"
+	workflowStartElement = "guidanceStart"
 	hintPageLocation     = "location"
 	hintStartElement     = "start-element"
 
@@ -97,7 +97,7 @@ func testReadExistingWorkflowFromDb(t *testing.T) {
 		},
 	}
 	for _, tc := range testCases {
-		got, err := c.LoadWorkflow(tc.id, tc.language)
+		got, err := c.LoadWorkflowByIdAndLanguage(tc.id, tc.language)
 		if err != nil {
 			t.Fatalf("LoadWorkflow failed: %+v", err)
 		}
@@ -137,7 +137,8 @@ func testReadExistingHintsFromDb(t *testing.T) {
 	for _, tc := range testCases {
 		got, err := c.LoadHint(tc.id, tc.language)
 		if err != nil {
-			t.Fatalf("LoadHints failed: %+v", err)
+			t.Fatalf("LoadHintsByPage failed: %+v", err)
+
 		}
 		if !reflect.DeepEqual(got, tc.want) {
 			difference := cmp.Diff(tc.want, got)
@@ -213,7 +214,7 @@ func testRetrieveAllWorkflowOfAnExistingPage(t *testing.T) {
 		},
 	}
 	for _, tc := range testCases {
-		got, err := c.LoadWorkflows(tc.page, tc.language)
+		got, err := c.LoadWorkflowsByPage(tc.page, tc.language)
 		if err != nil {
 			t.Fatalf("LoadWorkflow failed: %+v", err)
 		}
@@ -239,7 +240,7 @@ func testRetrieveAllHintsOfAnExistingPage(t *testing.T) {
 		},
 	}
 	for _, tc := range testCases {
-		got, err := c.LoadHints(tc.page, tc.language)
+		got, err := c.LoadHintsByPage(tc.page, tc.language)
 		if err != nil {
 			t.Fatalf("LoadHint failed: %+v", err)
 		}

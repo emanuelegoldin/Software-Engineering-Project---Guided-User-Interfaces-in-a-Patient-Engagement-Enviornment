@@ -7,6 +7,23 @@ import (
 	"html/template"
 )
 
+const (
+	hintTemplate = `<script>
+    var intro = introJs();
+    intro.setOptions({
+        hints: [{{range .}}
+            {
+                "hint": "{{.Hint}}",
+                "element": "{{.Element}}",
+                "hintPosition": "{{.Position}}"
+            },{{end}}
+        ]
+    });
+    intro.addHints();
+</script>
+`
+)
+
 func GenerateHintFromJson(content string) Hint {
 	var hint Hint
 	err := json.Unmarshal([]byte(content), &hint)
@@ -16,9 +33,9 @@ func GenerateHintFromJson(content string) Hint {
 	return hint
 }
 
-func GenerateIntroJSCodeForHint(Hint *Hint, languageCode string) (string, error) {
+func (h Hint) GenerateIntroJSCode(languageCode string) (string, error) {
 
-	introJSHints, err := generateIntroJsHints(Hint, languageCode)
+	introJSHints, err := GenerateIntroJsHints(&h, languageCode)
 
 	if err == nil {
 		// Generate the JavaScript code for intro.js
@@ -41,14 +58,15 @@ func executeIntroJSHintTemplate(tmpl *template.Template, introJSHints []IntroJSH
 }
 
 func loadIntroJSGenerationHintTemplate() (*template.Template, error) {
-	tmpl, err := template.ParseFiles("../resources/templates/introjs-hint.tmpl")
+	tmpl, err := template.New("introJSHints").Parse(hintTemplate)
 	if err != nil {
 		panic(err)
 	}
 	return tmpl, err
 }
 
-func generateIntroJsHints(Hint *Hint, languageCode string) ([]IntroJSHint, error) {
+// TODO: check if it makes sense to export this function or rework tests
+func GenerateIntroJsHints(Hint *Hint, languageCode string) ([]IntroJSHint, error) {
 
 	if Hint == nil {
 		return nil, errors.New("the hint is nil")

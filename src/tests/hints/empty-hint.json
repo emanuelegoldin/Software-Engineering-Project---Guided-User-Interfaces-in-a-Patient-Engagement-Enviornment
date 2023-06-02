@@ -5,7 +5,7 @@
       "page-location": "/group/patient-portal/health-record",
       "start-element-click": "on-load"
     },
-    "hints-description": "Hints for the health record",
+    "description": "Hints for the health record",
     "hints": []
   }
   
