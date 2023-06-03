@@ -2,7 +2,7 @@ stages:
   - test
   - sonarqube
 
-test:
+test-backend:
   before_script:
     - export CI_BUILD_NETWORK_ID="$HOSTNAME-job-$CI_JOB_ID-network"
   services:
@@ -29,6 +29,32 @@ test:
     expire_in: 1 week
     reports:
       junit: report.xml
+
+test-frontend:
+  before_script:
+    - export CI_BUILD_NETWORK_ID="$HOSTNAME-job-$CI_JOB_ID-network"
+  image: docker:latest
+  services:
+    - name: docker
+  variables:
+    DB_HOST: "mongodb"
+    DB_PORT: "27017"
+    DB_ADMIN_USER: "admin"
+    DB_ADMIN_PASSWORD: "admin"
+    CONN_STR: "mongodb://${DB_ADMIN_USER}:${DB_ADMIN_PASSWORD}@${DB_HOST}:${DB_PORT}"
+    API_BASE_URL: "http://localhost:8080"
+  stage: test
+  script:
+    - apk add --no-cache docker-compose
+    - docker-compose up -d
+    - cd src/frontend
+    - npm install
+    - npm run test-coverage
+  artifacts:
+    when: always
+    paths:
+      - coverage/lcov.info
+    expire_in: 1 week
 
 sonarqube-check:
   stage: sonarqube

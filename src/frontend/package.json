@@ -32,6 +32,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "jest test",
+    "test-coverage": "jest test --coverage --coverageDirectory=coverage",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
