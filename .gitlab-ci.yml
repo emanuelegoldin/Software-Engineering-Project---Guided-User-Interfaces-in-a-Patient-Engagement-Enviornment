@@ -36,6 +36,10 @@ test-frontend:
   image: docker:latest
   services:
     - name: docker
+      command:
+        [
+          '--insecure-registry=docker.uibk.ac.at:3128'
+        ]
   variables:
     DB_HOST: "mongodb"
     DB_PORT: "27017"
