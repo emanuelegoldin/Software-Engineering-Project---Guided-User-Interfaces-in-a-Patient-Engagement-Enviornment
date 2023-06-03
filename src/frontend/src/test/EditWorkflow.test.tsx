@@ -1,5 +1,5 @@
 import React from 'react';
-import {fireEvent, render, screen} from '@testing-library/react';
+import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import EditWorkflow from "../pages/Workflow/EditWorkflow";
 import {rest} from 'msw'
@@ -7,6 +7,8 @@ import {setupServer} from 'msw/node'
 import {Builder, By} from "selenium-webdriver";
 import axios from "axios";
 import {MemoryRouter} from "react-router-dom";
+import userEvent from "@testing-library/user-event";
+import {Options} from "selenium-webdriver/chrome";
 
 jest.mock('@ckeditor/ckeditor5-react');
 jest.mock('@ckeditor/ckeditor5-build-classic');
@@ -64,10 +66,13 @@ test('renders edit workflow form', async () => {
 });
 
 test('renders edit workflow and allows to change the and id of workflows', async () => {
-    let driver = await new Builder().forBrowser('chrome').build();
+    const chrome_options = new Options();
+    chrome_options.addArguments("--headless");
+    chrome_options.addArguments("--window-size=1920,1080");
+    const driver = await new Builder().forBrowser('chrome').setChromeOptions(chrome_options).build();
 
     try {
-        await driver.get('http://localhost:3000/editWorkflow');
+        await driver.get('http://localhost:80/editWorkflow');
         await driver.sleep(2000);
 
         const workflowName = await driver.findElement(By.id('workflow-name'));
@@ -95,11 +100,14 @@ test('renders edit workflow and allows to change the and id of workflows', async
 });
 
 test('renders edit workflow and allows removing of steps', async () => {
-    let driver = await new Builder().forBrowser('chrome').build();
+    const chrome_options = new Options();
+    chrome_options.addArguments("--headless");
+    chrome_options.addArguments("--window-size=1920,1080");
+    const driver = await new Builder().forBrowser('chrome').setChromeOptions(chrome_options).build();
 
     try {
 
-        await driver.get('http://localhost:3000/editWorkflow');
+        await driver.get('http://localhost:80/editWorkflow');
         await driver.sleep(2000);
 
         const removeStepButton = await driver.findElement(By.id('remove-step-button'));
@@ -118,18 +126,24 @@ test('renders edit workflow and allows removing of steps', async () => {
     }
 });
 test('renders edit workflow and allows adding of steps', async () => {
-    let driver = await new Builder().forBrowser('chrome').build();
+    const chrome_options = new Options();
+    chrome_options.addArguments("--headless");
+    chrome_options.addArguments("--window-size=1920,1080");
+    const driver = await new Builder().forBrowser('chrome').setChromeOptions(chrome_options).build();
 
     try {
 
-        await driver.get('http://localhost:3000/editWorkflow');
+        await driver.get('http://localhost:80/editWorkflow');
         await driver.sleep(2000);
 
         const addStepButton = await driver.findElement(By.id('add-step-button'));
         var stepSize = await driver.findElements(By.className('step-item')).then((elements) => elements.length);
         expect(stepSize).toBe(5);
 
+
         for (var i = 1; i < 5; i++) {
+            await driver.executeScript("arguments[0].scrollIntoView(true);", addStepButton)
+            await driver.sleep(1000);
             await addStepButton.click();
             await driver.sleep(100);
             stepSize = await driver.findElements(By.className('step-item')).then((elements) => elements.length);
@@ -159,9 +173,9 @@ test('renders edit workflow and allows to change individual steps', async () => 
     expect(stepItems.length).toBe(5);
 
     // go through all steps
-    for (var i = 0; i < stepItems.length; i++) {
+    for (let i = 0; i < stepItems.length; i++) {
         // open step
-        fireEvent.click(stepItems[i]);
+        userEvent.click(stepItems[i]);
         await screen.findByTestId(`element-selector-${i}`, undefined, {timeout: 10000});
 
         // get all step fields
@@ -171,15 +185,15 @@ test('renders edit workflow and allows to change individual steps', async () => 
         const stepPosition = screen.getByTestId(`position-${i}`);
 
         // check if all step fields are present
-        expect(stepTitle).toBeInTheDocument();
+        await waitFor(() => expect(stepTitle).toBeInTheDocument());
         // expect(stepDescription).toBeInTheDocument();
         expect(stepElementSelector).toBeInTheDocument();
         expect(stepPosition).toBeInTheDocument();
 
         // clear all step fields
-        fireEvent.change(stepTitle, {target: {value: ''}});
-        // fireEvent.change(stepDescription, { target: { value: '' } });
-        fireEvent.change(stepElementSelector, {target: {value: ''}});
+        userEvent.clear(stepTitle);
+        // fireEvent.input(stepDescription, { target: { value: '' } });
+        userEvent.clear(stepElementSelector);
 
         // check if all step fields have the correct values
         expect(stepTitle).toHaveValue('');
@@ -187,9 +201,9 @@ test('renders edit workflow and allows to change individual steps', async () => 
         expect(stepElementSelector).toHaveValue('');
 
         // change step fields
-        fireEvent.change(stepTitle, {target: {value: 'Search by last name 2'}});
+        userEvent.type(stepTitle, 'Search by last name 2');
         // fireEvent.change(stepDescription, { target: { value: 'Search by last name of the physician you are looking for 2' } });
-        fireEvent.change(stepElementSelector, {target: {value: 'newElementSelector'}});
+        userEvent.type(stepElementSelector, 'newElementSelector');
         fireEvent.select(stepPosition, {target: {value: 'left'}});
 
         // check if all step fields have the correct values

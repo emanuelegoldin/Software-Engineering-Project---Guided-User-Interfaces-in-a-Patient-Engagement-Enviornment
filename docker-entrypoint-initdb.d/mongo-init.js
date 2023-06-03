@@ -93,16 +93,16 @@ workflow_options = {
                         bsonType: "object",
                         required: [
                             "title",
-                            "elementSelector",
+                            "element-selector",
                             "position",
                             "step"
                         ],
                         properties: {
-                            onChange: {
+                            "on-change": {
                                 bsonType: "string",
                                 description: "javascript function called when the element changes"
                             },
-                            elementSelector: {
+                            "element-selector": {
                                 bsonType: "string",
                                 description: "css selector of the element this step is for"
                             },

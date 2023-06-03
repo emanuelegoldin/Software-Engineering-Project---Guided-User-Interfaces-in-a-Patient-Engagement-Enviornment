@@ -1,14 +1,25 @@
 import '@testing-library/jest-dom/extend-expect';
 import {Builder, By} from "selenium-webdriver";
+import {Options} from "selenium-webdriver/chrome";
 
 
 // Selenium tests take a long time to run, so we set the timeout to 30 seconds
 jest.setTimeout(30000);
 test('renders create workflow form and handles input', async () => {
     // CreateWorkflow test
-    let driver = await new Builder().forBrowser('chrome').build();
+    const chrome_options = new Options();
+    chrome_options.addArguments("--headless");
+    chrome_options.addArguments("--window-size=1920,1080");
+
+
+    const driver = await new Builder().forBrowser('chrome').setChromeOptions(chrome_options).build();
+
     try {
-        await driver.get('http://localhost:3000/createWorkflow');
+        await driver.get('http://localhost:80/createWorkflow');
+
+
+        await driver.sleep(1000);
+
 
         await driver.findElement(By.id('workflow-name')).sendKeys('Workflow test name english');
         await driver.findElement(By.id('workflow-url')).sendKeys('guidance/test/test');
@@ -16,6 +27,8 @@ test('renders create workflow form and handles input', async () => {
         await driver.findElement(By.css('body div#root div.container form div.mt-3 div.ck.ck-reset.ck-editor.ck-rounded-corners div.ck.ck-editor__main div.ck.ck-content.ck-editor__editable.ck-rounded-corners.ck-editor__editable_inline.ck-blurred')).sendKeys('Test description english');
 
 
+        // scroll to bottom
+        await driver.executeScript("window.scrollTo(0, document.body.scrollHeight)");
         // click step
         await driver.findElement(By.id('add-step-button')).click();
         await driver.manage().setTimeouts({implicit: 500});
