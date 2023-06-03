@@ -38,7 +38,8 @@ test-frontend:
     - name: docker
       command:
         [
-          '--insecure-registry=docker.uibk.ac.at:3128'
+          '--insecure-registry=docker.uibk.ac.at',
+          '--insecure-registry=docker.io',
         ]
   variables:
     DB_HOST: "mongodb"
