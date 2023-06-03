@@ -45,8 +45,7 @@ test-frontend:
     API_BASE_URL: "http://localhost:8080"
   stage: test
   script:
-    - apk add --no-cache docker-compose
-    - docker-compose up -d
+    - docker compose up -d
     - cd src/frontend
     - npm install
     - npm run test-coverage
