@@ -71,5 +71,6 @@ sonarqube-check:
   script:
     - sonar-scanner
   dependencies:
-    - test
+    - test-backend
+    - test-frontend
   allow_failure: true
