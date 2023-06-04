@@ -42,7 +42,7 @@ test-frontend:
   artifacts:
     when: always
     paths:
-      - coverage/lcov.info
+      - src/frontend/coverage/lcov.info
     expire_in: 1 week
 
 sonarqube-check:
