@@ -70,62 +70,62 @@ test('renders edit workflow form', async () => {
 });
 
 
-// // test('renders edit workflow and allows to change individual steps', async () => {
-// //     render(
-// //         // mock router
-// //         <MemoryRouter initialEntries={['/']}>
-// //             <EditWorkflow/>
-// //         </MemoryRouter>
-// //     );
-// //
-// //     // wait for the data to load
-// //     await screen.findByTestId('Workflow Name', undefined, {timeout: 10000});
-// //
-// //     // get all steps
-// //     const stepItems = screen.getAllByTestId('step-item');
-// //
-// //     // check if all steps are present
-// //     expect(stepItems.length).toBe(5);
-// //
-// //     // go through all steps
-// //     for (let i = 0; i < stepItems.length; i++) {
-// //         // open step
-// //         userEvent.click(stepItems[i]);
-// //         await screen.findByTestId(`element-selector-${i}`, undefined, {timeout: 10000});
-// //
-// //         // get all step fields
-// //         const stepTitle = screen.getByTestId(`title-en-${i}`);
-// //         // const stepDescription = screen.getByTestId('Step Description');
-// //         const stepElementSelector = screen.getByTestId(`element-selector-${i}`);
-// //         const stepPosition = screen.getByTestId(`position-${i}`);
-// //
-// //         // check if all step fields are present
-// //         await waitFor(() => expect(stepTitle).toBeInTheDocument());
-// //         // expect(stepDescription).toBeInTheDocument();
-// //         expect(stepElementSelector).toBeInTheDocument();
-// //         expect(stepPosition).toBeInTheDocument();
-// //
-// //         // clear all step fields
-// //         userEvent.clear(stepTitle);
-// //         // fireEvent.input(stepDescription, { target: { value: '' } });
-// //         userEvent.clear(stepElementSelector);
-// //
-// //         // check if all step fields have the correct values
-// //         expect(stepTitle).toHaveValue('');
-// //         // expect(stepDescription).toHaveValue('Search by last name of the physician you are looking for');
-// //         expect(stepElementSelector).toHaveValue('');
-// //
-// //         // change step fields
-// //         userEvent.type(stepTitle, 'Search by last name 2');
-// //         // fireEvent.change(stepDescription, { target: { value: 'Search by last name of the physician you are looking for 2' } });
-// //         userEvent.type(stepElementSelector, 'newElementSelector');
-// //         fireEvent.select(stepPosition, {target: {value: 'left'}});
-// //
-// //         // check if all step fields have the correct values
-// //         expect(stepTitle).toHaveValue('Search by last name 2');
-// //         // expect(stepDescription).toHaveValue('Search by last name of the physician you are looking for 2');
-// //         expect(stepElementSelector).toHaveValue('newElementSelector');
-// //         expect(stepPosition).toHaveValue('left');
-// //     }
-//
-// });
+test('renders edit workflow and allows to change individual steps', async () => {
+    render(
+        // mock router
+        <MemoryRouter initialEntries={['/']}>
+            <EditWorkflow/>
+        </MemoryRouter>
+    );
+
+    // wait for the data to load
+    await screen.findByTestId('Workflow Name', undefined, {timeout: 10000});
+
+    // get all steps
+    const stepItems = screen.getAllByTestId('step-item');
+
+    // check if all steps are present
+    expect(stepItems.length).toBe(5);
+
+    // go through all steps
+    for (let i = 0; i < stepItems.length; i++) {
+        // open step
+        userEvent.click(stepItems[i]);
+        await screen.findByTestId(`element-selector-${i}`, undefined, {timeout: 10000});
+
+        // get all step fields
+        const stepTitle = screen.getByTestId(`title-en-${i}`);
+        // const stepDescription = screen.getByTestId('Step Description');
+        const stepElementSelector = screen.getByTestId(`element-selector-${i}`);
+        const stepPosition = screen.getByTestId(`position-${i}`);
+
+        // check if all step fields are present
+        await waitFor(() => expect(stepTitle).toBeInTheDocument());
+        // expect(stepDescription).toBeInTheDocument();
+        expect(stepElementSelector).toBeInTheDocument();
+        expect(stepPosition).toBeInTheDocument();
+
+        // clear all step fields
+        userEvent.clear(stepTitle);
+        // fireEvent.input(stepDescription, { target: { value: '' } });
+        userEvent.clear(stepElementSelector);
+
+        // check if all step fields have the correct values
+        expect(stepTitle).toHaveValue('');
+        // expect(stepDescription).toHaveValue('Search by last name of the physician you are looking for');
+        expect(stepElementSelector).toHaveValue('');
+
+        // change step fields
+        userEvent.type(stepTitle, 'Search by last name 2');
+        // fireEvent.change(stepDescription, { target: { value: 'Search by last name of the physician you are looking for 2' } });
+        userEvent.type(stepElementSelector, 'newElementSelector');
+        fireEvent.select(stepPosition, {target: {value: 'left'}});
+
+        // check if all step fields have the correct values
+        expect(stepTitle).toHaveValue('Search by last name 2');
+        // expect(stepDescription).toHaveValue('Search by last name of the physician you are looking for 2');
+        expect(stepElementSelector).toHaveValue('newElementSelector');
+        expect(stepPosition).toHaveValue('left');
+    }
+
+});
