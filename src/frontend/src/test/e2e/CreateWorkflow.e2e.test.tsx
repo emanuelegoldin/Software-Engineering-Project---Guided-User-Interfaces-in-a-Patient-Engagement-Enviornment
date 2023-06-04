@@ -10,12 +10,16 @@ test('renders create workflow form and handles input', async () => {
     const chrome_options = new Options();
     chrome_options.addArguments("--headless");
     chrome_options.addArguments("--window-size=1920,1080");
+    chrome_options.addArguments("--disable-gpu");
+    chrome_options.addArguments("--no-sandbox");
+    chrome_options.addArguments("--disable-extensions");
+    chrome_options.addArguments("--disable-dev-shm-usage");
 
 
     const driver = await new Builder().forBrowser('chrome').setChromeOptions(chrome_options).build();
 
     try {
-        await driver.get('http://localhost:80/createWorkflow');
+        await driver.get('http://localhost:3000/createWorkflow');
 
 
         await driver.sleep(1000);

@@ -58,6 +58,8 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
                     return;
                 }
 
+                console.log(getWorkflowById(url, startElement));
+
                 axios.get<Workflow>(getWorkflowById(url, startElement))
                     .then(response => {
                         setWorkflow(response.data);

@@ -16,7 +16,8 @@ const config: Config = {
         "<rootDir>/node_modules/react-dom",
         "<rootDir>/node_modules/react-addons-test-utils",
         "<rootDir>/node_modules/fbjs"
-    ]
+    ],
+    testPathIgnorePatterns: ["/node_modules/", "/e2e"],
 };
 
 export default config;
