@@ -31,6 +31,7 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
     const [availableLanguages, setAvailableLanguages] = React.useState(['en']);
     const [selectedLanguage, setSelectedLanguage] = React.useState('en');
 
+
     useEffect(() => {
             const fetchData = async () => {
                 setIsLoading(true);
@@ -57,8 +58,6 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
                     })
                     return;
                 }
-
-                console.log(getWorkflowById(url, startElement));
 
                 axios.get<Workflow>(getWorkflowById(url, startElement))
                     .then(response => {

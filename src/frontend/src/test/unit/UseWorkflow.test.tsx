@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {useWorkflow, Workflow} from "../components/Workflow/Workflow";
+import {useWorkflow, Workflow} from "../../components/Workflow/Workflow";
 import {act, renderHook, waitFor} from "@testing-library/react";
 
 jest.mock('axios'); // mock axios module

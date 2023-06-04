@@ -35,8 +35,8 @@
     "build": "react-scripts build",
     "test": "jest test",
     "test-coverage": "jest test --coverage --coverageDirectory=coverage",
-    "test-e2e": "jest test ./src/tests/e2e",
-    "test-e2e-coverage": "jest test ./src/tests/e2e --coverage --coverageDirectory=coveragee2e",
+    "test-e2e": "jest test --config=jest.e2e.config.ts",
+    "test-e2e-coverage": "jest test --config=jest.e2e.config.ts --coverage --coverageDirectory=coveragee2e",
     "eject": "react-scripts eject"
   },
 
