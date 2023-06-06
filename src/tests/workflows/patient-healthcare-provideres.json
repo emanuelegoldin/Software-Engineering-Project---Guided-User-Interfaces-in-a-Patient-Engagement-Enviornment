@@ -1,11 +1,13 @@
 {
-  "_id": "some-mongo-id",
+  "_id": "2",
   "id": {
     "page-location": "group/patient-portal/providers",
     "start-element-click": "on-load"
   },
   "type": "workflow-guidance",
-  "name": "Healthcare Providers",
+  "name": {
+    "en": "Healthcare Providers"
+  },
   "description": {
     "en": "Guide users through the search for healthcare providers"
   },

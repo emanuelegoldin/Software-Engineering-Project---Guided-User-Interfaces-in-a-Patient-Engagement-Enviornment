@@ -7,7 +7,7 @@ import (
 
 type (
 	Hint struct {
-		MongoId     string            `json:"_id,omitempty" bson:"_id,omitempty"`
+		DBId        string            `json:"_id,omitempty" bson:"_id,omitempty"`
 		Hints       []HintElement     `json:"hints" bson:"hints"`
 		HintId      HintId            `json:"id" bson:"id"`
 		Type        string            `json:"type" bson:"itemType"`

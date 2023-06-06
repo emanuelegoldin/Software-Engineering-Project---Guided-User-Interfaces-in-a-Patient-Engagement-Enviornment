@@ -9,7 +9,7 @@ import (
 // Workflow is a struct that contains the information from a user generated custom workflow.
 type (
 	Workflow struct {
-		MongoID     string            `json:"_id" bson:"_id,omitempty"`
+		DBId        string            `json:"_id" bson:"_id,omitempty"`
 		WorkflowId  WorkflowId        `json:"id" bson:"id,omitempty"`
 		Type        string            `json:"type" bson:"itemType,omitempty"`
 		Name        map[string]string `json:"name" bson:"name,omitempty"`
