@@ -13,7 +13,7 @@ import (
 func getAllHints(w http.ResponseWriter, r *http.Request) {
 	hintList, err := Database.GetAllHints()
 	if err != nil {
-		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusFailedDependency)
 	}
 	SendResult(w, hintList)
 }
@@ -22,7 +22,7 @@ func getAllHintsInfo(w http.ResponseWriter, r *http.Request) {
 
 	hintList, err := Database.GetAllHintsInfo()
 	if err != nil {
-		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusFailedDependency)
 	}
 	SendResult(w, hintList)
 }
@@ -36,6 +36,11 @@ func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 	startElement := queryparams.Get("startElement")
 	language := queryparams.Get("language")
 
+	if url == "" || startElement == "" || language == "" {
+		http.Error(w, "Error occurred: Missing parameters. Required parameters are: url, startElement, language", http.StatusBadRequest)
+		return
+	}
+
 	hintID := Hint.HintId{
 		PageLocation:      url,
 		StartElementClick: startElement,
@@ -43,7 +48,7 @@ func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 
 	hint, err := Database.GetHintByIdAndLanguage(hintID, language)
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, hint)
@@ -54,6 +59,11 @@ func getHintById(w http.ResponseWriter, r *http.Request) {
 	url := queryparams.Get("url")
 	startElement := queryparams.Get("startElement")
 
+	if url == "" || startElement == "" {
+		http.Error(w, "Error occurred: Missing parameters. Required parameters are: url, startElement", http.StatusBadRequest)
+		return
+	}
+
 	hintID := Hint.HintId{
 		PageLocation:      url,
 		StartElementClick: startElement,
@@ -61,7 +71,7 @@ func getHintById(w http.ResponseWriter, r *http.Request) {
 
 	hint, err := Database.GetHintById(hintID)
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, hint)
@@ -86,7 +96,7 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 	err = Database.CreateHint(hint)
 
 	if err != nil {
-		http.Error(w, "Could not store hint: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Could not store hint: "+err.Error(), http.StatusFailedDependency)
 		return
 	}
 
@@ -123,7 +133,7 @@ func deleteHint(w http.ResponseWriter, r *http.Request) {
 	err = Database.DeleteHint(hintID)
 
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, "Hint has been deleted successfully")
@@ -145,7 +155,7 @@ func replaceHint(w http.ResponseWriter, r *http.Request) {
 	err = Database.ReplaceHint(hint)
 
 	if err != nil {
-		http.Error(w, "Could not store hint: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Could not store hint: "+err.Error(), http.StatusFailedDependency)
 		return
 	}
 

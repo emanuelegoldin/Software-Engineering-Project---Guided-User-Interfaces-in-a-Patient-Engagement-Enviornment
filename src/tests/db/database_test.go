@@ -90,6 +90,12 @@ func init() {
 	})
 }
 
+func TestConnection(t *testing.T) {
+	if err := c.Connect(); err != nil {
+		t.Errorf("Connection failed: %v", err)
+	}
+}
+
 func TestSuiteDbInteractions(t *testing.T) {
 
 	// Init

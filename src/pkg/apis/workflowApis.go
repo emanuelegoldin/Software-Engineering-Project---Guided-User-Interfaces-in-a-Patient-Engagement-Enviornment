@@ -12,7 +12,7 @@ import (
 func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
 	workflowList, err := Database.GetAllWorkflows()
 	if err != nil {
-		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusFailedDependency)
 	}
 	SendResult(w, workflowList)
 }
@@ -21,7 +21,7 @@ func getAllWorkflowsInfo(w http.ResponseWriter, r *http.Request) {
 
 	workflowList, err := Database.GetAllWorkflowsInfo()
 	if err != nil {
-		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusFailedDependency)
 	}
 	SendResult(w, workflowList)
 }
@@ -30,6 +30,10 @@ func getWorkflowById(w http.ResponseWriter, r *http.Request) {
 	queryparams := r.URL.Query()
 	url := queryparams.Get("url")
 	startElement := queryparams.Get("startElement")
+	if url == "" || startElement == "" {
+		http.Error(w, "Error when retrieving workflow: url or startElement not set", http.StatusBadRequest)
+		return
+	}
 
 	workflowID := Workflow.WorkflowId{
 		PageLocation:      url,
@@ -38,7 +42,7 @@ func getWorkflowById(w http.ResponseWriter, r *http.Request) {
 
 	workflow, err := Database.GetWorkflowById(workflowID)
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, workflow)
@@ -52,6 +56,10 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 	url := queryparams.Get("url")
 	startElement := queryparams.Get("startElement")
 	language := queryparams.Get("language")
+	if url == "" || startElement == "" || language == "" {
+		http.Error(w, "Error when retrieving workflow: url, startElement or language not set", http.StatusBadRequest)
+		return
+	}
 
 	workflowID := Workflow.WorkflowId{
 		PageLocation:      url,
@@ -60,7 +68,7 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 
 	workflow, err := Database.GetWorkflowByIdAndLanguage(workflowID, language)
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, workflow)
@@ -70,12 +78,6 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 // An error with an error message is returned in case something went wrong
 func createWorkflow(w http.ResponseWriter, r *http.Request) {
 	body, err := ioutil.ReadAll(r.Body)
-	w.Header().Set("Access-Control-Allow-Origin", "*")
-
-	header := w.Header()
-	header.Add("Access-Control-Allow-Methods", "DELETE, POST, GET, OPTIONS")
-	header.Add("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With")
-	w.WriteHeader(http.StatusOK)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
 		return
@@ -91,7 +93,7 @@ func createWorkflow(w http.ResponseWriter, r *http.Request) {
 	err = Database.CreateWorkflow(workflow)
 
 	if err != nil {
-		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusFailedDependency)
 		return
 	}
 
@@ -114,7 +116,7 @@ func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
 	err = Database.ReplaceWorkflow(workflow)
 
 	if err != nil {
-		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusFailedDependency)
 		return
 	}
 
@@ -151,7 +153,7 @@ func deleteWorkflow(w http.ResponseWriter, r *http.Request) {
 	err = Database.DeleteWorkflow(workflowID)
 
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, "Workflow has been deleted successfully")

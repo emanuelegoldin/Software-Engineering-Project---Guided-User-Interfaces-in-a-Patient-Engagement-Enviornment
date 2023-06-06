@@ -77,6 +77,8 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 			deleteWorkflow(w, r)
 		case deletehintEndpoint:
 			deleteHint(w, r)
+		default:
+			http.Error(w, "Not found", http.StatusNotFound)
 		}
 	case http.MethodGet:
 		w.Header().Set("Access-Control-Allow-Origin", origin)
@@ -97,8 +99,11 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 			getHintByIdAndLanguage(w, r)
 		case getHintByIdEndpoint:
 			getHintById(w, r)
+		default:
+			http.Error(w, "Not found", http.StatusNotFound)
 		}
 	default:
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return fmt.Errorf("unrecognize method %s", r.Method)
 	}
 	return nil
