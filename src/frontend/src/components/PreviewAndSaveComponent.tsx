@@ -24,7 +24,7 @@ const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previ
                 <div className={"d-flex gap-2"}>
                     <Button id={"save-submit-button"} type="submit" className="btn-success float-end">Save</Button>
                     <Button onClick={preview}>Preview</Button>
-                    <PreviewModal show={showPreview} onHide={() => setShowPreview(false)} elements={previewElements} language={language} documentType={documentType}/>
+                    <PreviewModal key={`preview-and-save-component`} show={showPreview} onHide={() => setShowPreview(false)} elements={previewElements} language={language} documentType={documentType}/>
                 </div>
             </Container>
         </Navbar>

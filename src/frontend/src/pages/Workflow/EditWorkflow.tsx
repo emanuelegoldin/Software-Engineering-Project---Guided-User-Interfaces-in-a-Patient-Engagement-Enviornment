@@ -15,8 +15,8 @@ const EditWorkflow: React.FC = () => {
     // TODO: error handling
     if (location.state === null) {
         id = {
-            "page-location": "group/physician-portal/overview",
-            "start-element-click": "on-load"
+            "page-location": "test",
+            "start-element-click": "test"
         }
     } else {
         id = location.state.documentId;

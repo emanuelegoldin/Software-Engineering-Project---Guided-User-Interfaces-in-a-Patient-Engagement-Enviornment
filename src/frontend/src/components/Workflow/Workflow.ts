@@ -10,12 +10,8 @@ export type Workflow = {
         "start-element-click": string;
     };
     type: string;
-    name: {
-        [key: string]: string;
-    };
-    description: {
-        [key: string]: string;
-    };
+    name: string;
+    description: string;
     steps: Step[];
     labels: {
         next: string;
@@ -31,6 +27,7 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
     const [availableLanguages, setAvailableLanguages] = React.useState(['en']);
     const [selectedLanguage, setSelectedLanguage] = React.useState('en');
 
+
     useEffect(() => {
             const fetchData = async () => {
                 setIsLoading(true);
@@ -42,12 +39,8 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
                             "start-element-click": '',
                         },
                         type: 'workflow-guidance',
-                        name: {
-                            "en": '',
-                        },
-                        description: {
-                            "en": '',
-                        },
+                        name: '',
+                        description: '',
                         steps: [],
                         labels: {
                             next: '>',
@@ -85,8 +78,6 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
         }
         setSelectedLanguage(lang);
         setAvailableLanguages([...availableLanguages, lang]);
-        workflow.name[lang] = '';
-        workflow.description[lang] = '';
         workflow.steps.forEach(step => {
             step.title[lang] = '';
             step.description[lang] = '';
@@ -97,7 +88,7 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
     const handleNestedChange = (data: string, lang: string, field: 'name' | 'description' | 'id') => {
         setWorkflow({
             ...workflow,
-            [field]: {...workflow[field], [lang]: data},
+            [field]: data,
         });
     };
 

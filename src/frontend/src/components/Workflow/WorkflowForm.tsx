@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {CKEditor} from '@ckeditor/ckeditor5-react';
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+
 import 'bootstrap/dist/css/bootstrap.min.css';
 import axios from "axios";
 import {useNavigate} from 'react-router-dom';
@@ -9,10 +8,12 @@ import {isFormValid} from "../../pages/Workflow/WorkflowValidator";
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import {useWorkflow} from "./Workflow";
 import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
-import Accordion from "react-bootstrap/Accordion";
 import StepComponent from "./StepComponent";
 import PreviewAndSaveComponent from "../PreviewAndSaveComponent";
-import { DocumentType } from '../../structures/Entities';
+import {DocumentType} from '../../structures/Entities';
+import {CKEditor} from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import Accordion from "react-bootstrap/Accordion";
 
 interface WorkflowId {
     startElement: string,
@@ -95,7 +96,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             type="text"
                             id={"workflow-name"}
                             data-testid={"Workflow Name"}
-                            value={workflow.name[selectedLanguage] || ''}
+                            value={workflow.name || ''}
                             onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}/>
                     </InputGroup>
 
@@ -122,13 +123,12 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                     </InputGroup>
                     <div className="mt-3">
                         <Form.Label>Description:</Form.Label>
-                        <CKEditor key={`ckeditor-edit-${selectedLanguage}`} editor={ClassicEditor}
-                                  data={workflow.description[selectedLanguage] || ''}
-                                  data-testid={"Workflow Description"}
-                                  onChange={(_, editor) => {
-                                      const data = editor.getData();
-                                      handleNestedChange(data, selectedLanguage, 'description');
-                                  }}/>
+                        <Form.Control
+                            type="text"
+                            id={"workflow-description"}
+                            data-testid={"Workflow Description"}
+                            value={workflow.description || ''}
+                            onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'description')}/>
                     </div>
                     <div className="mt-3"><h2>Steps</h2>
                         <Accordion>
@@ -148,7 +148,8 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                                     onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
                             </Button>
                         </ButtonGroup>
-                        <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage} documentType={DocumentType.WORKFLOW}/>
+                        <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage}
+                                                 documentType={DocumentType.WORKFLOW}/>
                     </div>
                 </Form>
             </Container>
