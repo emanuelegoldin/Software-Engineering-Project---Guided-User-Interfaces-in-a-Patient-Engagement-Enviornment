@@ -96,7 +96,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             type="text"
                             id={"workflow-name"}
                             data-testid={"Workflow Name"}
-                            value={workflow.name[selectedLanguage] || ''}
+                            value={workflow.name || ''}
                             onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}/>
                     </InputGroup>
 
@@ -123,14 +123,12 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                     </InputGroup>
                     <div className="mt-3">
                         <Form.Label>Description:</Form.Label>
-                        <CKEditor editor={ClassicEditor}
-                                  key={`ckeditor-edit-${selectedLanguage}`}
-                                  data={workflow.description[selectedLanguage] || ''}
-                                  data-testid={"Workflow Description"}
-                                  onChange={(_, editor) => {
-                                      const data = editor.getData();
-                                      handleNestedChange(data, selectedLanguage, 'description');
-                                  }}/>
+                        <Form.Control
+                            type="text"
+                            id={"workflow-description"}
+                            data-testid={"Workflow Description"}
+                            value={workflow.description || ''}
+                            onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'description')}/>
                     </div>
                     <div className="mt-3"><h2>Steps</h2>
                         <Accordion>

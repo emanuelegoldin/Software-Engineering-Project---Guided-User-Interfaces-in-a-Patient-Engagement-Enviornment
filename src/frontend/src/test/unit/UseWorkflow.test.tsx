@@ -11,12 +11,8 @@ describe('useWorkflow', () => {
             "start-element-click": '',
         },
         type: 'workflow-guidance',
-        name: {
-            "en": '',
-        },
-        description: {
-            "en": '',
-        },
+        name: '',
+        description: '',
         steps: [],
         labels: {
             next: '>',
@@ -34,14 +30,10 @@ describe('useWorkflow', () => {
         const mockedAxios = axios as jest.Mocked<typeof axios>;
         const workflowData: Workflow = {
             ...workflowInitialState,
-            name: {
-                "en": 'Test Workflow',
-            },
-            description: {
-                "en": 'This is a test workflow.',
-            },
+            name: 'Test Workflow',
+            description: 'Test value description',
         };
-        mockedAxios.get.mockResolvedValueOnce({data: workflowData});
+        mockedAxios.get.mockResolvedValueOnce({data: workflowData}) ;
 
         const {result} = renderHook(() => useWorkflow(null, 'www.test.com/test', 'start-element'));
 
@@ -62,8 +54,8 @@ describe('useWorkflow', () => {
         act(() => result.current?.handleAddLanguage?.('de'));
 
         expect(result.current.availableLanguages).toEqual(['en', 'de']);
-        expect(result.current.workflow.name['de']).toEqual('');
-        expect(result.current.workflow.description['de']).toEqual('');
+        expect(result.current.workflow.name).toEqual('');
+        expect(result.current.workflow.description).toEqual('');
         expect(result.current.workflow.steps.every(step => step.title['de'] === '' && step.description['de'] === '')).toBe(true);
     });
 
@@ -79,8 +71,8 @@ describe('useWorkflow', () => {
         act(() => result.current?.handleNestedChange?.('Test value name', 'en', 'name'));
         act(() => result.current?.handleNestedChange?.('Test value description', 'en', 'description'));
 
-        expect(result.current?.workflow.name['en']).toEqual('Test value name');
-        expect(result.current?.workflow.description['en']).toEqual('Test value description');
+        expect(result.current?.workflow.name).toEqual('Test value name');
+        expect(result.current?.workflow.description).toEqual('Test value description');
     });
 
     it('handles nested step change', () => {
