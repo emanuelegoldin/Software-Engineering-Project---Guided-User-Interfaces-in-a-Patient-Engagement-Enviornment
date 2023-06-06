@@ -19,7 +19,6 @@ const (
 	getWorkflowByIdAndLanguageEndpoint = "/getWorkflowByIdAndLanguage"
 	createWorkflowEndpoint             = "/createWorkflow"
 	replaceWorkflowEndpoint            = "/replaceWorkflow"
-	overwriteWorkflowEndpoint          = "/overwriteWorkflow"
 	deleteWorkflowEndpoint             = "/deleteWorkflow"
 	// Hint endpoints
 	getAllHintsEndpoint            = "/getAllHints"
@@ -28,7 +27,6 @@ const (
 	replaceHintEndpoint            = "/replaceHint"
 	getHintByIdEndpoint            = "/getHintById"
 	createHintEndpoint             = "/createHint"
-	overwriteHintEndpoint          = "/overwriteHint"
 	deletehintEndpoint             = "/deleteHint"
 	// General endpoints
 	generateWorkflowEndpoint = "/generateWorkflow"
@@ -69,14 +67,10 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 			createWorkflow(w, r)
 		case replaceWorkflowEndpoint:
 			replaceWorkflow(w, r)
-		case overwriteWorkflowEndpoint:
-			overwriteWorkflow(w, r)
 		case generateHintsEndpoint:
 			generateHints(w, r)
 		case createHintEndpoint:
 			createHint(w, r)
-		case overwriteHintEndpoint:
-			overwriteHint(w, r)
 		case replaceHintEndpoint:
 			replaceHint(w, r)
 		case deleteWorkflowEndpoint:

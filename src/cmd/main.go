@@ -4,7 +4,7 @@ import (
 	"log"
 	"net/http"
 
-	db "src/internal/database"
+	mongodb "src/internal/databaseMongo"
 	"src/pkg/apis"
 )
 
@@ -16,10 +16,10 @@ func init() {
 	// Add all the end points for the workflows to our http handler
 	mux = http.NewServeMux()
 	apis.RegisterRoutes(mux)
-	db.DBClient.Connect()
+	apis.RegisterDatabase(mongodb.NewClient())
 }
 
 func main() {
-	defer db.DBClient.CloseConnection()
+	defer apis.Database.CloseConnection()
 	log.Fatal(http.ListenAndServe(":8080", mux))
 }

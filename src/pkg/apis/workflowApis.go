@@ -4,14 +4,13 @@ import (
 	"encoding/json"
 	"io/ioutil"
 	"net/http"
-	db "src/internal/database"
 	Workflow "src/pkg/workflow"
 )
 
 // Return all workflows available in the database
 // An error with an error message is returned in case something went wrong
 func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
-	workflowList, err := db.DBClient.LoadAllWorkflows()
+	workflowList, err := Database.GetAllWorkflows()
 	if err != nil {
 		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusBadRequest)
 	}
@@ -20,7 +19,7 @@ func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
 
 func getAllWorkflowsInfo(w http.ResponseWriter, r *http.Request) {
 
-	workflowList, err := db.DBClient.GetAllWorkflowsInfo()
+	workflowList, err := Database.GetAllWorkflowsInfo()
 	if err != nil {
 		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusBadRequest)
 	}
@@ -37,7 +36,7 @@ func getWorkflowById(w http.ResponseWriter, r *http.Request) {
 		StartElementClick: startElement,
 	}
 
-	workflow, err := db.DBClient.LoadWorkflow(workflowID)
+	workflow, err := Database.GetWorkflowById(workflowID)
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
@@ -59,7 +58,7 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 		StartElementClick: startElement,
 	}
 
-	workflow, err := db.DBClient.LoadWorkflowByIdAndLanguage(workflowID, language)
+	workflow, err := Database.GetWorkflowByIdAndLanguage(workflowID, language)
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
@@ -89,7 +88,7 @@ func createWorkflow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = db.DBClient.StoreWorkflow(workflow)
+	err = Database.CreateWorkflow(workflow)
 
 	if err != nil {
 		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusBadRequest)
@@ -112,7 +111,7 @@ func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = db.DBClient.ReplaceWorkflow(workflow)
+	err = Database.ReplaceWorkflow(workflow)
 
 	if err != nil {
 		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusBadRequest)
@@ -120,44 +119,6 @@ func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
 	}
 
 	SendResult(w, "Workflow has been created successfully")
-}
-
-// Overwrite an already existing workflow or create a new one if the workflow does not exist already
-// An error with an error message is returned in case something went wrong
-func overwriteWorkflow(w http.ResponseWriter, r *http.Request) {
-	body, err := ioutil.ReadAll(r.Body)
-	if err != nil {
-		http.Error(w, "Error reading request body", http.StatusBadRequest)
-		return
-	}
-
-	var payload map[string]interface{}
-	err = json.Unmarshal(body, &payload)
-	if err != nil {
-		http.Error(w, "Error decoding JSON payload: "+err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	url, errUrl := getValue(w, payload, "url")
-	key, errKey := getValue(w, payload, "key")
-	value, errValue := getValue(w, payload, "value")
-	startElement, errStartElement := getValue(w, payload, "startElement")
-	if (errUrl != nil) || (errStartElement != nil) || (errKey != nil) || (errValue != nil) {
-		return
-	}
-
-	workflowID := Workflow.WorkflowId{
-		PageLocation:      url,
-		StartElementClick: startElement,
-	}
-	err = db.DBClient.UpdateWorkflow(workflowID, key, value)
-
-	if err != nil {
-		http.Error(w, "Could not overwrite workflow: "+err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	SendResult(w, "Workflow has been overwritten successfully")
 }
 
 // Delete the given workflow
@@ -187,7 +148,7 @@ func deleteWorkflow(w http.ResponseWriter, r *http.Request) {
 		StartElementClick: startElement,
 	}
 
-	err = db.DBClient.DeleteWorkflow(workflowID)
+	err = Database.DeleteWorkflow(workflowID)
 
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)

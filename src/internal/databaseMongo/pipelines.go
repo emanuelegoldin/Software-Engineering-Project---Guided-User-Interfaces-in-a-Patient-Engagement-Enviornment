@@ -1,4 +1,4 @@
-package database
+package databaseMongo
 
 import (
 	"go.mongodb.org/mongo-driver/bson"

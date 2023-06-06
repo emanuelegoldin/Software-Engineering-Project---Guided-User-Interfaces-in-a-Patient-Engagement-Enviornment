@@ -8,13 +8,13 @@
 package database_test
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"reflect"
 	"testing"
 
-	. "src/internal/database"
+	. "src/internal/databaseMongo"
+	db "src/pkg/db"
 	"src/pkg/hint"
 	"src/pkg/workflow"
 
@@ -34,40 +34,30 @@ var expectedResPath func(string, string) string = func(entity, lang string) stri
 	return fmt.Sprintf("%s/%s-%s.json", expected, entity, lang)
 }
 
-var c = NewClient()
+var c db.DB = NewClient()
 
 func TestSuiteDbInteractions(t *testing.T) {
 
 	// Init
 	c.Connect()
+	// Store dummy data
 	w, _ := workflow.FromFile("./dummies/storedWorkflow.json")
 	h, _ := hint.FromFile("./dummies/storedHint.json")
-	c.StoreWorkflow(w)
-	c.StoreHints(h)
+	c.CreateWorkflow(w)
+	c.CreateHint(h)
 
 	// Tests
-	t.Run("Ping database", testConnection)
 	t.Run("Get existing workflow", testReadExistingWorkflowFromDb)
 	t.Run("Get existing hints", testReadExistingHintsFromDb)
 	t.Run("Store valid workflow", testStoreValidWorkflowIntoDb)
 	t.Run("Store valid hints", testStoreValidHintsIntoDb)
 	t.Run("Store document with already existing id", testStoreAlreadyExistingDocumentShouldError)
-	t.Run("Update workflow", testUpdateExistingFieldInExistingWorkflow)
-	t.Run("Update hints", testUpdateExistingFieldInExistingHints)
-	t.Run("Get all workflow of a given page", testRetrieveAllWorkflowOfAnExistingPage)
-	t.Run("Get all hints of a given page", testRetrieveAllHintsOfAnExistingPage)
+	t.Run("Try to get a non-existing workflow", testReadNotExistingWorkflowFromDb)
 
 	// Clean up
 	c.DeleteWorkflow(w.WorkflowId)
-	c.DeleteHints(h.HintId)
-	c.MongoClient.Disconnect(context.Background())
-}
-
-func testConnection(t *testing.T) {
-	err := c.MongoClient.Ping(context.TODO(), nil)
-	if err != nil {
-		t.Errorf("Ping failed: %v", err)
-	}
+	c.DeleteHint(h.HintId)
+	c.CloseConnection()
 }
 
 func testReadExistingWorkflowFromDb(t *testing.T) {
@@ -97,7 +87,7 @@ func testReadExistingWorkflowFromDb(t *testing.T) {
 		},
 	}
 	for _, tc := range testCases {
-		got, err := c.LoadWorkflowByIdAndLanguage(tc.id, tc.language)
+		got, err := c.GetWorkflowByIdAndLanguage(tc.id, tc.language)
 		if err != nil {
 			t.Fatalf("LoadWorkflow failed: %+v", err)
 		}
@@ -105,6 +95,17 @@ func testReadExistingWorkflowFromDb(t *testing.T) {
 			difference := cmp.Diff(tc.want, got)
 			t.Errorf("(-want, +got):\n%s", difference)
 		}
+	}
+}
+
+func testReadNotExistingWorkflowFromDb(t *testing.T) {
+	id := workflow.WorkflowId{
+		PageLocation:      "not-existing",
+		StartElementClick: "not-existing",
+	}
+	_, err := c.GetWorkflowById(id)
+	if !errors.Is(err, ErrDocumentNotFound) {
+		t.Fatalf("LoadWorkflow should have failed with ErrDocumentNotFound, got: %+v", err)
 	}
 }
 
@@ -135,7 +136,7 @@ func testReadExistingHintsFromDb(t *testing.T) {
 		},
 	}
 	for _, tc := range testCases {
-		got, err := c.LoadHint(tc.id, tc.language)
+		got, err := c.GetHintByIdAndLanguage(tc.id, tc.language)
 		if err != nil {
 			t.Fatalf("LoadHintsByPage failed: %+v", err)
 
@@ -147,12 +148,23 @@ func testReadExistingHintsFromDb(t *testing.T) {
 	}
 }
 
+func testReadNotExistingHintsFromDb(t *testing.T) {
+	id := hint.HintId{
+		PageLocation:      "not-existing",
+		StartElementClick: "not-existing",
+	}
+	_, err := c.GetHintById(id)
+	if !errors.Is(err, ErrDocumentNotFound) {
+		t.Fatalf("LoadWorkflow should have failed with ErrDocumentNotFound, got: %+v", err)
+	}
+}
+
 func testStoreValidWorkflowIntoDb(t *testing.T) {
 	w, err := workflow.FromFile("../../tests/workflows/physician-overview-search-criteria.json")
 	if err != nil {
 		t.Fatalf("workflow.FromFile failed: %+v", err)
 	}
-	err = c.StoreWorkflow(w)
+	err = c.CreateWorkflow(w)
 	if err != nil {
 		t.Fatalf("StoreWorkflow failed: %+v", err)
 	}
@@ -164,89 +176,27 @@ func testStoreValidHintsIntoDb(t *testing.T) {
 	if err != nil {
 		t.Fatalf("FromFile failed: %+v", err)
 	}
-	err = c.StoreHints(h)
+	err = c.CreateHint(h)
 	if err != nil {
 		t.Fatalf("StoreHints failed: %+v", err)
 	}
-	c.DeleteHints(h.HintId)
+	c.DeleteHint(h.HintId)
 }
 
 func testStoreAlreadyExistingDocumentShouldError(t *testing.T) {
 	w, _ := workflow.FromFile("../../tests/workflows/physician-overview-search-criteria.json")
 	h, _ := hint.FromFile("../../tests/hints/physician-laboratory-hints.json")
 
-	c.StoreWorkflow(w)
-	c.StoreHints(h)
-	err := c.StoreWorkflow(w)
+	c.CreateWorkflow(w)
+	c.CreateHint(h)
+	err := c.CreateWorkflow(w)
 	if !errors.Is(err, ErrDocumentAlreadyExists) {
 		t.Fatalf("StoreWorkflow failed: %+v", err)
 	}
-	err = c.StoreHints(h)
+	err = c.CreateHint(h)
 	if !errors.Is(err, ErrDocumentAlreadyExists) {
 		t.Fatalf("StoreWorkflow failed: %+v", err)
 	}
 	c.DeleteWorkflow(w.WorkflowId)
-	c.DeleteHints(h.HintId)
-}
-
-func testUpdateExistingFieldInExistingWorkflow(t *testing.T) {
-	c.UpdateWorkflow(workflow.WorkflowId{PageLocation: workflowPageLocation, StartElementClick: workflowStartElement}, "name.en", "Workflow's new name")
-	c.UpdateWorkflow(workflow.WorkflowId{PageLocation: workflowPageLocation, StartElementClick: workflowStartElement}, "name.en", "Workflow's name")
-}
-
-func testUpdateExistingFieldInExistingHints(t *testing.T) {
-	c.UpdateHints(hint.HintId{PageLocation: hintPageLocation, StartElementClick: hintStartElement}, "description.en", "Hints new description")
-	c.UpdateHints(hint.HintId{PageLocation: hintPageLocation, StartElementClick: hintStartElement}, "description.en", "Hints description")
-}
-
-func testRetrieveAllWorkflowOfAnExistingPage(t *testing.T) {
-	en, _ := workflow.FromFile(expectedResPath("workflow", "en"))
-
-	testCases := []struct {
-		page     string
-		language string
-		want     []workflow.Workflow
-	}{
-		{
-			page:     workflowPageLocation,
-			language: "en",
-			want:     []workflow.Workflow{en},
-		},
-	}
-	for _, tc := range testCases {
-		got, err := c.LoadWorkflowsByPage(tc.page, tc.language)
-		if err != nil {
-			t.Fatalf("LoadWorkflow failed: %+v", err)
-		}
-		if !reflect.DeepEqual(got, tc.want) {
-			difference := cmp.Diff(tc.want, got)
-			t.Errorf("(-want, +got):\n%s", difference)
-		}
-	}
-}
-
-func testRetrieveAllHintsOfAnExistingPage(t *testing.T) {
-	en, _ := hint.FromFile(expectedResPath("hint", "en"))
-
-	testCases := []struct {
-		page     string
-		language string
-		want     []hint.Hint
-	}{
-		{
-			page:     hintPageLocation,
-			language: "en",
-			want:     []hint.Hint{en},
-		},
-	}
-	for _, tc := range testCases {
-		got, err := c.LoadHintsByPage(tc.page, tc.language)
-		if err != nil {
-			t.Fatalf("LoadHint failed: %+v", err)
-		}
-		if !reflect.DeepEqual(got, tc.want) {
-			difference := cmp.Diff(tc.want, got)
-			t.Errorf("(-want, +got):\n%s", difference)
-		}
-	}
+	c.DeleteHint(h.HintId)
 }

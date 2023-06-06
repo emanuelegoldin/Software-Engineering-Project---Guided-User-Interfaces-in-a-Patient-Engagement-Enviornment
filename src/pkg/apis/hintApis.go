@@ -4,14 +4,14 @@ import (
 	"encoding/json"
 	"io/ioutil"
 	"net/http"
-	db "src/internal/database"
+
 	Hint "src/pkg/hint"
 )
 
 // Return all hints available in the database
 // An error with an error message is returned in case something went wrong
 func getAllHints(w http.ResponseWriter, r *http.Request) {
-	hintList, err := db.DBClient.LoadHints()
+	hintList, err := Database.GetAllHints()
 	if err != nil {
 		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusBadRequest)
 	}
@@ -20,7 +20,7 @@ func getAllHints(w http.ResponseWriter, r *http.Request) {
 
 func getAllHintsInfo(w http.ResponseWriter, r *http.Request) {
 
-	hintList, err := db.DBClient.GetAllHintsInfo()
+	hintList, err := Database.GetAllHintsInfo()
 	if err != nil {
 		http.Error(w, "Error when retrieving all hints: "+err.Error(), http.StatusBadRequest)
 	}
@@ -41,7 +41,7 @@ func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 		StartElementClick: startElement,
 	}
 
-	hint, err := db.DBClient.LoadHint(hintID, language)
+	hint, err := Database.GetHintByIdAndLanguage(hintID, language)
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
@@ -59,7 +59,7 @@ func getHintById(w http.ResponseWriter, r *http.Request) {
 		StartElementClick: startElement,
 	}
 
-	hint, err := db.DBClient.LoadHintById(hintID)
+	hint, err := Database.GetHintById(hintID)
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
 	}
@@ -83,7 +83,7 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = db.DBClient.StoreHints(hint)
+	err = Database.CreateHint(hint)
 
 	if err != nil {
 		http.Error(w, "Could not store hint: "+err.Error(), http.StatusBadRequest)
@@ -91,44 +91,6 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 	}
 
 	SendResult(w, "Hint has been created successfully")
-}
-
-// Overwrite an already existing hint or create a new one if the hint does not exist already
-// An error with an error message is returned in case something went wrong
-func overwriteHint(w http.ResponseWriter, r *http.Request) {
-	body, err := ioutil.ReadAll(r.Body)
-	if err != nil {
-		http.Error(w, "Error reading request body", http.StatusBadRequest)
-		return
-	}
-
-	var payload map[string]interface{}
-	err = json.Unmarshal(body, &payload)
-	if err != nil {
-		http.Error(w, "Error decoding JSON payload: "+err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	url, errUrl := getValue(w, payload, "url")
-	key, errKey := getValue(w, payload, "key")
-	value, errValue := getValue(w, payload, "value")
-	startElement, errStartElement := getValue(w, payload, "startElement")
-	if (errUrl != nil) || (errStartElement != nil) || (errKey != nil) || (errValue != nil) {
-		return
-	}
-
-	hintID := Hint.HintId{
-		PageLocation:      url,
-		StartElementClick: startElement,
-	}
-	err = db.DBClient.UpdateHints(hintID, key, value)
-
-	if err != nil {
-		http.Error(w, "Could not overwrite hint: "+err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	SendResult(w, "Hint has been overwritten successfully")
 }
 
 // Delete the given hint
@@ -158,7 +120,7 @@ func deleteHint(w http.ResponseWriter, r *http.Request) {
 		StartElementClick: startElement,
 	}
 
-	err = db.DBClient.DeleteHints(hintID)
+	err = Database.DeleteHint(hintID)
 
 	if err != nil {
 		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
@@ -180,7 +142,7 @@ func replaceHint(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = db.DBClient.ReplaceHint(hint)
+	err = Database.ReplaceHint(hint)
 
 	if err != nil {
 		http.Error(w, "Could not store hint: "+err.Error(), http.StatusBadRequest)

@@ -7,15 +7,23 @@ import (
 )
 
 // Workflow is a struct that contains the information from a user generated custom workflow.
-type Workflow struct {
-	MongoID     string            `json:"_id" bson:"_id,omitempty"`
-	WorkflowId  WorkflowId        `json:"id" bson:"id,omitempty"`
-	Type        string            `json:"type" bson:"itemType,omitempty"`
-	Name        map[string]string `json:"name" bson:"name,omitempty"`
-	Description map[string]string `json:"description" bson:"description,omitempty"`
-	Steps       []Step            `json:"steps" bson:"steps,omitempty"`
-	Labels      structs.Labels    `json:"labels" bson:"labels,omitempty"`
-}
+type (
+	Workflow struct {
+		MongoID     string            `json:"_id" bson:"_id,omitempty"`
+		WorkflowId  WorkflowId        `json:"id" bson:"id,omitempty"`
+		Type        string            `json:"type" bson:"itemType,omitempty"`
+		Name        map[string]string `json:"name" bson:"name,omitempty"`
+		Description map[string]string `json:"description" bson:"description,omitempty"`
+		Steps       []Step            `json:"steps" bson:"steps,omitempty"`
+		Labels      structs.Labels    `json:"labels" bson:"labels,omitempty"`
+	}
+
+	WorkflowInfo struct {
+		Id          WorkflowId        `json:"id" bson:"id"`
+		Name        map[string]string `json:"name" bson:"name"`
+		Description map[string]string `json:"description" bson:"description"`
+	}
+)
 
 func (workflow Workflow) GenerateIntroJSCode(languageCode string) (string, error) {
 	introJSSteps, err := getIntroJSStepsFromWorkflow(&workflow, languageCode)

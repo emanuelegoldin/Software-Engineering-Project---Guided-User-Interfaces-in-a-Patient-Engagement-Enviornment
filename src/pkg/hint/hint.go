@@ -13,6 +13,11 @@ type (
 		Type        string            `json:"type" bson:"itemType"`
 		Description map[string]string `json:"description" bson:"description"`
 	}
+
+	HintInfo struct {
+		Id          HintId            `json:"id" bson:"id"`
+		Description map[string]string `json:"description" bson:"description"`
+	}
 )
 
 func FromFile(filePath string) (Hint, error) {
