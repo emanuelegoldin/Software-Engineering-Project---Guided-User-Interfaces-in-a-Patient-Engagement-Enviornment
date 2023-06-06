@@ -39,11 +39,11 @@ const (
 
 var (
 	connectionString string
-	//DBClient         Client
 
 	ErrDocumentAlreadyExists = fmt.Errorf("document already exists")
 	ErrDocumentNotFound      = fmt.Errorf("document not found")
 	ErrDocumentNotModified   = fmt.Errorf("unable to update document")
+	ErrLanguageNotFound      = fmt.Errorf("language not found")
 )
 
 func init() {
@@ -166,6 +166,9 @@ func (c *Client) GetWorkflowByIdAndLanguage(id workflow.WorkflowId, lang string)
 		c.Collections.Workflows,
 		matchId(id.PageLocation, id.StartElementClick),
 		options.FindOne().SetProjection(projectWorkflowLanguage(lang)))
+	if w.Steps != nil && len(w.Steps[0].Description) == 0 {
+		return w, ErrLanguageNotFound
+	}
 	return
 }
 
@@ -198,6 +201,9 @@ func (c *Client) GetHintByIdAndLanguage(id hint.HintId, lang string) (h hint.Hin
 		c.Collections.Hints,
 		matchId(id.PageLocation, id.StartElementClick),
 		options.FindOne().SetProjection(projectHintsLanguage(lang)))
+	if h.Description != nil && len(h.Description) == 0 {
+		return h, ErrLanguageNotFound
+	}
 	return
 }
 

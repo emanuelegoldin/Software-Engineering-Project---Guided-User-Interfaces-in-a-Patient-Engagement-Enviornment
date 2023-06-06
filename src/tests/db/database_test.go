@@ -56,6 +56,14 @@ var (
 	storedHintsInfo     = []hint.HintInfo{}
 )
 
+func cleanUpWorkflow(id workflow.WorkflowId) {
+	c.DeleteWorkflow(id)
+}
+
+func cleanUpHint(id hint.HintId) {
+	c.DeleteHint(id)
+}
+
 func init() {
 	c = NewClient()
 	for _, path := range pathsToValidWorkflow {
@@ -108,8 +116,19 @@ func TestSuiteDbInteractions(t *testing.T) {
 	t.Run("Update hint", testReplaceExistingHint)
 	t.Run("Update non-existing workflow should fail", testReplaceNonExistingWorkflowShouldError)
 	t.Run("Update non-existing hint should fail", testReplaceNonExistingHintShouldError)
+	t.Run("Get workflow by id and language with invalid language should fail", testGetWorkflowByIdAndInvalidLanguageShouldError)
+	t.Run("Get hint by id and language with invalid language should fail", testGetHintByIdAndInvalidLanguageShouldError)
 	t.Run("Delete workflows", testDeleteExistingWorkflowsFromDb)
 	t.Run("Delete hints", testDeleteExistingHintsFromDb)
+
+	t.Cleanup(func() {
+		for _, workflow := range storedWorkflows {
+			cleanUpWorkflow(workflow.WorkflowId)
+		}
+		for _, hint := range storedHints {
+			cleanUpHint(hint.HintId)
+		}
+	})
 
 	c.CloseConnection()
 }
@@ -390,6 +409,20 @@ func testReplaceExistingHint(t *testing.T) {
 	if !reflect.DeepEqual(hint, got) {
 		difference := cmp.Diff(hint, got)
 		t.Errorf("(-want, +got):\n%s", difference)
+	}
+}
+
+func testGetWorkflowByIdAndInvalidLanguageShouldError(t *testing.T) {
+	_, err := c.GetWorkflowByIdAndLanguage(storedWorkflows[0].WorkflowId, "not-existing")
+	if !errors.Is(err, ErrLanguageNotFound) {
+		t.Fatalf("GetWorkflowByIdAndLanguage should have failed with ErrLanguageNotFound, got: %+v", err)
+	}
+}
+
+func testGetHintByIdAndInvalidLanguageShouldError(t *testing.T) {
+	_, err := c.GetHintByIdAndLanguage(storedHints[0].HintId, "not-existing")
+	if !errors.Is(err, ErrLanguageNotFound) {
+		t.Fatalf("GetHintByIdAndLanguage should have failed with ErrLanguageNotFound, got: %+v", err)
 	}
 }
 
