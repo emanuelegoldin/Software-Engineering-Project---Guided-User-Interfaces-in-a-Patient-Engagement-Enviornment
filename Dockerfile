@@ -1,4 +1,4 @@
-FROM golang:1.20-alpine as build-satge
+FROM golang:1.20.3-alpine3.17@sha256:72eae4c801897511db78c94e94b4282ba5d8627637aa2126a593f12e0437add6 as build-satge
 
 WORKDIR /src
 
@@ -6,8 +6,10 @@ WORKDIR /src
 RUN addgroup -S go && adduser -S -u 10000 -G go go
 
 COPY src/go.mod ./
-RUN go mod download
-RUN go mod verify
+RUN <<EOF
+go mod download
+go mod verify
+EOF
 
 COPY ./src/go.sum ./
 COPY ./src/cmd ./cmd/
