@@ -26,6 +26,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
 
     const {
         workflow,
+        handleChange,
         handleNestedChange,
         handleNestedStepChange,
         handleStepChange,
@@ -117,7 +118,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             id={"workflow-name"}
                             data-testid={"Workflow Name"}
                             value={workflow.name || ''}
-                            onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}/>
+                            onChange={(e) => handleChange(e.target.value, 'name')}/>
                     </InputGroup>
 
                     <InputGroup className="mt-3">
@@ -128,7 +129,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             data-testid={"Workflow Description"}
                             value={workflow.description || ''}
                             rows={3}
-                            onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'description')}/>
+                            onChange={(e) => handleChange(e.target.value, 'description')}/>
                     </InputGroup>
                     <div className="mt-3">
                         <Row>

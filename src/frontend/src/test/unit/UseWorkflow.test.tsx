@@ -68,8 +68,8 @@ describe('useWorkflow', () => {
             throw new Error('result.current is undefined');
         }
 
-        act(() => result.current?.handleNestedChange?.('Test value name', 'en', 'name'));
-        act(() => result.current?.handleNestedChange?.('Test value description', 'en', 'description'));
+        act(() => result.current?.handleChange?.('Test value name', 'name'));
+        act(() => result.current?.handleChange?.('Test value description', 'description'));
 
         expect(result.current?.workflow.name).toEqual('Test value name');
         expect(result.current?.workflow.description).toEqual('Test value description');

@@ -27,7 +27,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
 
     const {
         hint,
-        setHint,
+        handleChange,
         handleNestedChange,
         handleNestedHintElementChange,
         handleHintElementChange,
@@ -83,22 +83,25 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                              selectedLanguage={selectedLanguage}
                                              handleAddLanguage={handleAddLanguage}/>
                 <form onSubmit={handleSubmit} className={"mt-3"}>
-                    <div className={"input-group mb-3 main-content"}>
-                        <span className="input-group-text" id="addon-wrapping">URL</span><input type="text"
-                                                                                                name="page-location"
-                                                                                                value={hint.id["page-location"]}
-                                                                                                onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
-                                                                                                className="form-control"
-                                                                                                placeholder={"Please enter the url of the page"}
-                                                                                                required/>
-                        <span className="input-group-text" id="addon-wrapping">Start Element Selector</span><input
-                        type="text" name="start-element-click"
-                        value={hint.id["start-element-click"]}
-                        onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
-                        className="form-control"
-                        placeholder={"Please enter the trigger element"}
-                        required/>
-                    </div>
+                    <InputGroup className={"mb-3"}>
+                        <InputGroup.Text id="addon-wrapping">URL</InputGroup.Text>
+                        <Form.Control
+                            type="text"
+                            name="page-location"
+                            value={hint.id["page-location"]}
+                            onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
+                            className="form-control"
+                            placeholder={"Please enter the url of the page"}
+                            required/>
+                        <InputGroup.Text id="addon-wrapping">Start Element Selector</InputGroup.Text>
+                        <Form.Control
+                            type="text" name="start-element-click"
+                            value={hint.id["start-element-click"]}
+                            onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
+                            className="form-control"
+                            placeholder={"Please enter the trigger element"}
+                            required/>
+                    </InputGroup>
                     <div className="mb-3">
                         <InputGroup className="mt-3">
                             <InputGroup.Text>Name</InputGroup.Text>
@@ -107,7 +110,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                 id={"hint-name"}
                                 data-testid={"Hint Name"}
                                 value={hint.name || ''}
-                                onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}/>
+                                onChange={(e) => handleChange(e.target.value, 'name')}/>
                         </InputGroup>
                         <InputGroup className="mt-3">
                             <InputGroup.Text>Description</InputGroup.Text>
@@ -118,7 +121,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                 data-testid={"Hint Description"}
                                 rows={3}
                                 value={hint.description || ''}
-                                onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'description')}/>
+                                onChange={(e) => handleChange(e.target.value, 'description')}/>
                         </InputGroup>
                     </div>
                     <div className="mb-3">

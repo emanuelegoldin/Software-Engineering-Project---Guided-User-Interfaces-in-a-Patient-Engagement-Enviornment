@@ -85,12 +85,20 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
     }
 
     // Handling changes for nested values
-    const handleNestedChange = (data: string, lang: string, field: 'name' | 'description' | 'id') => {
+    const handleNestedChange = (data: string, nestedField: 'page-location' | 'start-element-click', field: 'id') => {
+        setWorkflow({
+            ...workflow,
+            [field]: {...workflow[field], [nestedField]: data},
+        });
+    };
+
+    const handleChange = (data: string, field: 'name' | 'description') => {
         setWorkflow({
             ...workflow,
             [field]: data,
         });
-    };
+    }
+
 
     const handleNestedStepChange = (data: string, field: 'title' | 'description', lang: string, index: number) => {
         let steps = [...workflow.steps];
@@ -132,6 +140,7 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
 
     return {
         workflow,
+        handleChange,
         handleNestedChange,
         handleNestedStepChange,
         handleStepChange,
