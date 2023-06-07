@@ -18,7 +18,7 @@ const HintElementComponent: React.FC<HintElementProps> = ({
                                                               handleNestedHintElementChange
                                                           }) => (
     <div key={index}>
-        <h3>HintElement {index + 1}</h3>
+        <h3>Hint Element {index + 1}</h3>
         <div className="mb-3 input-group" key={`${index}-element-selector`}><span className={"input-group-text"}>Element Selector</span>
             <input type="text" className="form-control" id={`element-selector-${index}`}
                    value={hintElement["element-selector"]}

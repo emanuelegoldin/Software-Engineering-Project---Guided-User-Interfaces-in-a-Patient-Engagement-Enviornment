@@ -11,9 +11,8 @@ export type Hint = {
         "start-element-click": string;
     }
     type: string;
-    description: {
-        [key: string]: string;
-    };
+    name: string;
+    description: string;
 };
 export const useHint = (initialState: Hint | null, url: string, startElement: string) => {
     const [hint, setHint] = useState<Hint | null>(initialState);
@@ -40,13 +39,14 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
                             "start-element-click": '',
                         },
                         type: 'hints',
-                        description: {},
+                        name: '',
+                        description: '',
                         hints: []
                     })
                 }
             };
             if (hint === null) {
-                fetchData().then(() => setIsLoading(false));
+                fetchData().then(() => setIsLoading(false)).catch(err => setError(err.message));
             }
         }, [hint, url, startElement]
     );
@@ -61,17 +61,16 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
         }
         setSelectedLanguage(lang);
         setAvailableLanguages([...availableLanguages, lang]);
-        hint.description[lang] = '';
         hint.hints.forEach((hintElement: { title: { [x: string]: string; }; description: { [x: string]: string; }; }) => {
             hintElement.title[lang] = '';
             hintElement.description[lang] = '';
         });
     }
 
-    const handleNestedChange = (data: string, lang: string, field: 'description' | 'id') => {
+    const handleNestedChange = (data: string, lang: string, field: 'description' | 'id' | 'name') => {
         setHint({
             ...hint,
-            [field]: {...hint[field], [lang]: data},
+            [field]: data,
         });
     };
 

@@ -2,6 +2,7 @@ import React, {useState} from "react";
 import {Button, Container, Navbar} from "react-bootstrap";
 import PreviewModal from "./PreviewModal";
 import {DocumentType, PreviewElement} from "../structures/Entities";
+import "./preview-and-save.css"
 
 type PreviewAndSaveComponentProps = {
     previewElements: PreviewElement[];
@@ -18,7 +19,7 @@ const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previ
     }
 
     return (
-        <Navbar fixed={"bottom"} bg={"white"}>
+        <Navbar fixed={"bottom"} bg={"white"} id={"preview-and-save-navbar"}>
             <Container>
                 <Navbar.Brand href=""></Navbar.Brand>
                 <div className={"d-flex gap-2"}>

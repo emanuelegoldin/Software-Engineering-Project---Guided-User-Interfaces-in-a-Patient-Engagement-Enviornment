@@ -7,12 +7,10 @@ import Notiflix from 'notiflix';
 import {isFormValid} from "../../pages/Workflow/WorkflowValidator";
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import {useWorkflow} from "./Workflow";
-import {Button, ButtonGroup, Container, Form, InputGroup} from "react-bootstrap";
+import {Button, ButtonGroup, Col, Container, Form, InputGroup, Row} from "react-bootstrap";
 import StepComponent from "./StepComponent";
 import PreviewAndSaveComponent from "../PreviewAndSaveComponent";
 import {DocumentType} from '../../structures/Entities';
-import {CKEditor} from '@ckeditor/ckeditor5-react';
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import Accordion from "react-bootstrap/Accordion";
 
 interface WorkflowId {
@@ -90,16 +88,6 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                                              availableLanguages={availableLanguages}
                                              title={title}/>
                 <Form onSubmit={handleSubmit}>
-                    <InputGroup className="mt-3">
-                        <InputGroup.Text>Workflow Name</InputGroup.Text>
-                        <Form.Control
-                            type="text"
-                            id={"workflow-name"}
-                            data-testid={"Workflow Name"}
-                            value={workflow.name || ''}
-                            onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}/>
-                    </InputGroup>
-
                     <InputGroup className={"mt-3"}>
                         <InputGroup.Text>URL</InputGroup.Text>
                         <Form.Control
@@ -121,16 +109,41 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             required={true}
                         />
                     </InputGroup>
-                    <div className="mt-3">
-                        <Form.Label>Description:</Form.Label>
+
+                    <InputGroup className="mt-3">
+                        <InputGroup.Text>Name</InputGroup.Text>
                         <Form.Control
                             type="text"
+                            id={"workflow-name"}
+                            data-testid={"Workflow Name"}
+                            value={workflow.name || ''}
+                            onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'name')}/>
+                    </InputGroup>
+
+                    <InputGroup className="mt-3">
+                        <InputGroup.Text>Description</InputGroup.Text>
+                        <Form.Control
+                            as={"textarea"}
                             id={"workflow-description"}
                             data-testid={"Workflow Description"}
                             value={workflow.description || ''}
+                            rows={3}
                             onChange={(e) => handleNestedChange(e.target.value, selectedLanguage, 'description')}/>
-                    </div>
-                    <div className="mt-3"><h2>Steps</h2>
+                    </InputGroup>
+                    <div className="mt-3">
+                        <Row>
+                            <Col><h2>Steps</h2></Col>
+                            <Col>
+                                <ButtonGroup className={"float-end"}>
+                                    <Button className="btn-primary" id={"add-step-button"} onClick={handleAddStep}>Add
+                                        Step</Button>
+                                    <Button className="btn-danger"
+                                            id={"remove-step-button"}
+                                            onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
+                                    </Button>
+                                </ButtonGroup>
+                            </Col>
+                        </Row>
                         <Accordion>
                             {workflow.steps.map((step, index) => (
                                 <StepComponent key={`step-coermponent-${step.step}`} step={step} index={index}
@@ -140,14 +153,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             ))}
                         </Accordion>
 
-                        <ButtonGroup className={"mt-3"}>
-                            <Button className="btn-primary" id={"add-step-button"} onClick={handleAddStep}>Add
-                                Step</Button>
-                            <Button className="btn-danger"
-                                    id={"remove-step-button"}
-                                    onClick={() => handleRemoveStep(workflow.steps.length - 1)}>Remove Step
-                            </Button>
-                        </ButtonGroup>
+
                         <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage}
                                                  documentType={DocumentType.WORKFLOW}/>
                     </div>
