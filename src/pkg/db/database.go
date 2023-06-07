@@ -6,8 +6,8 @@ import (
 	"src/pkg/workflow"
 )
 
-// Document represents all the possible documents that can be retrieved from the database
-type Document interface {
+// ReturnedStructure represents all the possible documents that can be retrieved from the database
+type ReturnedStructure interface {
 	workflow.Workflow | hint.Hint | workflow.WorkflowInfo | hint.HintInfo
 }
 

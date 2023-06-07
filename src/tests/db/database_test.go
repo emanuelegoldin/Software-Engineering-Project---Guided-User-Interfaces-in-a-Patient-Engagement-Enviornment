@@ -51,10 +51,10 @@ var (
 
 	c db.DB
 
-	storedWorkflows     = []workflow.Workflow{}
-	storedHints         = []hint.Hint{}
-	storedWorkflowsInfo = []workflow.WorkflowInfo{}
-	storedHintsInfo     = []hint.HintInfo{}
+	validWorkflows     = []workflow.Workflow{}
+	validHints         = []hint.Hint{}
+	validWorkflowsInfo = []workflow.WorkflowInfo{}
+	validHintsInfo     = []hint.HintInfo{}
 )
 
 func cleanUpWorkflow(id structs.Id) {
@@ -65,36 +65,82 @@ func cleanUpHint(id structs.Id) {
 	c.DeleteHint(id)
 }
 
-func init() {
-	c = NewClient()
+func readWorkflowsFromFiles() {
 	for _, path := range pathsToValidWorkflow {
 		w, _ := workflow.FromFile(path)
-		storedWorkflows = append(storedWorkflows, w)
-		storedWorkflowsInfo = append(storedWorkflowsInfo, workflow.WorkflowInfo{Id: w.WorkflowId, Name: w.Name, Description: w.Description})
+		validWorkflows = append(validWorkflows, w)
+		validWorkflowsInfo = append(validWorkflowsInfo, workflow.WorkflowInfo{Id: w.WorkflowId, Name: w.Name, Description: w.Description})
 	}
-	sort.Slice(storedWorkflows, func(i, j int) bool {
-		return storedWorkflows[i].DBId < storedWorkflows[j].DBId
-	})
-	sort.Slice(storedWorkflowsInfo, func(i, j int) bool {
-		return storedWorkflowsInfo[i].Id.PageLocation < storedWorkflowsInfo[j].Id.PageLocation
-	})
+}
+
+func readHintsFromFiles() {
 	for _, path := range pathsToValidHint {
 		h, _ := hint.FromFile(path)
-		storedHints = append(storedHints, h)
-		storedHintsInfo = append(storedHintsInfo, hint.HintInfo{Id: h.HintId, Description: h.Description})
+		validHints = append(validHints, h)
+		validHintsInfo = append(validHintsInfo, hint.HintInfo{Id: h.HintId, Name: h.Name, Description: h.Description})
 	}
-	sort.Slice(storedHints, func(i, j int) bool {
-		return storedHints[i].DBId < storedHints[j].DBId
-	})
-	sort.Slice(storedHintsInfo, func(i, j int) bool {
-		return storedHintsInfo[i].Id.PageLocation < storedHintsInfo[j].Id.PageLocation
+}
+
+func sortDocuments[Doc db.ReturnedStructure](documents []Doc, less func(i, j int) bool) {
+	sort.SliceStable(documents, less)
+}
+
+func sortWorkflows(documents []workflow.Workflow) {
+	sortDocuments[workflow.Workflow](documents, func(i, j int) bool {
+		return documents[i].DBId < documents[j].DBId
 	})
 }
 
+func sortWorkflowsInfo(documents []workflow.WorkflowInfo) {
+	sortDocuments[workflow.WorkflowInfo](documents, func(i, j int) bool {
+		return documents[i].Id.PageLocation < documents[j].Id.PageLocation
+	})
+}
+
+func sortHints(documents []hint.Hint) {
+	sortDocuments[hint.Hint](documents, func(i, j int) bool {
+		return documents[i].DBId < documents[j].DBId
+	})
+}
+
+func sortHintsInfo(documents []hint.HintInfo) {
+	sortDocuments[hint.HintInfo](documents, func(i, j int) bool {
+		return documents[i].Id.PageLocation < documents[j].Id.PageLocation
+	})
+}
+
+func TestMain(m *testing.M) {
+	// Init
+	readWorkflowsFromFiles()
+	sortWorkflows(validWorkflows)
+	sortWorkflowsInfo(validWorkflowsInfo)
+	readHintsFromFiles()
+	sortHints(validHints)
+	sortHintsInfo(validHintsInfo)
+	// Connect to db
+	c = NewClient()
+	c.Connect()
+	m.Run()
+	c.CloseConnection()
+}
+
 func TestConnection(t *testing.T) {
-	if err := c.Connect(); err != nil {
+	client := NewClient()
+	defer client.CloseConnection()
+	if err := client.Connect(); err != nil {
 		t.Errorf("Connection failed: %v", err)
 	}
+}
+
+func TestCloseConnection(t *testing.T) {
+	client := NewClient()
+	client.Connect()
+	client.CloseConnection()
+	defer func() {
+		if r := recover(); r != nil {
+			t.Errorf("Closing connection failed: %v", r)
+		}
+	}()
 }
 
 func TestSuiteDbInteractions(t *testing.T) {
@@ -129,20 +175,19 @@ func TestSuiteDbInteractions(t *testing.T) {
 	t.Run("Delete hints", testDeleteExistingHintsFromDb)
 
 	t.Cleanup(func() {
-		for _, workflow := range storedWorkflows {
+		for _, workflow := range validWorkflows {
 			cleanUpWorkflow(workflow.WorkflowId)
 		}
-		for _, hint := range storedHints {
+		for _, hint := range validHints {
 			cleanUpHint(hint.HintId)
 		}
+		c.CloseConnection()
 	})
-
-	c.CloseConnection()
 }
 
 func testStoreValidWorkflowIntoDb(t *testing.T) {
 
-	for idx, workflow := range storedWorkflows {
+	for idx, workflow := range validWorkflows {
 		err := c.CreateWorkflow(workflow)
 		if err != nil {
 			t.Fatalf("Create workflow from file %s failed: %+v", pathsToValidWorkflow[idx], err)
@@ -152,7 +197,7 @@ func testStoreValidWorkflowIntoDb(t *testing.T) {
 }
 
 func testStoreValidHintsIntoDb(t *testing.T) {
-	for idx, hint := range storedHints {
+	for idx, hint := range validHints {
 		err := c.CreateHint(hint)
 		if err != nil {
 			t.Fatalf("Create hint from file %s failed: %+v", pathsToValidHint[idx], err)
@@ -260,14 +305,14 @@ func testGetNonExistingHintByIdFromDb(t *testing.T) {
 }
 
 func testStoreAlreadyExistingWorkflowShouldError(t *testing.T) {
-	err := c.CreateWorkflow(storedWorkflows[0])
+	err := c.CreateWorkflow(validWorkflows[0])
 	if !errors.Is(err, ErrDocumentAlreadyExists) {
 		t.Fatalf("StoreWorkflow failed: %+v", err)
 	}
 }
 
 func testStoreAlreadyExistingHintShouldError(t *testing.T) {
-	err := c.CreateHint(storedHints[0])
+	err := c.CreateHint(validHints[0])
 	if !errors.Is(err, ErrDocumentAlreadyExists) {
 		t.Fatalf("StoreWorkflow failed: %+v", err)
 	}
@@ -281,8 +326,8 @@ func testGetAllWorkflowsFromDb(t *testing.T) {
 	sort.Slice(got, func(i, j int) bool {
 		return got[i].DBId < got[j].DBId
 	})
-	if !reflect.DeepEqual(storedWorkflows, got) {
-		difference := cmp.Diff(storedWorkflows, got)
+	if !reflect.DeepEqual(validWorkflows, got) {
+		difference := cmp.Diff(validWorkflows, got)
 		t.Errorf("(-want, +got):\n%s", difference)
 	}
 }
@@ -295,8 +340,8 @@ func testGetAllHintsFromDb(t *testing.T) {
 	sort.Slice(got, func(i, j int) bool {
 		return got[i].DBId < got[j].DBId
 	})
-	if !reflect.DeepEqual(storedHints, got) {
-		difference := cmp.Diff(storedHints, got)
+	if !reflect.DeepEqual(validHints, got) {
+		difference := cmp.Diff(validHints, got)
 		t.Errorf("(-want, +got):\n%s", difference)
 	}
 }
@@ -309,8 +354,8 @@ func testGetAllStoredWorkflowsInfoFromDb(t *testing.T) {
 	sort.Slice(got, func(i, j int) bool {
 		return got[i].Id.PageLocation < got[j].Id.PageLocation
 	})
-	if !reflect.DeepEqual(storedWorkflowsInfo, got) {
-		difference := cmp.Diff(storedWorkflowsInfo, got)
+	if !reflect.DeepEqual(validWorkflowsInfo, got) {
+		difference := cmp.Diff(validWorkflowsInfo, got)
 		t.Errorf("(-want, +got):\n%s", difference)
 	}
 }
@@ -323,19 +368,19 @@ func testGetAllStoredHintsInfoFromDb(t *testing.T) {
 	sort.Slice(got, func(i, j int) bool {
 		return got[i].Id.PageLocation < got[j].Id.PageLocation
 	})
-	if !reflect.DeepEqual(storedHintsInfo, got) {
-		difference := cmp.Diff(storedHintsInfo, got)
+	if !reflect.DeepEqual(validHintsInfo, got) {
+		difference := cmp.Diff(validHintsInfo, got)
 		t.Errorf("(-want, +got):\n%s", difference)
 	}
 }
 
 func testGetExistingWorkflowById(t *testing.T) {
-	got, err := c.GetWorkflowById(storedWorkflows[0].WorkflowId)
+	got, err := c.GetWorkflowById(validWorkflows[0].WorkflowId)
 	if err != nil {
 		t.Fatalf("GetWorkflowById failed: %+v", err)
 	}
-	if !reflect.DeepEqual(storedWorkflows[0], got) {
-		difference := cmp.Diff(storedWorkflows[0], got)
+	if !reflect.DeepEqual(validWorkflows[0], got) {
+		difference := cmp.Diff(validWorkflows[0], got)
 		t.Errorf("(-want, +got):\n%s", difference)
 	}
 }
@@ -352,12 +397,12 @@ func testGetNonExistingWorkflowByIdAndLanguage(t *testing.T) {
 }
 
 func testGetExistingHintById(t *testing.T) {
-	got, err := c.GetHintById(storedHints[0].HintId)
+	got, err := c.GetHintById(validHints[0].HintId)
 	if err != nil {
 		t.Fatalf("GetHintById failed: %+v", err)
 	}
-	if !reflect.DeepEqual(storedHints[0], got) {
-		difference := cmp.Diff(storedHints[0], got)
+	if !reflect.DeepEqual(validHints[0], got) {
+		difference := cmp.Diff(validHints[0], got)
 		t.Errorf("(-want, +got):\n%s", difference)
 	}
 }
@@ -374,7 +419,7 @@ func testGetNonExistingHintByIdAndLanguage(t *testing.T) {
 }
 
 func testDeleteExistingWorkflowsFromDb(t *testing.T) {
-	for _, workflow := range storedWorkflows {
+	for _, workflow := range validWorkflows {
 		err := c.DeleteWorkflow(workflow.WorkflowId)
 		if err != nil {
 			t.Fatalf("DeleteWorkflow failed: %+v", err)
@@ -383,7 +428,7 @@ func testDeleteExistingWorkflowsFromDb(t *testing.T) {
 }
 
 func testReplaceExistingWorkflow(t *testing.T) {
-	workflow := storedWorkflows[0]
+	workflow := validWorkflows[0]
 	workflow.Name = "new name"
 	err := c.ReplaceWorkflow(workflow)
 	if err != nil {
@@ -397,7 +442,7 @@ func testReplaceExistingWorkflow(t *testing.T) {
 }
 
 func testReplaceNonExistingWorkflowShouldError(t *testing.T) {
-	workflow := storedWorkflows[0]
+	workflow := validWorkflows[0]
 	workflow.WorkflowId.PageLocation = "not-existing"
 	err := c.ReplaceWorkflow(workflow)
 	if !errors.Is(err, ErrDocumentNotFound) {
@@ -406,7 +451,7 @@ func testReplaceNonExistingWorkflowShouldError(t *testing.T) {
 }
 
 func testReplaceExistingHint(t *testing.T) {
-	hint := storedHints[0]
+	hint := validHints[0]
 	hint.Description = "new description"
 	err := c.ReplaceHint(hint)
 	if err != nil {
@@ -420,21 +465,21 @@ func testReplaceExistingHint(t *testing.T) {
 }
 
 func testGetWorkflowByIdAndInvalidLanguageShouldError(t *testing.T) {
-	_, err := c.GetWorkflowByIdAndLanguage(storedWorkflows[0].WorkflowId, "not-existing")
+	_, err := c.GetWorkflowByIdAndLanguage(validWorkflows[0].WorkflowId, "not-existing")
 	if !errors.Is(err, ErrLanguageNotFound) {
 		t.Fatalf("GetWorkflowByIdAndLanguage should have failed with ErrLanguageNotFound, got: %+v", err)
 	}
 }
 
 func testGetHintByIdAndInvalidLanguageShouldError(t *testing.T) {
-	_, err := c.GetHintByIdAndLanguage(storedHints[0].HintId, "not-existing")
+	_, err := c.GetHintByIdAndLanguage(validHints[0].HintId, "not-existing")
 	if !errors.Is(err, ErrLanguageNotFound) {
 		t.Fatalf("GetHintByIdAndLanguage should have failed with ErrLanguageNotFound, got: %+v", err)
 	}
 }
 
 func testReplaceNonExistingHintShouldError(t *testing.T) {
-	hint := storedHints[0]
+	hint := validHints[0]
 	hint.HintId.PageLocation = "not-existing"
 	err := c.ReplaceHint(hint)
 	if !errors.Is(err, ErrDocumentNotFound) {
@@ -443,7 +488,7 @@ func testReplaceNonExistingHintShouldError(t *testing.T) {
 }
 
 func testDeleteExistingHintsFromDb(t *testing.T) {
-	for _, hint := range storedHints {
+	for _, hint := range validHints {
 		err := c.DeleteHint(hint.HintId)
 		if err != nil {
 			t.Fatalf("DeleteHint failed: %+v", err)

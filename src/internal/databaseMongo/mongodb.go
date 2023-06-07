@@ -208,7 +208,7 @@ func (c *Client) GetHintByIdAndLanguage(id structs.Id, lang string) (h hint.Hint
 	return
 }
 
-func getSingleDocument[Doc database.Document](coll *mongo.Collection, filter bson.D, opt *options.FindOneOptions) (d Doc, err error) {
+func getSingleDocument[Doc database.ReturnedStructure](coll *mongo.Collection, filter bson.D, opt *options.FindOneOptions) (d Doc, err error) {
 	ctx, cancel := context.WithTimeout(context.Background(), QueryTimeout)
 	defer cancel()
 
@@ -224,7 +224,7 @@ func getSingleDocument[Doc database.Document](coll *mongo.Collection, filter bso
 	return
 }
 
-func getMultipleDocuments[Doc database.Document](coll *mongo.Collection, filter bson.D, opt *options.FindOptions) (docs []Doc, err error) {
+func getMultipleDocuments[Doc database.ReturnedStructure](coll *mongo.Collection, filter bson.D, opt *options.FindOptions) (docs []Doc, err error) {
 	ctx, cancel := context.WithTimeout(context.Background(), QueryTimeout)
 	defer cancel()
 

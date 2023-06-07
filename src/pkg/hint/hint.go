@@ -18,6 +18,7 @@ type (
 
 	HintInfo struct {
 		Id          structs.Id `json:"id" bson:"id"`
+		Name        string     `json:"name" bson:"name"`
 		Description string     `json:"description" bson:"description"`
 	}
 )
