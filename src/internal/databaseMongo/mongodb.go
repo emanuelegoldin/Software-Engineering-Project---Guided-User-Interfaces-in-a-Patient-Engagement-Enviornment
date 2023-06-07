@@ -81,7 +81,7 @@ func (c *Client) CloseConnection() {
 		return
 	}
 
-	err := c.MongoClient.Disconnect(context.TODO())
+	err := c.MongoClient.Disconnect(context.Background())
 	if err != nil {
 		log.Fatal(err)
 	}
