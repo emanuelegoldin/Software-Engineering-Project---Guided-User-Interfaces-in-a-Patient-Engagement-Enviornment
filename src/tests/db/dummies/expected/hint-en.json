@@ -4,9 +4,8 @@
       "page-location": "location",
       "start-element-click": "start-element"
     },
-    "description": {
-      "en": "Hints description"
-    },
+    "name": "Hints name",
+    "description": "Hints description",
     "type": "hints",
     "hints": [
       {

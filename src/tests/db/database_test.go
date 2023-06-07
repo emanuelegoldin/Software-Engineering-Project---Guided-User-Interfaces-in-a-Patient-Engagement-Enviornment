@@ -17,6 +17,7 @@ import (
 	. "src/internal/databaseMongo"
 	db "src/pkg/db"
 	"src/pkg/hint"
+	"src/pkg/structs"
 	"src/pkg/workflow"
 
 	"github.com/google/go-cmp/cmp"
@@ -56,11 +57,11 @@ var (
 	storedHintsInfo     = []hint.HintInfo{}
 )
 
-func cleanUpWorkflow(id workflow.WorkflowId) {
+func cleanUpWorkflow(id structs.Id) {
 	c.DeleteWorkflow(id)
 }
 
-func cleanUpHint(id hint.HintId) {
+func cleanUpHint(id structs.Id) {
 	c.DeleteHint(id)
 }
 
@@ -164,12 +165,12 @@ func testGetExistingWorkflowByIdAndLanguageFromDb(t *testing.T) {
 	it, _ := workflow.FromFile(expectedLanguageResultPath("workflow", "it"))
 
 	testCases := []struct {
-		id       workflow.WorkflowId
+		id       structs.Id
 		language string
 		want     workflow.Workflow
 	}{
 		{
-			id: workflow.WorkflowId{
+			id: structs.Id{
 				PageLocation:      workflowPageLocation,
 				StartElementClick: workflowStartElement,
 			},
@@ -177,7 +178,7 @@ func testGetExistingWorkflowByIdAndLanguageFromDb(t *testing.T) {
 			want:     en,
 		},
 		{
-			id: workflow.WorkflowId{
+			id: structs.Id{
 				PageLocation:      workflowPageLocation,
 				StartElementClick: workflowStartElement,
 			},
@@ -202,12 +203,12 @@ func testGetExistingHintByIdAndLanguageFromDb(t *testing.T) {
 	it, _ := hint.FromFile(expectedLanguageResultPath("hint", "it"))
 
 	testCases := []struct {
-		id       hint.HintId
+		id       structs.Id
 		language string
 		want     hint.Hint
 	}{
 		{
-			id: hint.HintId{
+			id: structs.Id{
 				PageLocation:      hintPageLocation,
 				StartElementClick: hintStartElement,
 			},
@@ -215,7 +216,7 @@ func testGetExistingHintByIdAndLanguageFromDb(t *testing.T) {
 			want:     en,
 		},
 		{
-			id: hint.HintId{
+			id: structs.Id{
 				PageLocation:      hintPageLocation,
 				StartElementClick: hintStartElement,
 			},
@@ -237,7 +238,7 @@ func testGetExistingHintByIdAndLanguageFromDb(t *testing.T) {
 }
 
 func testGetNonExistingWorkflowByIdFromDb(t *testing.T) {
-	id := workflow.WorkflowId{
+	id := structs.Id{
 		PageLocation:      "not-existing",
 		StartElementClick: "not-existing",
 	}
@@ -248,7 +249,7 @@ func testGetNonExistingWorkflowByIdFromDb(t *testing.T) {
 }
 
 func testGetNonExistingHintByIdFromDb(t *testing.T) {
-	id := hint.HintId{
+	id := structs.Id{
 		PageLocation:      "not-existing",
 		StartElementClick: "not-existing",
 	}
@@ -340,7 +341,7 @@ func testGetExistingWorkflowById(t *testing.T) {
 }
 
 func testGetNonExistingWorkflowByIdAndLanguage(t *testing.T) {
-	id := workflow.WorkflowId{
+	id := structs.Id{
 		PageLocation:      "not-existing",
 		StartElementClick: "not-existing",
 	}
@@ -362,7 +363,7 @@ func testGetExistingHintById(t *testing.T) {
 }
 
 func testGetNonExistingHintByIdAndLanguage(t *testing.T) {
-	id := hint.HintId{
+	id := structs.Id{
 		PageLocation:      "not-existing",
 		StartElementClick: "not-existing",
 	}
@@ -383,7 +384,7 @@ func testDeleteExistingWorkflowsFromDb(t *testing.T) {
 
 func testReplaceExistingWorkflow(t *testing.T) {
 	workflow := storedWorkflows[0]
-	workflow.Name["en"] = "new name"
+	workflow.Name = "new name"
 	err := c.ReplaceWorkflow(workflow)
 	if err != nil {
 		t.Fatalf("ReplaceWorkflow failed: %+v", err)
@@ -406,7 +407,7 @@ func testReplaceNonExistingWorkflowShouldError(t *testing.T) {
 
 func testReplaceExistingHint(t *testing.T) {
 	hint := storedHints[0]
-	hint.Description["en"] = "new description"
+	hint.Description = "new description"
 	err := c.ReplaceHint(hint)
 	if err != nil {
 		t.Fatalf("ReplaceHint failed: %+v", err)
