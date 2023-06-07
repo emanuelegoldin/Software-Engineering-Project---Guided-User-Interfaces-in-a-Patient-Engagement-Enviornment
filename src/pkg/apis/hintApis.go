@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	Hint "src/pkg/hint"
+	"src/pkg/structs"
 )
 
 // Return all hints available in the database
@@ -41,7 +42,7 @@ func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	hintID := Hint.HintId{
+	hintID := structs.Id{
 		PageLocation:      url,
 		StartElementClick: startElement,
 	}
@@ -64,7 +65,7 @@ func getHintById(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	hintID := Hint.HintId{
+	hintID := structs.Id{
 		PageLocation:      url,
 		StartElementClick: startElement,
 	}
@@ -125,7 +126,7 @@ func deleteHint(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	hintID := Hint.HintId{
+	hintID := structs.Id{
 		PageLocation:      url,
 		StartElementClick: startElement,
 	}

@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"io/ioutil"
 	"net/http"
+	"src/pkg/structs"
 	Workflow "src/pkg/workflow"
 )
 
@@ -35,7 +36,7 @@ func getWorkflowById(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	workflowID := Workflow.WorkflowId{
+	workflowID := structs.Id{
 		PageLocation:      url,
 		StartElementClick: startElement,
 	}
@@ -61,7 +62,7 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	workflowID := Workflow.WorkflowId{
+	workflowID := structs.Id{
 		PageLocation:      url,
 		StartElementClick: startElement,
 	}
@@ -145,7 +146,7 @@ func deleteWorkflow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	workflowID := Workflow.WorkflowId{
+	workflowID := structs.Id{
 		PageLocation:      url,
 		StartElementClick: startElement,
 	}

@@ -14,6 +14,7 @@ import (
 
 	database "src/pkg/db"
 	"src/pkg/hint"
+	"src/pkg/structs"
 	"src/pkg/workflow"
 )
 
@@ -127,11 +128,11 @@ func doesDocumentExists(coll *mongo.Collection, pageLocation, startElement strin
 	return true, nil
 }
 
-func (c *Client) doesWorkflowExist(id workflow.WorkflowId) (bool, error) {
+func (c *Client) doesWorkflowExist(id structs.Id) (bool, error) {
 	return doesDocumentExists(c.Collections.Workflows, id.PageLocation, id.StartElementClick)
 }
 
-func (c *Client) doHintsExist(id hint.HintId) (bool, error) {
+func (c *Client) doHintsExist(id structs.Id) (bool, error) {
 	return doesDocumentExists(c.Collections.Hints, id.PageLocation, id.StartElementClick)
 }
 
@@ -149,11 +150,11 @@ func (c *Client) GetAllWorkflowsInfo() (workflowsInfo []workflow.WorkflowInfo, e
 	workflowsInfo, err = getMultipleDocuments[workflow.WorkflowInfo](
 		c.Collections.Workflows,
 		bson.D{},
-		options.Find().SetProjection(projectWorkflowInfo()))
+		options.Find().SetProjection(projectDocumentInfo()))
 	return
 }
 
-func (c *Client) GetWorkflowById(id workflow.WorkflowId) (w workflow.Workflow, err error) {
+func (c *Client) GetWorkflowById(id structs.Id) (w workflow.Workflow, err error) {
 	w, err = getSingleDocument[workflow.Workflow](
 		c.Collections.Workflows,
 		matchId(id.PageLocation, id.StartElementClick),
@@ -161,7 +162,7 @@ func (c *Client) GetWorkflowById(id workflow.WorkflowId) (w workflow.Workflow, e
 	return
 }
 
-func (c *Client) GetWorkflowByIdAndLanguage(id workflow.WorkflowId, lang string) (w workflow.Workflow, err error) {
+func (c *Client) GetWorkflowByIdAndLanguage(id structs.Id, lang string) (w workflow.Workflow, err error) {
 	w, err = getSingleDocument[workflow.Workflow](
 		c.Collections.Workflows,
 		matchId(id.PageLocation, id.StartElementClick),
@@ -184,11 +185,11 @@ func (c *Client) GetAllHintsInfo() (hintsInfo []hint.HintInfo, err error) {
 	hintsInfo, err = getMultipleDocuments[hint.HintInfo](
 		c.Collections.Hints,
 		bson.D{},
-		options.Find().SetProjection(projectHintsInfo()))
+		options.Find().SetProjection(projectDocumentInfo()))
 	return
 }
 
-func (c *Client) GetHintById(id hint.HintId) (w hint.Hint, err error) {
+func (c *Client) GetHintById(id structs.Id) (w hint.Hint, err error) {
 	w, err = getSingleDocument[hint.Hint](
 		c.Collections.Hints,
 		matchId(id.PageLocation, id.StartElementClick),
@@ -196,12 +197,12 @@ func (c *Client) GetHintById(id hint.HintId) (w hint.Hint, err error) {
 	return
 }
 
-func (c *Client) GetHintByIdAndLanguage(id hint.HintId, lang string) (h hint.Hint, err error) {
+func (c *Client) GetHintByIdAndLanguage(id structs.Id, lang string) (h hint.Hint, err error) {
 	h, err = getSingleDocument[hint.Hint](
 		c.Collections.Hints,
 		matchId(id.PageLocation, id.StartElementClick),
 		options.FindOne().SetProjection(projectHintsLanguage(lang)))
-	if h.Description != nil && len(h.Description) == 0 {
+	if h.Hints != nil && len(h.Hints[0].Description) == 0 {
 		return h, ErrLanguageNotFound
 	}
 	return
@@ -283,12 +284,12 @@ func (c *Client) ReplaceHint(h hint.Hint) error {
 
 // Delete methods
 
-func (c *Client) DeleteWorkflow(id workflow.WorkflowId) error {
+func (c *Client) DeleteWorkflow(id structs.Id) error {
 	_, err := c.Collections.Workflows.DeleteOne(context.Background(), matchId(id.PageLocation, id.StartElementClick))
 	return err
 }
 
-func (c *Client) DeleteHint(id hint.HintId) error {
+func (c *Client) DeleteHint(id structs.Id) error {
 	_, err := c.Collections.Hints.DeleteOne(context.Background(), matchId(id.PageLocation, id.StartElementClick))
 	return err
 }

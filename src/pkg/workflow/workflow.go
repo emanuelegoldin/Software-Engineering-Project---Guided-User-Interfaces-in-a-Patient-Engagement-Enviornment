@@ -9,19 +9,19 @@ import (
 // Workflow is a struct that contains the information from a user generated custom workflow.
 type (
 	Workflow struct {
-		DBId        string            `json:"_id" bson:"_id,omitempty"`
-		WorkflowId  WorkflowId        `json:"id" bson:"id,omitempty"`
-		Type        string            `json:"type" bson:"itemType,omitempty"`
-		Name        map[string]string `json:"name" bson:"name,omitempty"`
-		Description map[string]string `json:"description" bson:"description,omitempty"`
-		Steps       []Step            `json:"steps" bson:"steps,omitempty"`
-		Labels      structs.Labels    `json:"labels" bson:"labels,omitempty"`
+		DBId        string         `json:"_id" bson:"_id,omitempty"`
+		WorkflowId  structs.Id     `json:"id" bson:"id,omitempty"`
+		Type        string         `json:"type" bson:"itemType,omitempty"`
+		Name        string         `json:"name" bson:"name,omitempty"`
+		Description string         `json:"description" bson:"description,omitempty"`
+		Steps       []Step         `json:"steps" bson:"steps,omitempty"`
+		Labels      structs.Labels `json:"labels" bson:"labels,omitempty"`
 	}
 
 	WorkflowInfo struct {
-		Id          WorkflowId        `json:"id" bson:"id"`
-		Name        map[string]string `json:"name" bson:"name"`
-		Description map[string]string `json:"description" bson:"description"`
+		Id          structs.Id `json:"id" bson:"id"`
+		Name        string     `json:"name" bson:"name"`
+		Description string     `json:"description" bson:"description"`
 	}
 )
 
@@ -78,11 +78,11 @@ func checkRequiredFieldsInJsonRoot(workflow Workflow) error {
 		return fmt.Errorf("malformed workflow: workflow is missing information in field 'id'")
 	}
 
-	if workflow.Name == nil || len(workflow.Name) == 0 {
+	if workflow.Name == "" {
 		return fmt.Errorf("malformed workflow: workflow is missing information in field 'name'")
 	}
 
-	if workflow.Description == nil || len(workflow.Description) == 0 {
+	if workflow.Description == "" {
 		return fmt.Errorf("malformed workflow: workflow is missing information in field 'description'")
 	}
 

@@ -2,6 +2,7 @@ package database
 
 import (
 	"src/pkg/hint"
+	"src/pkg/structs"
 	"src/pkg/workflow"
 )
 
@@ -21,16 +22,16 @@ type DB interface {
 	// Get methods
 	GetAllWorkflows() ([]workflow.Workflow, error)
 	GetAllWorkflowsInfo() ([]workflow.WorkflowInfo, error)
-	GetWorkflowById(workflow.WorkflowId) (workflow.Workflow, error)
-	GetWorkflowByIdAndLanguage(workflow.WorkflowId, string) (workflow.Workflow, error)
+	GetWorkflowById(structs.Id) (workflow.Workflow, error)
+	GetWorkflowByIdAndLanguage(structs.Id, string) (workflow.Workflow, error)
 	GetAllHints() ([]hint.Hint, error)
 	GetAllHintsInfo() ([]hint.HintInfo, error)
-	GetHintById(hint.HintId) (hint.Hint, error)
-	GetHintByIdAndLanguage(hint.HintId, string) (hint.Hint, error)
+	GetHintById(structs.Id) (hint.Hint, error)
+	GetHintByIdAndLanguage(structs.Id, string) (hint.Hint, error)
 	// Set methods
 	ReplaceWorkflow(workflow.Workflow) error
 	ReplaceHint(hint.Hint) error
 	// Delete methods
-	DeleteWorkflow(workflow.WorkflowId) error
-	DeleteHint(hint.HintId) error
+	DeleteWorkflow(structs.Id) error
+	DeleteHint(structs.Id) error
 }
