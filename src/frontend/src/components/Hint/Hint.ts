@@ -1,7 +1,7 @@
 import {HintElement, HintPosition} from "./HintElement";
 import React, {useEffect, useState} from "react";
 import axios from "axios";
-import { getHintByIdEndpoint } from "../../structures/Endpoints";
+import {getHintByIdEndpoint} from "../../structures/Endpoints";
 
 export type Hint = {
     hints: HintElement[];
@@ -10,9 +10,8 @@ export type Hint = {
         "start-element-click": string;
     }
     type: string;
-    description: {
-        [key: string]: string;
-    };
+    name: string;
+    description: string;
 };
 export const useHint = (initialState: Hint | null, url: string, startElement: string) => {
     const [hint, setHint] = useState<Hint | null>(initialState);
@@ -24,27 +23,28 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
     useEffect(() => {
             const fetchData = async () => {
                 setIsLoading(true);
-                if(startElement !== ''){
+                if (startElement !== '') {
                     axios.get<Hint>(getHintByIdEndpoint(url, startElement))
                         .then(response => {
                             setHint(response.data);
                         }).catch(err => {
                         setError(err.message)
                     });
-                }else {
+                } else {
                     setHint({
                         id: {
                             "page-location": '',
                             "start-element-click": '',
                         },
                         type: 'hints',
-                        description: {},
+                        name: '',
+                        description: '',
                         hints: []
                     })
                 }
             };
             if (hint === null) {
-                fetchData().then(() => setIsLoading(false));
+                fetchData().then(() => setIsLoading(false)).catch(err => setError(err.message));
             }
         }, [hint, url, startElement]
     );
@@ -59,19 +59,28 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
         }
         setSelectedLanguage(lang);
         setAvailableLanguages([...availableLanguages, lang]);
-        hint.description[lang] = '';
-        hint.hints.forEach((hintElement: { title: { [x: string]: string; }; description: { [x: string]: string; }; }) => {
+        hint.hints.forEach((hintElement: {
+            title: { [x: string]: string; };
+            description: { [x: string]: string; };
+        }) => {
             hintElement.title[lang] = '';
             hintElement.description[lang] = '';
         });
     }
 
-    const handleNestedChange = (data: string, lang: string, field: 'description' | 'id') => {
+    const handleNestedChange = (data: string, nestedField: 'page-location' | 'start-element-click', field: 'id') => {
         setHint({
             ...hint,
-            [field]: {...hint[field], [lang]: data},
+            [field]: {...hint[field], [nestedField]: data},
         });
     };
+
+    const handleChange = (data: string, field: 'name' | 'description') => {
+        setHint({
+            ...hint,
+            [field]: data,
+        });
+    }
 
     const handleNestedHintElementChange = (e: React.ChangeEvent<HTMLInputElement> | string, field: 'title' | 'description', lang: string, index: number) => {
         let hints = [...hint.hints];
@@ -96,7 +105,6 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
     }
 
 
-
     const handleAddHintElement = () => {
         setHint({
             ...hint,
@@ -118,6 +126,7 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
     return {
         hint,
         setHint,
+        handleChange,
         handleNestedChange,
         handleNestedHintElementChange,
         handleHintElementChange,

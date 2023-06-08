@@ -5,14 +5,8 @@
     "start-element-click": "guidanceStart"
   },
   "type": "workflow-guidance",
-  "name": {
-    "en": "Workflow's name",
-    "it": "Nome della guida"
-  },
-  "description": {
-    "en": "Description of workflow",
-    "it": "Descrizione della guida"
-  },
+  "name": "Workflow's name",
+  "description": "Description of workflow",
   "labels": {
     "next": ">",
     "prev": "<",

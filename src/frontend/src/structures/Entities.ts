@@ -18,12 +18,8 @@ export type DocumentId = {
 
 export type DocumentInfo = {
     id: DocumentId;
-    name:{
-        [key: string]: string;
-    };
-    description: {
-        [key: string]: string;
-    };
+    name: string;
+    description: string;
 }
 
 export type PreviewElement = Step | HintElement;

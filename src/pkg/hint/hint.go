@@ -2,16 +2,24 @@ package hint
 
 import (
 	"fmt"
+	"src/pkg/structs"
 	load "src/pkg/utils"
 )
 
 type (
 	Hint struct {
-		MongoId     string            `json:"_id,omitempty" bson:"_id,omitempty"`
-		Hints       []HintElement     `json:"hints" bson:"hints"`
-		HintId      HintId            `json:"id" bson:"id"`
-		Type        string            `json:"type" bson:"itemType"`
-		Description map[string]string `json:"description" bson:"description"`
+		DBId        string        `json:"_id,omitempty" bson:"_id,omitempty"`
+		HintId      structs.Id    `json:"id" bson:"id"`
+		Name        string        `json:"name" bson:"name"`
+		Description string        `json:"description" bson:"description"`
+		Hints       []HintElement `json:"hints" bson:"hints"`
+		Type        string        `json:"type" bson:"itemType"`
+	}
+
+	HintInfo struct {
+		Id          structs.Id `json:"id" bson:"id"`
+		Name        string     `json:"name" bson:"name"`
+		Description string     `json:"description" bson:"description"`
 	}
 
 	HintUpdateContent struct {
@@ -41,8 +49,11 @@ func (h Hint) CheckRequiredFields() error {
 	if h.Type == "" {
 		missingFields = append(missingFields, "itemType")
 	}
-	if len(h.Description) == 0 {
-		missingFields = append(missingFields, "description (at least one language)")
+	if h.Name == "" {
+		missingFields = append(missingFields, "name for the hints is missing")
+	}
+	if h.Description == "" {
+		missingFields = append(missingFields, "description for the hints is missing")
 	}
 	checkHintElements(h.Hints, &missingFields)
 	if len(missingFields) > 0 {

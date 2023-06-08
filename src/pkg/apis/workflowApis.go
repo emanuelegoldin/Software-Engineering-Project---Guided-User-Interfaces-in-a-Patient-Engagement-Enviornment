@@ -4,25 +4,25 @@ import (
 	"encoding/json"
 	"io/ioutil"
 	"net/http"
-	db "src/internal/database"
+	"src/pkg/structs"
 	Workflow "src/pkg/workflow"
 )
 
 // Return all workflows available in the database
 // An error with an error message is returned in case something went wrong
 func getAllWorkflows(w http.ResponseWriter, r *http.Request) {
-	workflowList, err := db.DBClient.LoadAllWorkflows()
+	workflowList, err := Database.GetAllWorkflows()
 	if err != nil {
-		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusFailedDependency)
 	}
 	SendResult(w, workflowList)
 }
 
 func getAllWorkflowsInfo(w http.ResponseWriter, r *http.Request) {
 
-	workflowList, err := db.DBClient.GetAllWorkflowsInfo()
+	workflowList, err := Database.GetAllWorkflowsInfo()
 	if err != nil {
-		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error when retrieving all workflows: "+err.Error(), http.StatusFailedDependency)
 	}
 	SendResult(w, workflowList)
 }
@@ -31,15 +31,19 @@ func getWorkflowById(w http.ResponseWriter, r *http.Request) {
 	queryparams := r.URL.Query()
 	url := queryparams.Get("url")
 	startElement := queryparams.Get("startElement")
+	if url == "" || startElement == "" {
+		http.Error(w, "Error when retrieving workflow: url or startElement not set", http.StatusBadRequest)
+		return
+	}
 
-	workflowID := Workflow.WorkflowId{
+	workflowID := structs.Id{
 		PageLocation:      url,
 		StartElementClick: startElement,
 	}
 
-	workflow, err := db.DBClient.LoadWorkflow(workflowID)
+	workflow, err := Database.GetWorkflowById(workflowID)
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, workflow)
@@ -53,15 +57,19 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 	url := queryparams.Get("url")
 	startElement := queryparams.Get("startElement")
 	language := queryparams.Get("language")
+	if url == "" || startElement == "" || language == "" {
+		http.Error(w, "Error when retrieving workflow: url, startElement or language not set", http.StatusBadRequest)
+		return
+	}
 
-	workflowID := Workflow.WorkflowId{
+	workflowID := structs.Id{
 		PageLocation:      url,
 		StartElementClick: startElement,
 	}
 
-	workflow, err := db.DBClient.LoadWorkflowByIdAndLanguage(workflowID, language)
+	workflow, err := Database.GetWorkflowByIdAndLanguage(workflowID, language)
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, workflow)
@@ -71,12 +79,6 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 // An error with an error message is returned in case something went wrong
 func createWorkflow(w http.ResponseWriter, r *http.Request) {
 	body, err := ioutil.ReadAll(r.Body)
-	w.Header().Set("Access-Control-Allow-Origin", "*")
-
-	header := w.Header()
-	header.Add("Access-Control-Allow-Methods", "DELETE, POST, GET, OPTIONS")
-	header.Add("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With")
-	w.WriteHeader(http.StatusOK)
 	if err != nil {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
 		return
@@ -89,10 +91,10 @@ func createWorkflow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = db.DBClient.StoreWorkflow(workflow)
+	err = Database.CreateWorkflow(workflow)
 
 	if err != nil {
-		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusFailedDependency)
 		return
 	}
 
@@ -112,52 +114,14 @@ func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = db.DBClient.ReplaceWorkflow(workflow)
+	err = Database.ReplaceWorkflow(workflow)
 
 	if err != nil {
-		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusFailedDependency)
 		return
 	}
 
 	SendResult(w, "Workflow has been created successfully")
-}
-
-// Overwrite an already existing workflow or create a new one if the workflow does not exist already
-// An error with an error message is returned in case something went wrong
-func overwriteWorkflow(w http.ResponseWriter, r *http.Request) {
-	body, err := ioutil.ReadAll(r.Body)
-	if err != nil {
-		http.Error(w, "Error reading request body", http.StatusBadRequest)
-		return
-	}
-
-	var payload map[string]interface{}
-	err = json.Unmarshal(body, &payload)
-	if err != nil {
-		http.Error(w, "Error decoding JSON payload: "+err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	url, errUrl := getValue(w, payload, "url")
-	key, errKey := getValue(w, payload, "key")
-	value, errValue := getValue(w, payload, "value")
-	startElement, errStartElement := getValue(w, payload, "startElement")
-	if (errUrl != nil) || (errStartElement != nil) || (errKey != nil) || (errValue != nil) {
-		return
-	}
-
-	workflowID := Workflow.WorkflowId{
-		PageLocation:      url,
-		StartElementClick: startElement,
-	}
-	err = db.DBClient.UpdateWorkflow(workflowID, key, value)
-
-	if err != nil {
-		http.Error(w, "Could not overwrite workflow: "+err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	SendResult(w, "Workflow has been overwritten successfully")
 }
 
 // Delete the given workflow
@@ -182,15 +146,15 @@ func deleteWorkflow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	workflowID := Workflow.WorkflowId{
+	workflowID := structs.Id{
 		PageLocation:      url,
 		StartElementClick: startElement,
 	}
 
-	err = db.DBClient.DeleteWorkflow(workflowID)
+	err = Database.DeleteWorkflow(workflowID)
 
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, "Workflow has been deleted successfully")

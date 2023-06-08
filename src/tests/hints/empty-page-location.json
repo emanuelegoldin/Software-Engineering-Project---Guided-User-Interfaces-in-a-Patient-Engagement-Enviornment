@@ -2,7 +2,9 @@
     "id": {
         "page-location": "",
         "start-element-click": "on-load"
-      },
+      }, 
+    "name": "Health Record Hints",
+    "description": "Hints for the health record",
     "hints": [
         {
             "element-selector": "#test1",

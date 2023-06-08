@@ -68,8 +68,14 @@ workflow_options = {
                 itemType: {
                     enum: ["workflow-guidance"]
                 },
-                name: multilanguage_map_items,
-                description: multilanguage_map_items,
+                name: {
+                    bsonType: "string",
+                    description: "name of the workflow"
+                },
+                description: { 
+                    bsonType: "string",
+                    description: "description of the workflow"
+                },
                 labels:{
                     bsonType: "object",
                     properties: {
@@ -134,6 +140,7 @@ hints_options = {
             required: [
                 "itemType",
                 "id",
+                "name",
                 "description",
                 "hints"
             ],
@@ -142,7 +149,14 @@ hints_options = {
                 itemType: {
                     enum: ["hints"]
                 },
-                description: multilanguage_map_items,
+                name: {
+                    bsonType: "string",
+                    description: "name of the hints"
+                },
+                description: {
+                    bsonType: "string",
+                    description: "description of the hints"
+                },
                 hints: {
                     bsonType: "array",
                     items: {

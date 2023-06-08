@@ -34,10 +34,11 @@ services:
     build:
       context: ./src/frontend
       dockerfile: Dockerfile
+    #      https://stackoverflow.com/a/58923844
     ports:
       - 80:80
     environment:
       - API_BASE_URL=${API_BASE_URL}
-      
+
 volumes:
   mongodb-data:

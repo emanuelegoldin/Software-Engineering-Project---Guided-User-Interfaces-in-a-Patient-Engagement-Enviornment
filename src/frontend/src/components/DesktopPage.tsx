@@ -10,31 +10,44 @@ const DesktopPage: React.FC<HintsAndWorkflowsInfo> = ({workflows, hints}) => {
 
     return (
         <>
-            <Container className='text-center'>
+            <Container className={"mt-3"}>
                 <Row className={"gx-5"}>
                     <Col>
                         <Row>
-                            <h2>Workflows</h2>
+                            <Col>
+                                <h2>Workflows</h2>
+                            </Col>
+                            <Col>
+                                <div className='float-end'>
+                                    <CreateEntityButton redirectTo='/createWorkflow'/>
+                                </div>
+                            </Col>
+                        </Row>
+                        <Row>
                             <GetAllContent
                                 documentsInfo={workflows}
                                 editPage='/editWorkflow'
                                 deleteEndpoint={deleteWorkflowEndpoint}/>
                         </Row>
-                        <div className='d-flex justify-content-end'>
-                            <CreateEntityButton redirectTo='/createWorkflow'/>
-                        </div>
                     </Col>
                     <Col>
                         <Row>
-                            <h2>Hints</h2>
+                            <Col>
+                                <h2>Hints</h2>
+                            </Col>
+                            <Col>
+                                <div className='float-end'>
+                                    <CreateEntityButton redirectTo='/createHint'/>
+                                </div>
+                            </Col>
+                        </Row>
+                        <Row>
                             <GetAllContent
                                 documentsInfo={hints}
                                 editPage='/editHint'
                                 deleteEndpoint={deleteHintEndpoint}/>
                         </Row>
-                        <div className='d-flex justify-content-end'>
-                            <CreateEntityButton redirectTo='/createHint'/>
-                        </div>
+
                     </Col>
                 </Row>
             </Container>

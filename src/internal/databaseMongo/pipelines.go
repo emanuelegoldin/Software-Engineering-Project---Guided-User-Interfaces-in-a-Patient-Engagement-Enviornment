@@ -1,4 +1,4 @@
-package database
+package databaseMongo
 
 import (
 	"go.mongodb.org/mongo-driver/bson"
@@ -20,11 +20,11 @@ var (
 
 	projectWorkflowLanguage func(string) bson.D = func(lang string) bson.D {
 		return bson.D{
-			{Key: "name." + lang, Value: 1},
+			{Key: "name", Value: 1},
 			{Key: "labels", Value: 1},
 			{Key: "id", Value: 1},
 			{Key: "itemType", Value: 1},
-			{Key: "description." + lang, Value: 1},
+			{Key: "description", Value: 1},
 			{Key: "steps.title." + lang, Value: 1},
 			{Key: "steps.description." + lang, Value: 1},
 			{Key: "steps.onChange", Value: 1},
@@ -34,7 +34,7 @@ var (
 		}
 	}
 
-	projectWorkflowInfo func() bson.D = func() bson.D {
+	projectDocumentInfo func() bson.D = func() bson.D {
 		return bson.D{
 			{Key: "name", Value: 1},
 			{Key: "id", Value: 1},
@@ -46,18 +46,12 @@ var (
 		return bson.D{
 			{Key: "id", Value: 1},
 			{Key: "itemType", Value: 1},
-			{Key: "description." + lang, Value: 1},
+			{Key: "name", Value: 1},
+			{Key: "description", Value: 1},
 			{Key: "hints.elementSelector", Value: 1},
 			{Key: "hints.title." + lang, Value: 1},
 			{Key: "hints.description." + lang, Value: 1},
 			{Key: "hints.position", Value: 1},
-		}
-	}
-
-	projectHintsInfo func() bson.D = func() bson.D {
-		return bson.D{
-			{Key: "id", Value: 1},
-			{Key: "description", Value: 1},
 		}
 	}
 
