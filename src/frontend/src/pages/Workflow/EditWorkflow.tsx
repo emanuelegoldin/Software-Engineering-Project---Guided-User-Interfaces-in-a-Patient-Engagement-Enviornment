@@ -1,8 +1,8 @@
 import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
-import { DocumentId, DocumentType } from '../../structures/Entities';
-import {useLocation, useNavigate} from 'react-router-dom';
+import { DocumentId } from '../../structures/Entities';
+import { useLocation } from 'react-router-dom';
 import "./workflow.css"
 import WorkflowForm from "../../components/Workflow/WorkflowForm";
 

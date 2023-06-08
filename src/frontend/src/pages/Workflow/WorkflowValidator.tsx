@@ -1,4 +1,4 @@
-import {hasInvalidDescription, isValidUrl, mapHasInvalidValue} from "../FormValidatorHelper";
+import {hasInvalidDescription, isValidUrl} from "../FormValidatorHelper";
 import Notiflix from "notiflix";
 import {Workflow} from "../../components/Workflow/Workflow";
 
