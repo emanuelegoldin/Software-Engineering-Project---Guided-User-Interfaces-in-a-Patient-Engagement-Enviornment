@@ -11,7 +11,7 @@ export function isFormValid(hint: Hint) {
         errorMsg += "The description can not be empty!<br>"
     }
     if (!isValidUrl(hint?.id["page-location"])) {
-        errorMsg += "The page location is not a valid url!<br>"
+        errorMsg += "The page location is not a valid url! Should be in form <code>/^(\\/\\w+){2,10}$/i</code><br>"
     }
     if (hint.hints.length === 0) {
         errorMsg += "Please add at least one hint! <br>"
