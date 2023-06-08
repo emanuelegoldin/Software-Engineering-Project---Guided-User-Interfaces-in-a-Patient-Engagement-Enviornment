@@ -13,24 +13,6 @@ multilanguage_map_items = {
     }
 }
 
-custom_id = {
-    bsonType: "object",
-    required: [
-        "pageLocation",
-        "startElement"
-    ],
-    properties: {
-        pageLocation: {
-            bsonType: "string",
-            description: "page the workflow is for"
-        },
-        startElement: {
-            bsonType: "string",
-            description: "start element for the workflow"
-        }
-    }
-}
-
 workflow_positions = [
     "top",
 	"left",
@@ -58,13 +40,11 @@ workflow_options = {
         $jsonSchema: {
             bsonType: "object",
             required: [
-                "id", 
                 "itemType",
                 "name", 
                 "steps"
             ],
             properties: {
-                id: custom_id,
                 itemType: {
                     enum: ["workflow-guidance"]
                 },
@@ -139,13 +119,11 @@ hints_options = {
             bsonType: "object",
             required: [
                 "itemType",
-                "id",
                 "name",
                 "description",
                 "hints"
             ],
             properties: {
-                id: custom_id,
                 itemType: {
                     enum: ["hints"]
                 },

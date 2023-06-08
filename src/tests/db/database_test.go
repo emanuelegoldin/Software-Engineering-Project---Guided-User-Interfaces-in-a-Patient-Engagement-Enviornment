@@ -87,7 +87,7 @@ func sortDocuments[Doc db.ReturnedStructure](documents []Doc, less func(i, j int
 
 func sortWorkflows(documents []workflow.Workflow) {
 	sortDocuments[workflow.Workflow](documents, func(i, j int) bool {
-		return documents[i].DBId < documents[j].DBId
+		return documents[i].WorkflowId.PageLocation < documents[j].WorkflowId.PageLocation
 	})
 }
 
@@ -99,7 +99,7 @@ func sortWorkflowsInfo(documents []workflow.WorkflowInfo) {
 
 func sortHints(documents []hint.Hint) {
 	sortDocuments[hint.Hint](documents, func(i, j int) bool {
-		return documents[i].DBId < documents[j].DBId
+		return documents[i].HintId.PageLocation < documents[j].HintId.PageLocation
 	})
 }
 
@@ -322,9 +322,7 @@ func testGetAllWorkflowsFromDb(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetAllWorkflows failed: %+v", err)
 	}
-	sort.Slice(got, func(i, j int) bool {
-		return got[i].DBId < got[j].DBId
-	})
+	sortWorkflows(got)
 	if !reflect.DeepEqual(validWorkflows, got) {
 		difference := cmp.Diff(validWorkflows, got)
 		t.Errorf("(-want, +got):\n%s", difference)
@@ -336,9 +334,7 @@ func testGetAllHintsFromDb(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetAllHints failed: %+v", err)
 	}
-	sort.Slice(got, func(i, j int) bool {
-		return got[i].DBId < got[j].DBId
-	})
+	sortHints(got)
 	if !reflect.DeepEqual(validHints, got) {
 		difference := cmp.Diff(validHints, got)
 		t.Errorf("(-want, +got):\n%s", difference)
@@ -350,9 +346,7 @@ func testGetAllStoredWorkflowsInfoFromDb(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetAllStoredWorkflowsInfo failed: %+v", err)
 	}
-	sort.Slice(got, func(i, j int) bool {
-		return got[i].Id.PageLocation < got[j].Id.PageLocation
-	})
+	sortWorkflowsInfo(got)
 	if !reflect.DeepEqual(validWorkflowsInfo, got) {
 		difference := cmp.Diff(validWorkflowsInfo, got)
 		t.Errorf("(-want, +got):\n%s", difference)
@@ -364,9 +358,7 @@ func testGetAllStoredHintsInfoFromDb(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetAllStoredHintsInfo failed: %+v", err)
 	}
-	sort.Slice(got, func(i, j int) bool {
-		return got[i].Id.PageLocation < got[j].Id.PageLocation
-	})
+	sortHintsInfo(got)
 	if !reflect.DeepEqual(validHintsInfo, got) {
 		difference := cmp.Diff(validHintsInfo, got)
 		t.Errorf("(-want, +got):\n%s", difference)
