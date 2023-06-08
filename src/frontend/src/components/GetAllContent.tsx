@@ -30,7 +30,7 @@ const GetAllContent: React.FC<GetAllContentProps> = ({documentsInfo, editPage, d
                         <Card.Title>{documentInfo.id['page-location']}</Card.Title>
                         {showDetails && index === selectedElementIndex && (
                             <>
-                                <Card.Text>{documentInfo.description['en']}</Card.Text>
+                                <Card.Text>{documentInfo.description}</Card.Text>
                                 <ButtonGroup className={"pb-3"}>
                                     <EditButton redirectTo={editPage} documentId={documentInfo.id}/>
                                     <DeleteButton
