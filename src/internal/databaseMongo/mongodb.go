@@ -12,6 +12,7 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 
+	. "src/internal/databaseMongo/collections"
 	database "src/pkg/db"
 	"src/pkg/hint"
 	"src/pkg/structs"
@@ -26,6 +27,10 @@ type (
 			Workflows *mongo.Collection
 			Hints     *mongo.Collection
 		}
+	}
+
+	Document interface {
+		GetId() structs.Id
 	}
 )
 
@@ -92,32 +97,28 @@ func (c *Client) CloseConnection() {
 // Create methods
 
 func (c *Client) CreateWorkflow(w workflow.Workflow) error {
-	exists, err := c.doesWorkflowExist(w.WorkflowId)
-	if err != nil {
-		return fmt.Errorf("error checking if document exists: %w", err)
-	}
-	if exists {
-		return ErrDocumentAlreadyExists
-	}
-	_, err = c.Collections.Workflows.InsertOne(context.Background(), w)
-	return err
+	return createSingleDocument(c.Collections.Workflows, WorkflowToDBRepresentation(w))
 }
 
 func (c *Client) CreateHint(h hint.Hint) (err error) {
-	exists, err := c.doHintsExist(h.HintId)
+	return createSingleDocument(c.Collections.Hints, HintToDBRepresentation(h))
+}
+
+func createSingleDocument[doc Document](coll *mongo.Collection, document doc) error {
+	exists, err := doesDocumentExists(coll, document.GetId())
 	if err != nil {
 		return fmt.Errorf("error checking if document exists: %w", err)
 	}
 	if exists {
 		return ErrDocumentAlreadyExists
 	}
-	_, err = c.Collections.Hints.InsertOne(context.Background(), h)
-	return
+	_, err = coll.InsertOne(context.Background(), document)
+	return err
 }
 
-func doesDocumentExists(coll *mongo.Collection, pageLocation, startElement string) (bool, error) {
+func doesDocumentExists(coll *mongo.Collection, id structs.Id) (bool, error) {
 	var res bson.M
-	err := coll.FindOne(context.Background(), matchId(pageLocation, startElement)).Decode(&res)
+	err := coll.FindOne(context.Background(), matchId(id.PageLocation, id.StartElementClick)).Decode(&res)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return false, nil
@@ -128,87 +129,111 @@ func doesDocumentExists(coll *mongo.Collection, pageLocation, startElement strin
 	return true, nil
 }
 
-func (c *Client) doesWorkflowExist(id structs.Id) (bool, error) {
-	return doesDocumentExists(c.Collections.Workflows, id.PageLocation, id.StartElementClick)
-}
-
-func (c *Client) doHintsExist(id structs.Id) (bool, error) {
-	return doesDocumentExists(c.Collections.Hints, id.PageLocation, id.StartElementClick)
-}
-
 // Get methods
 
 func (c *Client) GetAllWorkflows() (w []workflow.Workflow, err error) {
-	w, err = getMultipleDocuments[workflow.Workflow](
+	mongoWorkflows, err := getMultipleDocuments[MongoWorkflow](
 		c.Collections.Workflows,
 		bson.D{},
 		options.Find().SetSort(sortDocumentsByPageLocation()))
+	if err != nil {
+		return
+	}
+	w = WorkflowSliceFromDBRepresentation(mongoWorkflows)
 	return
 }
 
 func (c *Client) GetAllWorkflowsInfo() (workflowsInfo []workflow.WorkflowInfo, err error) {
-	workflowsInfo, err = getMultipleDocuments[workflow.WorkflowInfo](
+	mongoWorkflowsInfo, err := getMultipleDocuments[MongoWorkflowInfo](
 		c.Collections.Workflows,
 		bson.D{},
 		options.Find().SetProjection(projectDocumentInfo()))
+	if err != nil {
+		return
+	}
+	workflowsInfo = WorkflowInfoSliceFromDBRepresentation(mongoWorkflowsInfo)
 	return
 }
 
 func (c *Client) GetWorkflowById(id structs.Id) (w workflow.Workflow, err error) {
-	w, err = getSingleDocument[workflow.Workflow](
+	mongoWorkflow, err := getSingleDocument[MongoWorkflow](
 		c.Collections.Workflows,
 		matchId(id.PageLocation, id.StartElementClick),
 		options.FindOne())
+	if err != nil {
+		return
+	}
+	w = WorkflowFromDBRepresentation(mongoWorkflow)
 	return
 }
 
 func (c *Client) GetWorkflowByIdAndLanguage(id structs.Id, lang string) (w workflow.Workflow, err error) {
-	w, err = getSingleDocument[workflow.Workflow](
+	mongoWorkflow, err := getSingleDocument[MongoWorkflow](
 		c.Collections.Workflows,
 		matchId(id.PageLocation, id.StartElementClick),
 		options.FindOne().SetProjection(projectWorkflowLanguage(lang)))
-	if w.Steps != nil && len(w.Steps[0].Description) == 0 {
+	if mongoWorkflow.Steps != nil && len(mongoWorkflow.Steps[0].Description) == 0 {
 		return w, ErrLanguageNotFound
 	}
+	if err != nil {
+		return
+	}
+	w = WorkflowFromDBRepresentation(mongoWorkflow)
 	return
 }
 
 func (c *Client) GetAllHints() (hints []hint.Hint, err error) {
-	hints, err = getMultipleDocuments[hint.Hint](
+	mongoHints, err := getMultipleDocuments[MongoHint](
 		c.Collections.Hints,
 		bson.D{},
 		options.Find().SetSort(sortDocumentsByPageLocation()))
+	if err != nil {
+		return
+	}
+	hints = HintSliceFromDBRepresentation(mongoHints)
 	return
 }
 
 func (c *Client) GetAllHintsInfo() (hintsInfo []hint.HintInfo, err error) {
-	hintsInfo, err = getMultipleDocuments[hint.HintInfo](
+	mongoHintsInfo, err := getMultipleDocuments[MongoHintInfo](
 		c.Collections.Hints,
 		bson.D{},
 		options.Find().SetProjection(projectDocumentInfo()))
+	if err != nil {
+		return
+	}
+	hintsInfo = HintInfoSliceFromDBRepresentation(mongoHintsInfo)
 	return
 }
 
-func (c *Client) GetHintById(id structs.Id) (w hint.Hint, err error) {
-	w, err = getSingleDocument[hint.Hint](
+func (c *Client) GetHintById(id structs.Id) (h hint.Hint, err error) {
+	mongoHint, err := getSingleDocument[MongoHint](
 		c.Collections.Hints,
 		matchId(id.PageLocation, id.StartElementClick),
 		options.FindOne())
+	if err != nil {
+		return
+	}
+	h = HintFromDBRepresentation(mongoHint)
 	return
 }
 
 func (c *Client) GetHintByIdAndLanguage(id structs.Id, lang string) (h hint.Hint, err error) {
-	h, err = getSingleDocument[hint.Hint](
+	mongoHint, err := getSingleDocument[MongoHint](
 		c.Collections.Hints,
 		matchId(id.PageLocation, id.StartElementClick),
 		options.FindOne().SetProjection(projectHintsLanguage(lang)))
-	if h.Hints != nil && len(h.Hints[0].Description) == 0 {
+	if mongoHint.Hints != nil && len(mongoHint.Hints[0].Description) == 0 {
 		return h, ErrLanguageNotFound
 	}
+	if err != nil {
+		return
+	}
+	h = HintFromDBRepresentation(mongoHint)
 	return
 }
 
-func getSingleDocument[Doc database.ReturnedStructure](coll *mongo.Collection, filter bson.D, opt *options.FindOneOptions) (d Doc, err error) {
+func getSingleDocument[Doc Document](coll *mongo.Collection, filter bson.D, opt *options.FindOneOptions) (d Doc, err error) {
 	ctx, cancel := context.WithTimeout(context.Background(), QueryTimeout)
 	defer cancel()
 
@@ -224,7 +249,7 @@ func getSingleDocument[Doc database.ReturnedStructure](coll *mongo.Collection, f
 	return
 }
 
-func getMultipleDocuments[Doc database.ReturnedStructure](coll *mongo.Collection, filter bson.D, opt *options.FindOptions) (docs []Doc, err error) {
+func getMultipleDocuments[Doc Document](coll *mongo.Collection, filter bson.D, opt *options.FindOptions) (docs []Doc, err error) {
 	ctx, cancel := context.WithTimeout(context.Background(), QueryTimeout)
 	defer cancel()
 
@@ -255,7 +280,10 @@ func getMultipleDocuments[Doc database.ReturnedStructure](coll *mongo.Collection
 
 // Set methods
 func (c *Client) ReplaceWorkflow(w workflow.Workflow) error {
-	res, err := c.Collections.Workflows.ReplaceOne(context.Background(), matchId(w.WorkflowId.PageLocation, w.WorkflowId.StartElementClick), w)
+	res, err := c.Collections.Workflows.ReplaceOne(
+		context.Background(),
+		matchId(w.WorkflowId.PageLocation, w.WorkflowId.StartElementClick),
+		DropWorkflowId(w))
 	if err != nil {
 		return err
 	}
@@ -269,7 +297,10 @@ func (c *Client) ReplaceWorkflow(w workflow.Workflow) error {
 }
 
 func (c *Client) ReplaceHint(h hint.Hint) error {
-	res, err := c.Collections.Hints.ReplaceOne(context.Background(), matchId(h.HintId.PageLocation, h.HintId.StartElementClick), h)
+	res, err := c.Collections.Hints.ReplaceOne(
+		context.Background(),
+		matchId(h.HintId.PageLocation, h.HintId.StartElementClick),
+		DropHintId(h))
 	if err != nil {
 		return err
 	}
