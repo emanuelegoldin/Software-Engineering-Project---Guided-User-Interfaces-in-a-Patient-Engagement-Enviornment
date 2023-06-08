@@ -9,19 +9,18 @@ import (
 // Workflow is a struct that contains the information from a user generated custom workflow.
 type (
 	Workflow struct {
-		DBId        string         `json:"_id" bson:"_id,omitempty"`
-		WorkflowId  structs.Id     `json:"id" bson:"id,omitempty"`
-		Type        string         `json:"type" bson:"itemType,omitempty"`
-		Name        string         `json:"name" bson:"name,omitempty"`
-		Description string         `json:"description" bson:"description,omitempty"`
-		Steps       []Step         `json:"steps" bson:"steps,omitempty"`
-		Labels      structs.Labels `json:"labels" bson:"labels,omitempty"`
+		WorkflowId  structs.Id     `json:"id"`
+		Type        string         `json:"type"`
+		Name        string         `json:"name"`
+		Description string         `json:"description"`
+		Steps       []Step         `json:"steps"`
+		Labels      structs.Labels `json:"labels"`
 	}
 
 	WorkflowInfo struct {
-		Id          structs.Id `json:"id" bson:"id"`
-		Name        string     `json:"name" bson:"name"`
-		Description string     `json:"description" bson:"description"`
+		Id          structs.Id `json:"id"`
+		Name        string     `json:"name"`
+		Description string     `json:"description"`
 	}
 )
 
@@ -128,15 +127,4 @@ func checkWorkflowSteps(workflow Workflow) error {
 
 func (w Workflow) ErrParsing(err error) error {
 	return fmt.Errorf("error parsing workflow: %w", err)
-}
-
-func (w Workflow) DropDBId() WorkflowUpdateContent {
-	return WorkflowUpdateContent{
-		WorkflowId:  w.WorkflowId,
-		Type:        w.Type,
-		Name:        w.Name,
-		Description: w.Description,
-		Steps:       w.Steps,
-		Labels:      w.Labels,
-	}
 }
