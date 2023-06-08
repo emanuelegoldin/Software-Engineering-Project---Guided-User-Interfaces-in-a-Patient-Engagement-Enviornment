@@ -5,8 +5,7 @@ import { DocumentId } from '../../structures/Entities';
 import { useLocation } from 'react-router-dom';
 import "./workflow.css"
 import WorkflowForm from "../../components/Workflow/WorkflowForm";
-
-// TODO: Move the Form to a separate component
+import {Helmet} from "react-helmet";
 
 const EditWorkflow: React.FC = () => {
     const location = useLocation();
@@ -24,6 +23,9 @@ const EditWorkflow: React.FC = () => {
 
     return (
         <>
+            <Helmet>
+                <title>Guidance Generation | Edit Workflow</title>
+            </Helmet>
             <WorkflowForm startElement={id["start-element-click"]} url={id["page-location"]}
                           onSubmitEndpoint={replaceWorkflowEndpoint} title={'Edit Workflow'}/>
         </>

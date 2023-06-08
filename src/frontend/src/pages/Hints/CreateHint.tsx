@@ -1,12 +1,16 @@
 import HintForm from '../../components/Hint/HintForm';
 import {createHintEndpoint} from "../../structures/Endpoints";
+import {Helmet} from "react-helmet";
 
 function CreateHint() {
 
     return (
-        <div>
+        <>
+            <Helmet>
+                <title>Guidance Generation | Create Hint</title>
+            </Helmet>
             <HintForm startElement={""} url={""} onSubmitEndpoint={createHintEndpoint} title={"Create Hint"}/>
-        </div>
+        </>
     );
 }
 
