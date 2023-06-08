@@ -1,0 +1,26 @@
+# Use an official Node.js runtime as a parent image
+FROM node:latest
+
+# Download and install Chromedriver
+# Remove existing downloads and binaries so we can start from scratch.
+RUN rm -f ~/selenium-server-standalone-*.jar
+RUN rm -f ~/chromedriver_linux64.zip
+RUN rm -f /usr/local/bin/chromedriver
+RUN rm -f /usr/local/bin/selenium-server-standalone.jar
+
+# Install Chrome.
+RUN curl -sS -o - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add
+RUN echo "deb http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list
+RUN apt-get -y update
+RUN apt-get -y install google-chrome-stable
+
+# Set up Chromedriver environment variables
+RUN CHROME_DRIVER_VERSION=$(curl -sS chromedriver.storage.googleapis.com/LATEST_RELEASE) \
+   && wget -N http://chromedriver.storage.googleapis.com/$CHROME_DRIVER_VERSION/chromedriver_linux64.zip -P ~/
+# Install ChromeDriver.
+
+RUN unzip ~/chromedriver_linux64.zip -d ~/
+RUN rm -f ~/chromedriver_linux64.zip
+RUN mv -f ~/chromedriver /usr/local/bin/chromedriver
+RUN chown root:root /usr/local/bin/chromedriver
+RUN chmod 0755 /usr/local/bin/chromedriver

@@ -5,6 +5,7 @@
     "page-location": "/group/patient-portal/health-record",
     "start-element-click": "on-load"
   },
+  "name": "Health Record Hints",
   "description": "Hints for the health record",
   "hints": [
     {
@@ -41,7 +42,7 @@
         "en": "Documents can be printed when opened.",
         "it": "I documenti possono essere stampati quando sono aperti."
       },
-      "position": "bottom-middle (IDK if this is valid)"
+      "position": "bottom-middle"
     },
     {
       "element-selector": "div.ehs-encounter-documents-container:nth-child(1) > div:nth-child(1) > div:nth-child(1) > button:nth-child(4)",
@@ -53,7 +54,7 @@
         "en": "Additional functionality includes downloading the document, sharing it with practioners, and more.",
         "it": "Le funzionalità aggiuntive includono il download del documento, la condivisione con i professionisti sanitari e altro."
       },
-      "position": "bottom-middle (IDK if this is valid)"
+      "position": "bottom-middle"
     },
     {
       "element-selector": ".trigger-container",

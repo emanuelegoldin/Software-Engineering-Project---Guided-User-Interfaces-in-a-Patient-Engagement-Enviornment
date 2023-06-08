@@ -4,12 +4,8 @@
     "start-element-click": "on-load"
   },
   "type": "workflow-guidance",
-  "name": {
-    "en": "Healthcare Providers"
-  },
-  "description": {
-    "en": "Guide users through the search for healthcare providers"
-  },
+  "name": "Healthcare Providers",
+  "description": "Guide users through the search for healthcare providers",
   "labels": {
     "next": ">",
     "prev": "<",

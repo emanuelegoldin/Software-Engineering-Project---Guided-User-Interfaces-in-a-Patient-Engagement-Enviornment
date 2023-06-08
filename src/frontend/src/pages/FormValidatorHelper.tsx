@@ -19,15 +19,9 @@ export function hasInvalidDescription(items: HintElement[] | Step[] | undefined)
     }
     return false;
 }
-
-// TODO: what is a valid page location? the whole url (as defined below) or just the directory?
 export 	const isValidUrl = (urlString: string | undefined)=> {
     if(urlString === undefined) return false;
-    const urlPattern = new RegExp('^(https?:\\/\\/)?' + // validate protocol
-        '((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)+[a-z]{2,}|' + // validate domain name
-        '((\\d{1,3}\\.){3}\\d{1,3}))' + // validate OR ip (v4) address
-        '(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*' + // validate port and path
-        '(\\?[;&a-z\\d%_.~+=-]*)?' + // validate query string
-        '(\\#[-a-z\\d_]*)?$', 'i'); // validate fragment locator
+    // regex allows for 2-10 path segments (/test/whatever)
+    const urlPattern = /^(\/\w+){2,10}$/i; // validate fragment locator
     return urlPattern.test(urlString);
 }

@@ -22,6 +22,8 @@ const StepComponent: React.FC<StepProps> = ({
                                                 language
                                             }) => {
 
+
+
     return (
         <Accordion.Item className={"step-item"} eventKey={`${index}`} key={`step-item-${index}`}
                         data-testid={'step-item'}

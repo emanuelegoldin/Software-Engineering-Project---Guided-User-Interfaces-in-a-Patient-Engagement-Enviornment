@@ -1,6 +1,7 @@
 import React from "react";
 import {Button, Container, Form, Navbar} from "react-bootstrap";
 import "../pages/Workflow/workflow.css";
+import "./language-navigation.css"
 
 
 type CreateAndEditorNavigationProps = {
@@ -24,7 +25,7 @@ const LanguageNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
 
 
     return (
-        <Navbar sticky="top" bg={"white"} className={"mb-2"}>
+        <Navbar sticky="top" bg={"white"} className={"mb-2"} id={"language-navigation-navbar"}>
             <Container fluid>
                 <Navbar.Brand href="">{title}</Navbar.Brand>
                 <div className={"d-flex gap-2"}>

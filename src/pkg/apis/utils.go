@@ -4,7 +4,16 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	db "src/pkg/db"
 )
+
+var (
+	Database db.DB
+)
+
+func RegisterDatabase(database db.DB) {
+	Database = database
+}
 
 func SendResult(w http.ResponseWriter, payload interface{}) {
 	// Convert the workflows to a JSON string
