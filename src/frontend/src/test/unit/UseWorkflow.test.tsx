@@ -22,7 +22,7 @@ describe('useWorkflow', () => {
     };
 
     it('handles empty startElement', async () => {
-        const {result} = renderHook(() => useWorkflow(null, 'http://test.com', ''));
+        const {result} = renderHook(() => useWorkflow(null, '/test/test', ''));
         await waitFor(() => expect(result.current.workflow).toEqual(workflowInitialState));
     });
 
@@ -35,15 +35,15 @@ describe('useWorkflow', () => {
         };
         mockedAxios.get.mockResolvedValueOnce({data: workflowData}) ;
 
-        const {result} = renderHook(() => useWorkflow(null, 'www.test.com/test', 'start-element'));
+        const {result} = renderHook(() => useWorkflow(null, '/test/test', 'start-element'));
 
         await waitFor(() => expect(result.current.workflow).toEqual(workflowData));
-        expect(mockedAxios.get).toBeCalledWith('http://localhost:8080/getWorkflowById?url=www.test.com/test&startElement=start-element');
+        expect(mockedAxios.get).toBeCalledWith('http://localhost:8080/getWorkflowById?url=%2Ftest%2Ftest&startElement=start-element');
         expect(result.current.workflow).toEqual(workflowData);
     });
 
     it('handles add language', async () => {
-        const {result} = renderHook(() => useWorkflow(workflowInitialState, 'http://test.com', 'start-element'));
+        const {result} = renderHook(() => useWorkflow(workflowInitialState, '/test/test', 'start-element'));
 
         if (!result.current || !result.current.handleAddLanguage || !result) {
             throw new Error('result.current is undefined');
@@ -62,7 +62,7 @@ describe('useWorkflow', () => {
     // continue from the previous tests
 
     it('handles nested change', () => {
-        const {result} = renderHook(() => useWorkflow(workflowInitialState, 'http://test.com', 'start-element'));
+        const {result} = renderHook(() => useWorkflow(workflowInitialState, '/test/test', 'start-element'));
 
         if (!result.current || !result.current.handleAddLanguage || !result) {
             throw new Error('result.current is undefined');
@@ -76,7 +76,7 @@ describe('useWorkflow', () => {
     });
 
     it('handles nested step change', () => {
-        const {result} = renderHook(() => useWorkflow(workflowInitialState, 'http://test.com', 'start-element'));
+        const {result} = renderHook(() => useWorkflow(workflowInitialState, '/test/test', 'start-element'));
 
         if (!result.current || !result.current.handleAddLanguage || !result) {
             throw new Error('result.current is undefined');
@@ -91,7 +91,7 @@ describe('useWorkflow', () => {
 
 
     it('handles nested step change should fail if there are no steps', () => {
-        const {result} = renderHook(() => useWorkflow(workflowInitialState, 'http://test.com', 'start-element'));
+        const {result} = renderHook(() => useWorkflow(workflowInitialState, '/test/test', 'start-element'));
 
         if (!result.current || !result.current.handleAddLanguage || !result) {
             throw new Error('result.current is undefined');
@@ -110,7 +110,7 @@ describe('useWorkflow', () => {
     });
 
     it('handles step change', () => {
-        const {result} = renderHook(() => useWorkflow(workflowInitialState, 'http://test.com', 'start-element'));
+        const {result} = renderHook(() => useWorkflow(workflowInitialState, '/test/test', 'start-element'));
 
         if (!result.current || !result.current.handleAddLanguage || !result) {
             throw new Error('result.current is undefined');
@@ -126,7 +126,7 @@ describe('useWorkflow', () => {
     });
 
     it('handles add step', () => {
-        const {result} = renderHook(() => useWorkflow(workflowInitialState, 'http://test.com', 'start-element'));
+        const {result} = renderHook(() => useWorkflow(workflowInitialState, '/test/test', 'start-element'));
 
         if (!result.current || !result.current.handleAddLanguage || !result) {
             throw new Error('result.current is undefined');
@@ -153,7 +153,7 @@ describe('useWorkflow', () => {
                 position: '',
                 step: 1,
             }]
-        }, 'http://test.com', 'start-element'));
+        }, '/test/test', 'start-element'));
 
         if (!result.current || !result.current.handleAddLanguage || !result) {
             throw new Error('result.current is undefined');
