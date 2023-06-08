@@ -54,10 +54,6 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
         if (!isFormValid(hint)) {
             return
         }
-
-        if (hint._id !== undefined) {
-            hint._id = undefined;
-        }
         axios.post(onSubmitEndpoint, hint)
             .then(response => {
                 if (response.status === 200) {
