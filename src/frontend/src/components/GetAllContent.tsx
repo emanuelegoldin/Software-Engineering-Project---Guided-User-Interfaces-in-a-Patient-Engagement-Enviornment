@@ -26,19 +26,26 @@ const GetAllContent: React.FC<GetAllContentProps> = ({documentsInfo, editPage, d
         <>
             {documentsInfo && documentsInfo.length > 0 && documentsInfo.map((documentInfo, index) => {
                 return (
-                    <Card className={"gy-2"} key={index} onClick={() => expand(index)}>
-                        <Card.Title>{documentInfo.id['page-location']}</Card.Title>
-                        {showDetails && index === selectedElementIndex && (
-                            <>
-                                <Card.Text>{documentInfo.description}</Card.Text>
-                                <ButtonGroup className={"pb-3"}>
-                                    <EditButton redirectTo={editPage} documentId={documentInfo.id}/>
-                                    <DeleteButton
-                                        setId={() => setCurrentDocumentId(documentInfo.id)}
-                                        setShowConfirmModal={() => setShowConfirmDeletionModal(true)}/>
-                                </ButtonGroup>
-                            </>
-                        )}
+                    <Card className={"gy-2"}
+                          key={`card-${documentInfo.id["start-element-click"]}=${documentInfo.id["page-location"]}`}
+                          onClick={() => expand(index)}>
+                        <Card.Body>
+                            <Card.Title>{documentInfo.name}</Card.Title>
+                            <Card.Subtitle>at {documentInfo.id['page-location']}</Card.Subtitle>
+                            {showDetails && index === selectedElementIndex && (
+                                <>
+                                    <Card.Text>
+                                        {documentInfo.description}
+                                    </Card.Text>
+                                    <ButtonGroup className={"float-end"}>
+                                        <EditButton redirectTo={editPage} documentId={documentInfo.id}/>
+                                        <DeleteButton
+                                            setId={() => setCurrentDocumentId(documentInfo.id)}
+                                            setShowConfirmModal={() => setShowConfirmDeletionModal(true)}/>
+                                    </ButtonGroup>
+                                </>
+                            )}
+                        </Card.Body>
                     </Card>
                 )
             })}
@@ -48,8 +55,10 @@ const GetAllContent: React.FC<GetAllContentProps> = ({documentsInfo, editPage, d
                 </Card>
             )}
             {!documentsInfo && (
-                <Card>
-                    <Card.Title>Loading...</Card.Title>
+                <Card className={"gy-2"}>
+                    <Card.Body>
+                        <Card.Title>Loading...</Card.Title>
+                    </Card.Body>
                 </Card>
             )}
             <ConfirmDeletionModal
