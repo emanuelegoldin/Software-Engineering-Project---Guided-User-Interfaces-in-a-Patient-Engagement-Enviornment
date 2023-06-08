@@ -23,7 +23,7 @@ const StarterPage: React.FC = () => {
 
     useEffect(() => {
         getWorkflowsAndHints();
-    }, [workflows, hints]);
+    }, []);
 
     const getWorkflowsAndHints = async () => {
         const endpoints = [getAllWorkflowsInfoEndpoint, getAllHintsInfoEndpoint]
