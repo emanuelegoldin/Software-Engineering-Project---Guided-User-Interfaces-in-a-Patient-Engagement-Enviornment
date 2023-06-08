@@ -20,6 +20,10 @@ func init() {
 }
 
 func main() {
+	err := apis.Database.Connect()
+	if err != nil {
+		log.Fatalf("Unable to connect to the database: %v", err)
+	}
 	defer apis.Database.CloseConnection()
 	log.Fatal(http.ListenAndServe(":8080", mux))
 }
