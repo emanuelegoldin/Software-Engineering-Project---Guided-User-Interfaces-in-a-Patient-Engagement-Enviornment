@@ -4,14 +4,8 @@
     "start-element-click": "on-load"
   },
   "type": "workflow-guidance",
-  "name": {
-    "en": "Overview Search Criteria",
-    "it": "Panoramica Criteri di Ricerca"
-  },
-  "description": {
-    "en": "Guide users through the search criteria for the Overview page",
-    "it": "Guida gli utenti attraverso i criteri di ricerca per la pagina Panoramica"
-  },
+  "name":  "Overview Search Criteria",
+  "description": "Guide users through the search criteria for the Overview page",
   "labels": {
     "next": ">",
     "prev": "<",

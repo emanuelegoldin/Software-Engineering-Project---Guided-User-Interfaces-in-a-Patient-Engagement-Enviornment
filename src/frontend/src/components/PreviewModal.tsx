@@ -38,20 +38,17 @@ const PreviewModal: React.FC<PreviewProps> = ({show, onHide, documentType, eleme
                         <Button onClick={startPreview}>Start</Button>
                     </div>
                 </Modal.Header>
-                <Modal.Body key={`preview-modal-body-${documentType}-${language}-${show}`}>
+                <Modal.Body>
                     {elements && elements.length > 0 && (
                         elements.map((element: PreviewElement, index) => {
                             return (
-                                <>
-                                    <div key={index} id={previewDummyId + '-' + index}>
-                                        <Card>
-                                            <Card.Title>{element['element-selector']}</Card.Title>
-                                            <Card.Body>
-                                                This would be the element on your page
-                                            </Card.Body>
-                                        </Card>
-                                    </div>
-                                </>
+                                <Card id={previewDummyId + '-' + index}
+                                      key={`previewElement-${element['element-selector']}`}>
+                                    <Card.Body>
+                                        <Card.Title>{element['element-selector']}</Card.Title>
+                                        This would be the element on your page
+                                    </Card.Body>
+                                </Card>
                             )
                         }))}
                     {documentType === DocumentType.WORKFLOW ? (
