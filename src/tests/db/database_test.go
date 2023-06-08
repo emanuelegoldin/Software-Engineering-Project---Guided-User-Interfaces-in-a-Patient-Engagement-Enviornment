@@ -181,7 +181,6 @@ func TestSuiteDbInteractions(t *testing.T) {
 		for _, hint := range validHints {
 			cleanUpHint(hint.HintId)
 		}
-		c.CloseConnection()
 	})
 }
 
