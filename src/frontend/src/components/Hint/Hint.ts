@@ -25,7 +25,7 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
             const fetchData = async () => {
                 setIsLoading(true);
                 if (startElement !== '') {
-                    axios.get<Hint>(getHintByIdEndpoint(url, startElement))
+                    axios.get<Hint>(getHintByIdEndpoint(encodeURIComponent(url), encodeURIComponent(startElement)))
                         .then(response => {
                             setHint(response.data);
                         }).catch(err => {
