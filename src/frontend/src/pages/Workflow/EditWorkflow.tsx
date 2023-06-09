@@ -1,32 +1,24 @@
 import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {replaceWorkflowEndpoint} from '../../structures/Endpoints';
-import { DocumentId } from '../../structures/Entities';
-import { useLocation } from 'react-router-dom';
+import {DocumentId} from '../../structures/Entities';
+import {Navigate, useLocation} from 'react-router-dom';
 import "./workflow.css"
 import WorkflowForm from "../../components/Workflow/WorkflowForm";
-
-// TODO: Move the Form to a separate component
 
 const EditWorkflow: React.FC = () => {
     const location = useLocation();
     let id: DocumentId;
 
-    // TODO: error handling
     if (location.state === null) {
-        id = {
-            "page-location": "test",
-            "start-element-click": "test"
-        }
-    } else {
-        id = location.state.documentId;
+        return (<Navigate to="/"/>);
     }
 
+    id = location.state.documentId;
+
     return (
-        <>
-            <WorkflowForm startElement={id["start-element-click"]} url={id["page-location"]}
-                          onSubmitEndpoint={replaceWorkflowEndpoint} title={'Edit Workflow'}/>
-        </>
+        <WorkflowForm startElement={id["start-element-click"]} url={id["page-location"]}
+                      onSubmitEndpoint={replaceWorkflowEndpoint} title={'Edit Workflow'}/>
     );
 };
 

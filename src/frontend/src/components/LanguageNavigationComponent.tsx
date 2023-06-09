@@ -1,7 +1,7 @@
 import React from "react";
 import {Button, Container, Form, Navbar} from "react-bootstrap";
 import "../pages/Workflow/workflow.css";
-import "./language-navigation.css"
+import "../css/language-navigation.css"
 
 
 type CreateAndEditorNavigationProps = {
@@ -37,6 +37,13 @@ const LanguageNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
                             className="me-2"
                             value={newLanguage}
                             onChange={(e) => setNewLanguage(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter") {
+                                    handleAddLanguage(newLanguage);
+                                    setNewLanguage("");
+                                    e.preventDefault();
+                                }
+                            }}
                         />
                         <Button id={"add-language-button"} variant="outline-success" onClick={() => {
                             handleAddLanguage(newLanguage);
@@ -45,7 +52,8 @@ const LanguageNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
                             Language</Button>
                     </Form>
                     <Form>
-                        <Form.Select id={"language-selection"} value={selectedLanguage} onChange={e => setSelectedLanguage(e.target.value)}>
+                        <Form.Select id={"language-selection"} value={selectedLanguage}
+                                     onChange={e => setSelectedLanguage(e.target.value)}>
                             {availableLanguages.map(lang => <option key={lang} value={lang}>{lang}</option>)}
                         </Form.Select>
                     </Form>

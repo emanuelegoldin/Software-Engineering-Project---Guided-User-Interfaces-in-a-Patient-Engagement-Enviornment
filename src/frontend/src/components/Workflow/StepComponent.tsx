@@ -8,7 +8,7 @@ import {Form, FormSelect, InputGroup} from "react-bootstrap";
 type StepProps = {
     step: Step;
     index: number;
-    handleStepChange: (data: string, key: keyof Step, index: number) => void;
+    handleStepChange: (data: string, key: 'on-change' | 'element-selector' | 'position' | 'step', index: number) => void;
     handleNestedStepChange: (e: string, field: 'title' | 'description', lang: string, index: number) => void;
     language: string;
 };
@@ -21,9 +21,6 @@ const StepComponent: React.FC<StepProps> = ({
                                                 handleNestedStepChange,
                                                 language
                                             }) => {
-
-
-
     return (
         <Accordion.Item className={"step-item"} eventKey={`${index}`} key={`step-item-${index}`}
                         data-testid={'step-item'}
@@ -76,7 +73,7 @@ const StepComponent: React.FC<StepProps> = ({
                 <InputGroup className="mt-3">
                     <InputGroup.Text>Step Number</InputGroup.Text>
                     <Form.Control type="number" disabled={true} id={`step-${index}`} value={step.step}
-                                    data-testid={`step-${index}`}
+                                  data-testid={`step-${index}`}
                                   onChange={e => handleStepChange(e.target.value, 'step', index)}/>
                 </InputGroup>
             </Accordion.Body>

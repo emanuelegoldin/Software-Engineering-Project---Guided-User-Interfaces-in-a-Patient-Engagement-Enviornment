@@ -1,12 +1,10 @@
 import React from 'react';
-import {fireEvent, render, screen, waitFor} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import EditWorkflow from "../../pages/Workflow/EditWorkflow";
-import {MemoryRouter} from "react-router-dom";
-import userEvent from "@testing-library/user-event";
+import {MemoryRouter, useLocation} from "react-router-dom";
 import {setupServer} from "msw/node";
 import {rest} from "msw";
-
 
 jest.mock('@ckeditor/ckeditor5-react');
 jest.mock('@ckeditor/ckeditor5-build-classic');
@@ -25,9 +23,9 @@ const server = setupServer(
 );
 
 jest.spyOn(global.console, 'warn').mockImplementationOnce((message) => {
-  if (!message.includes('to.shouldComponentUpdate')) {
-    global.console.warn(message);
-  }
+    if (!message.includes('to.shouldComponentUpdate')) {
+        global.console.warn(message);
+    }
 });
 
 const originalWarn = console.warn.bind(console.warn)
@@ -43,14 +41,24 @@ beforeAll(() => {
 afterEach(() => server.resetHandlers())
 // clean up once the tests are done
 afterAll(() => {
-    server.close();
-    console.warn = originalWarn;
+        server.close();
+        console.warn = originalWarn;
     }
 )
+
+jest.mock('react-router-dom', () => ({
+    ...jest.requireActual('react-router-dom'), // Preserve other functions
+    useLocation: jest.fn(), // Mock useLocation
+}));
+
 test('renders edit workflow form', async () => {
 
+    (useLocation as jest.Mock).mockReturnValue({
+        state: {documentId: {"page-location": 'test', "start-element-click": 'test'}}
+    });
 
-    // directly use your component here
+
+// directly use your component here
     render(
         // mock router
         <MemoryRouter initialEntries={['/']}>
@@ -58,13 +66,14 @@ test('renders edit workflow form', async () => {
         </MemoryRouter>
     );
 
-    // wait for the data to load
+// wait for the data to load
     await screen.findByTestId('Workflow Name', undefined, {timeout: 10000});
 
     expect(screen.getByTestId('Workflow Name')).toHaveValue('Overview Search Criteria');
     expect(screen.getByTestId('Workflow URL')).toHaveValue('group/physician-portal/overview');
     expect(screen.getByTestId('Workflow Start Element Selector')).toHaveValue('on-load');
-    // expect(screen.getBy('Workflow Description')).toHaveValue('Guide users through the search criteria for the Overview page');
+// expect(screen.getBy('Workflow Description')).toHaveValue('Guide users through the search criteria for the Overview page');
 
-    // rest of the test
-});
+// rest of the test
+})
+;

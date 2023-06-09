@@ -12,6 +12,7 @@ import StepComponent from "./StepComponent";
 import PreviewAndSaveComponent from "../PreviewAndSaveComponent";
 import {DocumentType} from '../../structures/Entities';
 import Accordion from "react-bootstrap/Accordion";
+import {replaceWorkflowEndpoint} from "../../structures/Endpoints";
 
 interface WorkflowId {
     startElement: string,
@@ -57,6 +58,8 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
         }
         // remove the mongo id field from the workflow object
         workflow._id = undefined;
+
+        // onSubmitEndpoint is either createWorkflowEndpoint or replaceWorkflowEndpoint
         axios.post(onSubmitEndpoint, workflow)
             .then(response => {
                 if (response.status === 200) {
@@ -97,6 +100,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             id={"workflow-url"}
                             data-testid={"Workflow URL"}
                             value={workflow.id["page-location"]}
+                            disabled={onSubmitEndpoint === replaceWorkflowEndpoint}
                             onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
                             required={true}
                         />
@@ -106,6 +110,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             id={"workflow-start-element-selector"}
                             data-testid={"Workflow Start Element Selector"}
                             value={workflow.id["start-element-click"]}
+                            disabled={onSubmitEndpoint === replaceWorkflowEndpoint}
                             onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
                             required={true}
                         />

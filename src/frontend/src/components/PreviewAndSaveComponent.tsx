@@ -2,7 +2,7 @@ import React, {useState} from "react";
 import {Button, Container, Navbar} from "react-bootstrap";
 import PreviewModal from "./PreviewModal";
 import {DocumentType, PreviewElement} from "../structures/Entities";
-import "./preview-and-save.css"
+import "../css/preview-and-save.css"
 
 type PreviewAndSaveComponentProps = {
     previewElements: PreviewElement[];

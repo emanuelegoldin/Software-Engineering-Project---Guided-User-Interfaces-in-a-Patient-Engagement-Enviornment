@@ -10,6 +10,7 @@ import PreviewAndSaveComponent from "../PreviewAndSaveComponent";
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import {DocumentType} from '../../structures/Entities';
 import {Col, Container, Form, InputGroup, Row} from "react-bootstrap";
+import {replaceHintEndpoint} from "../../structures/Endpoints";
 
 interface HintId {
     startElement: string,
@@ -86,6 +87,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                     <InputGroup className={"mb-3"}>
                         <InputGroup.Text id="addon-wrapping">URL</InputGroup.Text>
                         <Form.Control
+                            disabled={onSubmitEndpoint === replaceHintEndpoint}
                             type="text"
                             name="page-location"
                             value={hint.id["page-location"]}
@@ -95,6 +97,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                             required/>
                         <InputGroup.Text id="addon-wrapping">Start Element Selector</InputGroup.Text>
                         <Form.Control
+                            disabled={onSubmitEndpoint === replaceHintEndpoint}
                             type="text" name="start-element-click"
                             value={hint.id["start-element-click"]}
                             onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}

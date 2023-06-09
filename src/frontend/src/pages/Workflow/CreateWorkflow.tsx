@@ -6,8 +6,6 @@ import WorkflowForm from "../../components/Workflow/WorkflowForm";
 
 
 const CreateWorkflow: React.FC = () => {
-
-
     return (
         <WorkflowForm startElement={""} url={""} onSubmitEndpoint={createWorkflowEndpoint} title={"Create Workflow"}/>
     );
