@@ -6,7 +6,7 @@ test-backend:
   before_script:
     - export CI_BUILD_NETWORK_ID="$HOSTNAME-job-$CI_JOB_ID-network"
   services:
-    - name: docker.uibk.ac.at:443/c7031416/guided-ui-patient-portal/mongodb
+    - name: docker.uibk.ac.at:443/c7031416/guided-ui-patient-portal/mongodb:id
       alias: mongodb
   image: golang:1.20
   variables:
