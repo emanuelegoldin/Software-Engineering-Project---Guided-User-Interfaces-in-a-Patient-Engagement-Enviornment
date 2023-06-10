@@ -14,7 +14,7 @@ export const createWorkflowEndpoint = apiBase + '/createWorkflow';
 export const replaceWorkflowEndpoint = apiBase + '/replaceWorkflow';
 export const overwriteWorkflowEndpoint = apiBase + '/overwriteWorkflow';
 export const deleteWorkflowEndpoint = apiBase + '/deleteWorkflow';
-export const generateWorkflowsEndpoint = apiBase + '/generateWorkflows';
+export const generateWorkflowsEndpoint = apiBase + '/generateWorkflow';
 
 // Hint endpoints
 export const getAllHintsEndpoint = apiBase + '/getAllHints';
