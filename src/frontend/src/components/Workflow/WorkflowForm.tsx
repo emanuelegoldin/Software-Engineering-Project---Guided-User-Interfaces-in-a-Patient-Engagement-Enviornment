@@ -116,7 +116,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             data-testid={"Workflow URL"}
                             value={workflow.id["page-location"]}
                             onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
-                            required={true}
+                            required
                             disabled={!canEditId}
                         />
                         <InputGroup.Text>Start Element Selector</InputGroup.Text>
@@ -126,7 +126,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             data-testid={"Workflow Start Element Selector"}
                             value={workflow.id["start-element-click"]}
                             onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
-                            required={true}
+                            required
                             disabled={!canEditId}
                         />
                     </InputGroup>
@@ -138,7 +138,8 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             id={"workflow-name"}
                             data-testid={"Workflow Name"}
                             value={workflow.name || ''}
-                            onChange={(e) => handleChange(e.target.value, 'name')}/>
+                            onChange={(e) => handleChange(e.target.value, 'name')}
+                            required/>
                     </InputGroup>
 
                     <InputGroup className="mt-3">
@@ -149,6 +150,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             data-testid={"Workflow Description"}
                             value={workflow.description || ''}
                             rows={3}
+                            required
                             onChange={(e) => handleChange(e.target.value, 'description')}/>
                     </InputGroup>
                     <div className="mt-3">
