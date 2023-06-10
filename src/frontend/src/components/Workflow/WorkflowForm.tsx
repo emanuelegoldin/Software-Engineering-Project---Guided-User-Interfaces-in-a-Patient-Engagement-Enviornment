@@ -12,6 +12,7 @@ import StepComponent from "./StepComponent";
 import PreviewAndSaveComponent from "../PreviewAndSaveComponent";
 import {DocumentType} from '../../structures/Entities';
 import Accordion from "react-bootstrap/Accordion";
+import {generateWorkflowsEndpoint} from "../../structures/Endpoints";
 
 interface WorkflowId {
     startElement: string,
@@ -76,6 +77,25 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
     Notiflix.Report.init({
         plainText: false,
     });
+
+    const handleCopyJSCode = () => {
+        if(!isFormValid(workflow)){ return}
+        axios.post(generateWorkflowsEndpoint, workflow)
+            .then(response => {
+                if (response.status === 200) {
+                    Notiflix.Notify.success("JavaScript code for the worklow has been saved copied to the clipboard!")
+                    navigator.clipboard.writeText(response.data)
+                } else if (response.status !== 200){
+                    Notiflix.Notify.warning(response.data)
+                }
+            }).catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
+        });
+    }
 
 
     return (
@@ -154,7 +174,8 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
 
 
                         <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage}
-                                                 documentType={DocumentType.WORKFLOW}/>
+                                                 documentType={DocumentType.WORKFLOW}
+                                                 handleJSCodeCopy={handleCopyJSCode}/>
                     </div>
                 </Form>
             </Container>

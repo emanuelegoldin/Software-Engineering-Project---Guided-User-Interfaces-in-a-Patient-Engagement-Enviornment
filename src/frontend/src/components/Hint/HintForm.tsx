@@ -10,6 +10,7 @@ import PreviewAndSaveComponent from "../PreviewAndSaveComponent";
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import {DocumentType} from '../../structures/Entities';
 import {Col, Container, Form, InputGroup, Row} from "react-bootstrap";
+import {generateHintsEndpoint} from "../../structures/Endpoints";
 
 interface HintId {
     startElement: string,
@@ -70,6 +71,26 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
             );
         });
     };
+
+    const handleCopyJSCode = () => {
+        if(!isFormValid(hint)){ return}
+        axios.post(generateHintsEndpoint, hint)
+            .then(response => {
+                if (response.status === 200) {
+                    Notiflix.Notify.success("JavaScript code for the hint has been saved copied to the clipboard!")
+                    navigator.clipboard.writeText(response.data)
+                } else if (response.status !== 200){
+                    Notiflix.Notify.warning(response.data)
+                }
+            }).catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
+        });
+    }
+
 
     return (
         <>
@@ -144,7 +165,8 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                                   handleNestedHintElementChange={handleNestedHintElementChange}/>))}
                     </div>
                     <PreviewAndSaveComponent previewElements={hint.hints} language={selectedLanguage}
-                                             documentType={DocumentType.HINT}/>
+                                             documentType={DocumentType.HINT}
+                                             handleJSCodeCopy={handleCopyJSCode}/>
                 </form>
             </Container>
         </>

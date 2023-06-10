@@ -8,9 +8,10 @@ type PreviewAndSaveComponentProps = {
     previewElements: PreviewElement[];
     language: string;
     documentType: DocumentType;
+    handleJSCodeCopy: any
 };
 
-const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previewElements, language, documentType }) => {
+const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previewElements, language, documentType, handleJSCodeCopy }) => {
 
     const [showPreview, setShowPreview] = useState<boolean>(false);
 
@@ -25,6 +26,7 @@ const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previ
                 <div className={"d-flex gap-2"}>
                     <Button id={"save-submit-button"} type="submit" className="btn-success float-end">Save</Button>
                     <Button onClick={preview}>Preview</Button>
+                    <Button onClick={handleJSCodeCopy} className="btn-secondary float-end" >Copy JS Code</Button>
                     <PreviewModal key={`preview-and-save-component`} show={showPreview} onHide={() => setShowPreview(false)} elements={previewElements} language={language} documentType={documentType}/>
                 </div>
             </Container>
