@@ -50,7 +50,7 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
                     return;
                 }
 
-                axios.get<Workflow>(getWorkflowById(url, startElement))
+                axios.get<Workflow>(getWorkflowById(encodeURIComponent(url), encodeURIComponent(startElement)))
                     .then(response => {
                         setWorkflow(response.data);
                         // get available languages from the entries of the name object
