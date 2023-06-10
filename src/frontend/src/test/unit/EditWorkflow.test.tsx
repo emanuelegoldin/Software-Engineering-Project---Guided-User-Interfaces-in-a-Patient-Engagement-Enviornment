@@ -62,7 +62,7 @@ test('renders edit workflow form', async () => {
     await screen.findByTestId('Workflow Name', undefined, {timeout: 10000});
 
     expect(screen.getByTestId('Workflow Name')).toHaveValue('Overview Search Criteria');
-    expect(screen.getByTestId('Workflow URL')).toHaveValue('group/physician-portal/overview');
+    expect(screen.getByTestId('Workflow URL')).toHaveValue('/group/physician-portal/overview');
     expect(screen.getByTestId('Workflow Start Element Selector')).toHaveValue('on-load');
     // expect(screen.getBy('Workflow Description')).toHaveValue('Guide users through the search criteria for the Overview page');
 
