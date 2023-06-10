@@ -127,7 +127,8 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                 id={"hint-name"}
                                 data-testid={"Hint Name"}
                                 value={hint.name || ''}
-                                onChange={(e) => handleChange(e.target.value, 'name')}/>
+                                onChange={(e) => handleChange(e.target.value, 'name')}
+                                required={true}/>
                         </InputGroup>
                         <InputGroup className="mt-3">
                             <InputGroup.Text>Description</InputGroup.Text>
