@@ -17,9 +17,10 @@ interface HintId {
     url: string,
     onSubmitEndpoint: string;
     title: string;
+    canEditId: boolean;
 }
 
-const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}) => {
+const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title, canEditId}) => {
     const navigate = useNavigate();
 
     Notiflix.Report.init({
@@ -77,8 +78,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
         axios.post(generateHintsEndpoint, hint)
             .then(response => {
                 if (response.status === 200) {
-                    Notiflix.Notify.success("JavaScript code for the hint has been saved copied to the clipboard!")
-                    navigator.clipboard.writeText(response.data)
+                    navigator.clipboard.writeText(response.data).then(() => Notiflix.Notify.info("JavaScript code for the hint has been saved copied to the clipboard!"))
                 } else if (response.status !== 200){
                     Notiflix.Notify.warning(response.data)
                 }
@@ -109,6 +109,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                             onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
                             className="form-control"
                             placeholder={"Please enter the url of the page"}
+                            disabled={!canEditId}
                             required/>
                         <InputGroup.Text id="addon-wrapping">Start Element Selector</InputGroup.Text>
                         <Form.Control
@@ -117,6 +118,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                             onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
                             className="form-control"
                             placeholder={"Please enter the trigger element"}
+                            disabled={!canEditId}
                             required/>
                     </InputGroup>
                     <div className="mb-3">
@@ -127,6 +129,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                 id={"hint-name"}
                                 data-testid={"Hint Name"}
                                 value={hint.name || ''}
+                                placeholder={"Please enter the name of the hint"}
                                 onChange={(e) => handleChange(e.target.value, 'name')}
                                 required={true}/>
                         </InputGroup>
@@ -139,6 +142,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                 data-testid={"Hint Description"}
                                 rows={3}
                                 value={hint.description || ''}
+                                placeholder={"Please enter a description"}
                                 onChange={(e) => handleChange(e.target.value, 'description')}/>
                         </InputGroup>
                     </div>
@@ -153,7 +157,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                             onClick={handleAddHintElement}>Add Hint Element
                                     </button>
                                     <button type={"button"} className="btn btn-danger something"
-                                            onClick={(e) => handleRemoveHintElement(hint.hints.length - 1)}>Remove Hint
+                                            onClick={() => handleRemoveHintElement(hint.hints.length - 1)}>Remove Hint
                                         Element
                                     </button>
                                 </div>

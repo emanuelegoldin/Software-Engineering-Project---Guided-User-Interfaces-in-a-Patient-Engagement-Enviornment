@@ -25,7 +25,7 @@ const EditWorkflow: React.FC = () => {
     return (
         <>
             <WorkflowForm startElement={id["start-element-click"]} url={id["page-location"]}
-                          onSubmitEndpoint={replaceWorkflowEndpoint} title={'Edit Workflow'}/>
+                          onSubmitEndpoint={replaceWorkflowEndpoint} title={'Edit Workflow'} canEditId={false}/>
         </>
     );
 };

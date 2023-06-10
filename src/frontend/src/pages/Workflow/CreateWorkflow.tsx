@@ -9,7 +9,7 @@ const CreateWorkflow: React.FC = () => {
 
 
     return (
-        <WorkflowForm startElement={""} url={""} onSubmitEndpoint={createWorkflowEndpoint} title={"Create Workflow"}/>
+        <WorkflowForm startElement={""} url={""} onSubmitEndpoint={createWorkflowEndpoint} title={"Create Workflow"} canEditId={true}/>
     );
 };
 
