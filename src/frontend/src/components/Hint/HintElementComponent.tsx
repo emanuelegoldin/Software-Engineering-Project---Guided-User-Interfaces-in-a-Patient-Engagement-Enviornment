@@ -6,7 +6,7 @@ import {HintElement} from "./HintElement";
 type HintElementProps = {
     hintElement: HintElement;
     index: number;
-    handleHintElementChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>, key: keyof HintElement, index: number) => void;
+    handleHintElementChange: (data: string, key: keyof HintElement, index: number) => void;
     handleNestedHintElementChange: (e: React.ChangeEvent<HTMLInputElement> | string, field: 'title' | 'description', lang: string, index: number) => void;
 };
 
@@ -22,7 +22,7 @@ const HintElementComponent: React.FC<HintElementProps> = ({
         <div className="mb-3 input-group" key={`${index}-element-selector`}><span className={"input-group-text"}>Element Selector</span>
             <input type="text" className="form-control" id={`element-selector-${index}`}
                    value={hintElement["element-selector"]}
-                   onChange={e => handleHintElementChange(e, "element-selector", index)} required/>
+                   onChange={e => handleHintElementChange(e.target.value, "element-selector", index)} required/>
         </div>
         {Object.entries(hintElement.title).map(([lang, value]) => (
             <div className="mb-3 input-group" key={`${index}-title-${lang}`}>
@@ -46,7 +46,7 @@ const HintElementComponent: React.FC<HintElementProps> = ({
         <div className="mb-3 input-group">
             <span className={"input-group-text"}>Position</span>
             <select className="form-select" id={`position-${index}`} value={hintElement.position}
-                    onChange={e => handleHintElementChange(e, "position", index)}>
+                    onChange={e => handleHintElementChange(e.target.value, "position", index)}>
                 <option value="bottom-right">Bottom Right</option>
                 <option value="bottom-middle">Bottom Middle</option>
                 <option value="bottom-left">Bottom Left</option>
