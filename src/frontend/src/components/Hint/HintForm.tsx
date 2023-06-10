@@ -131,7 +131,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title,
                                 value={hint.name || ''}
                                 placeholder={"Please enter the name of the hint"}
                                 onChange={(e) => handleChange(e.target.value, 'name')}
-                                required={true}/>
+                                required/>
                         </InputGroup>
                         <InputGroup className="mt-3">
                             <InputGroup.Text>Description</InputGroup.Text>
@@ -143,6 +143,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title,
                                 rows={3}
                                 value={hint.description || ''}
                                 placeholder={"Please enter a description"}
+                                required
                                 onChange={(e) => handleChange(e.target.value, 'description')}/>
                         </InputGroup>
                     </div>
