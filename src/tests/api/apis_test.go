@@ -269,18 +269,24 @@ func testCreateWorkflowDBError(t *testing.T) {
 
 func testReplaceWorkflow(t *testing.T) {
 	jsonData, _ := os.ReadFile(validWorkflowFile)
-	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer(jsonData))
+
+	replacementJson := `{"oldId": {"page-location": "group/physician-portal/overview", "start-element-click": "on-load"}, "workflow": ` + string(jsonData) + `}`
+
+	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte(replacementJson)))
 	req.Header.Set("Content-Type", "application/json; charset=UTF-8")
 
 	response := executeRequest(req)
 	if response.Result().StatusCode != http.StatusOK {
-		t.Errorf("Expected status code %d. Got %d\n", http.StatusOK, response.Result().StatusCode)
+		t.Errorf("Expected status code %d. Got %d\n%s\n", http.StatusOK, response.Result().StatusCode, response.Body.String())
 	}
 }
 
 func testReplaceWorkflowMalformedBody(t *testing.T) {
 	jsonData, _ := os.ReadFile(malformedWorkflowFile)
-	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer(jsonData))
+
+	replacementJson := `{"oldId": {"page-location": "group/physician-portal/overview", "start-element-click": "on-load"}, "workflow": ` + string(jsonData) + `}`
+
+	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte(replacementJson)))
 	req.Header.Set("Content-Type", "application/json; charset=UTF-8")
 
 	response := executeRequest(req)
@@ -290,7 +296,10 @@ func testReplaceWorkflowMalformedBody(t *testing.T) {
 }
 
 func testReplaceWorkflowEmptyBody(t *testing.T) {
-	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte{}))
+
+	replacementJson := `{"oldId": {"page-location": "group/physician-portal/overview", "start-element-click": "on-load"}, "workflow": {}}`
+
+	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte(replacementJson)))
 
 	response := executeRequest(req)
 	if response.Result().StatusCode != http.StatusBadRequest {
@@ -300,7 +309,10 @@ func testReplaceWorkflowEmptyBody(t *testing.T) {
 
 func testReplaceWorkflowDBError(t *testing.T) {
 	jsonData, _ := os.ReadFile(validWorkflowFile)
-	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer(jsonData))
+
+	replacementJson := `{"oldId": {"page-location": "group/physician-portal/overview", "start-element-click": "on-load"}, "workflow": ` + string(jsonData) + `}`
+
+	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte(replacementJson)))
 	req.Header.Set("Content-Type", "application/json; charset=UTF-8")
 
 	response := executeRequest(req)
