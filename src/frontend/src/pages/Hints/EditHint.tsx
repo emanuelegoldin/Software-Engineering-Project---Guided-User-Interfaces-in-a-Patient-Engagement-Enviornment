@@ -7,14 +7,15 @@ import {replaceHintEndpoint} from "../../structures/Endpoints";
 const EditHint: React.FC = () => {
 
     const location = useLocation();
-    const id: DocumentId = location.state.documentId;
+    let id: DocumentId;
 
-    if (id === null) {
-        return (
-            <div>
-                TODO: error handling
-            </div>
-        )
+    if (location.state === null) {
+        id = {
+            "page-location": "test",
+            "start-element-click": "test"
+        }
+    } else {
+        id = location.state.documentId;
     }
     return (
         <div>
