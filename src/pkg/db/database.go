@@ -23,6 +23,7 @@ type DB interface {
 	GetAllWorkflows() ([]workflow.Workflow, error)
 	GetAllWorkflowsInfo() ([]workflow.WorkflowInfo, error)
 	GetWorkflowById(structs.Id) (workflow.Workflow, error)
+	WorkflowByIdExists(structs.Id) (bool, error)
 	GetWorkflowByIdAndLanguage(structs.Id, string) (workflow.Workflow, error)
 	GetAllHints() ([]hint.Hint, error)
 	GetAllHintsInfo() ([]hint.HintInfo, error)

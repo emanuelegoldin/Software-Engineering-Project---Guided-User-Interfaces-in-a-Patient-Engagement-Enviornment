@@ -167,6 +167,10 @@ func (c *Client) GetWorkflowById(id structs.Id) (w workflow.Workflow, err error)
 	return
 }
 
+func (c *Client) WorkflowByIdExists(id structs.Id) (bool, error) {
+	return doesDocumentExists(c.Collections.Workflows, id)
+}
+
 func (c *Client) GetWorkflowByIdAndLanguage(id structs.Id, lang string) (w workflow.Workflow, err error) {
 	mongoWorkflow, err := getSingleDocument[MongoWorkflow](
 		c.Collections.Workflows,

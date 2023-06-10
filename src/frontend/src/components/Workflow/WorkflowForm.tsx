@@ -12,6 +12,7 @@ import StepComponent from "./StepComponent";
 import PreviewAndSaveComponent from "../PreviewAndSaveComponent";
 import {DocumentType} from '../../structures/Entities';
 import Accordion from "react-bootstrap/Accordion";
+import {createWorkflowEndpoint} from "../../structures/Endpoints";
 
 interface WorkflowId {
     startElement: string,
@@ -38,6 +39,11 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
         selectedLanguage
     } = useWorkflow(null, url, startElement);
 
+    const oldId = {
+        "page-location": url,
+        "start-element-click": startElement
+    }
+
     const [status, setStatus] = useState('none');
     useEffect(() => {
         if (status === 'success') {
@@ -55,7 +61,14 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
         if (!isFormValid(workflow)) {
             return
         }
-        axios.post(onSubmitEndpoint, workflow)
+
+        // if we are creating a new workflow, we don't need to send the oldId
+        const data = onSubmitEndpoint === createWorkflowEndpoint ? workflow : {
+            oldId: oldId,
+            workflow: workflow
+        };
+
+        axios.post(onSubmitEndpoint, data)
             .then(response => {
                 if (response.status === 200) {
                     setStatus('success');

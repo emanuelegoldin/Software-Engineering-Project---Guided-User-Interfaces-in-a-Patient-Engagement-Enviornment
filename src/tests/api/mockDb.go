@@ -11,6 +11,10 @@ type mockDB struct {
 	ReturnError bool
 }
 
+func (db *mockDB) WorkflowByIdExists(id structs.Id) (bool, error) {
+	return false, db.returnFunction()
+}
+
 func NewMockDB() *mockDB {
 	return &mockDB{
 		ReturnError: false,
