@@ -12,6 +12,9 @@ type mockDB struct {
 }
 
 func (db *mockDB) WorkflowByIdExists(id structs.Id) (bool, error) {
+	if id.PageLocation == "existing" {
+		return true, db.returnFunction()
+	}
 	return false, db.returnFunction()
 }
 

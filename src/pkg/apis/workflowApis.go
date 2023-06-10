@@ -123,26 +123,26 @@ func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
 
 		err = Database.DeleteWorkflow(replacementWorkflow.OldId)
 		if err != nil {
-			http.Error(w, "Could not delete old workflow: "+err.Error(), http.StatusFailedDependency)
+			http.Error(w, "Workflow not updated: Could not delete old workflow: "+err.Error(), http.StatusFailedDependency)
 			return
 		}
 
 		err = Database.CreateWorkflow(replacementWorkflow.Workflow)
 
 		if err != nil {
-			http.Error(w, "Could not store workflow: "+err.Error(), http.StatusFailedDependency)
+			http.Error(w, "Workflow not updated: Could not store workflow: "+err.Error(), http.StatusFailedDependency)
 			return
 		}
 	} else {
 		err = Database.ReplaceWorkflow(replacementWorkflow.Workflow)
 
 		if err != nil {
-			http.Error(w, "Could not store workflow: "+err.Error(), http.StatusFailedDependency)
+			http.Error(w, "Workflow not updated: Could not store workflow: "+err.Error(), http.StatusFailedDependency)
 			return
 		}
 	}
 
-	SendResult(w, "Workflow has been created successfully")
+	SendResult(w, "Workflow has been updated successfully")
 }
 
 // Delete the given workflow
