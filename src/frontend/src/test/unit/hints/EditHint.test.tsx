@@ -60,8 +60,8 @@ test('renders edit hint form', async () => {
     // wait for the data to load
     await screen.findByTestId('Hint Name', undefined, {timeout: 10000});
 
-    expect(screen.getByTestId('Hint Name')).toHaveValue('Overview Search Criteria');
-    expect(screen.getByTestId('Hint URL')).toHaveValue('group/physician-portal/overview');
+    expect(screen.getByTestId('Hint Name')).toHaveValue('Laboratory Results');
+    expect(screen.getByTestId('Hint URL')).toHaveValue('/group/physician-portal/laboratory-results');
     expect(screen.getByTestId('Hint Start Element Selector')).toHaveValue('on-load');
     // expect(screen.getBy('Hint Description')).toHaveValue('Guide users through the search criteria for the Overview page');
 
