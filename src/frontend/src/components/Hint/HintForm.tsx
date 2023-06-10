@@ -11,6 +11,7 @@ import LanguageNavigationComponent from "../../components/LanguageNavigationComp
 import {DocumentType} from '../../structures/Entities';
 import {Col, Container, Form, InputGroup, Row} from "react-bootstrap";
 import {generateHintsEndpoint} from "../../structures/Endpoints";
+import Accordion from "react-bootstrap/Accordion";
 
 interface HintId {
     startElement: string,
@@ -164,11 +165,14 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title,
                                 </div>
                             </Col>
                         </Row>
-                        {hint.hints.map((hint, index) => (
-                            <HintElementComponent key={`hint-element-selector-${index}`}
-                                                  hintElement={hint} index={index}
-                                                  handleHintElementChange={handleHintElementChange}
-                                                  handleNestedHintElementChange={handleNestedHintElementChange}/>))}
+                        <Accordion>
+                            {hint.hints.map((hint, index) => (
+                                <HintElementComponent key={`hint-element-selector-${index}`}
+                                                      hintElement={hint} index={index}
+                                                      handleHintElementChange={handleHintElementChange}
+                                                      handleNestedHintElementChange={handleNestedHintElementChange}
+                                                      language={selectedLanguage}/>))}
+                        </Accordion>
                     </div>
                     <PreviewAndSaveComponent previewElements={hint.hints} language={selectedLanguage}
                                              documentType={DocumentType.HINT}
