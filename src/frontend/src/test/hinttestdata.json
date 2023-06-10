@@ -1,5 +1,5 @@
 {
-  "type": "hints",
+  "type": "hint-guidance",
   "id": {
     "page-location": "/group/physician-portal/laboratory-results",
     "start-element-click": "on-load"
