@@ -32,6 +32,7 @@ const LanguageNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
                     <Form className={"d-flex"}>
                         <Form.Control
                             id={"addLanguage"}
+                            data-testid={"add-language-input"}
                             type="text"
                             placeholder="New Language to add..."
                             className="me-2"
@@ -45,7 +46,7 @@ const LanguageNavigationComponent: React.FC<CreateAndEditorNavigationProps> = ({
                                 }
                             }}
                         />
-                        <Button id={"add-language-button"} variant="outline-success" onClick={() => {
+                        <Button id={"add-language-button"} data-testid={"add-language-button"} variant="outline-success" onClick={() => {
                             handleAddLanguage(newLanguage);
                             setNewLanguage("");
                         }}>Add

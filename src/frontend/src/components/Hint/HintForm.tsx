@@ -86,7 +86,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title,
             }).catch((err) => {
             Notiflix.Report.failure(
                 "Error",
-                err.response.data,
+                err.response,
                 "Okay"
             );
         });

@@ -9,7 +9,7 @@ expressMockServer.use(cors());
 // Middleware to parse request body as JSON
 expressMockServer.use(express.json());
 
-const workflow = require('../workflowtestdata.json');
+const workflow = require('../unit/workflow/workflowtestdata.json');
 const hint = require('../unit/hints/hinttestdata.json');
 
 // Define a sample route

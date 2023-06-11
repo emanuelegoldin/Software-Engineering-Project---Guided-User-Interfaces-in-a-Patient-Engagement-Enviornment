@@ -6,13 +6,14 @@ import {MemoryRouter} from "react-router-dom";
 import {setupServer} from "msw/node";
 import {rest} from "msw";
 import {generateWorkflowsEndpoint, replaceWorkflowEndpoint} from "../../../structures/Endpoints";
+import userEvent from "@testing-library/user-event";
 
 
 jest.mock('@ckeditor/ckeditor5-react');
 jest.mock('@ckeditor/ckeditor5-build-classic');
 
 // load workflow from json file
-const workflow = require('../../workflowtestdata.json');
+const workflow = require('./workflowtestdata.json');
 
 const server = setupServer(
     rest.get('http://localhost:8080/getWorkflowById', (req, res, ctx) => {
@@ -140,5 +141,35 @@ test('allows showing hints preview edit form', async () => {
     fireEvent.click(screen.getByTestId('preview-button'));
 
     expect(screen.getByTestId('preview-modal-workflow-en-true')).toBeInTheDocument();
+
+});
+test('language addition should add new step descriptions', async () => {
+
+    // directly use your component here
+    render(
+        // mock router
+        <MemoryRouter initialEntries={['/']}>
+            <EditWorkflow/>
+        </MemoryRouter>
+    );
+
+
+    // wait for the data to load
+    await screen.findByTestId('Workflow Name', undefined, {timeout: 2000});
+
+    expect(screen.getByTestId('Workflow Name')).toHaveValue('Overview Search Criteria');
+    expect(screen.getByTestId('Workflow URL')).toHaveValue('/group/physician-portal/overview');
+    expect(screen.getByTestId('Workflow Start Element Selector')).toHaveValue('on-load');
+
+    fireEvent.click(screen.getByTestId('step-item-0'));
+
+    expect(screen.getByTestId('title-en-0')).toHaveValue("Search by first name");
+
+    expect(screen.queryByTestId('title-de-0')).not.toBeInTheDocument();
+
+    userEvent.type(screen.getByTestId('add-language-input'), "de");
+    fireEvent.click(screen.getByTestId('add-language-button'));
+
+    expect(screen.getByTestId('title-de-0')).toHaveValue("");
 
 });
