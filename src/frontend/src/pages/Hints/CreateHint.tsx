@@ -5,7 +5,7 @@ function CreateHint() {
 
     return (
         <div>
-            <HintForm startElement={""} url={""} onSubmitEndpoint={createHintEndpoint} title={"Create Hint"}/>
+            <HintForm startElement={""} url={""} onSubmitEndpoint={createHintEndpoint} title={"Create Hint"} canEditId={true}/>
         </div>
     );
 }

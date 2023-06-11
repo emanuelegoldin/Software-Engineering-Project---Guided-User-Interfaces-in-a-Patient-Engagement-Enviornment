@@ -1,5 +1,4 @@
 {
-  "_id": "some-mongo-id",
   "id": {
     "page-location": "group/patient-portal/providers",
     "start-element-click": "on-load"

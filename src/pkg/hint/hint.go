@@ -8,18 +8,17 @@ import (
 
 type (
 	Hint struct {
-		DBId        string        `json:"_id,omitempty" bson:"_id,omitempty"`
-		HintId      structs.Id    `json:"id" bson:"id"`
-		Name        string        `json:"name" bson:"name"`
-		Description string        `json:"description" bson:"description"`
-		Hints       []HintElement `json:"hints" bson:"hints"`
-		Type        string        `json:"type" bson:"itemType"`
+		HintId      structs.Id    `json:"id"`
+		Name        string        `json:"name"`
+		Description string        `json:"description"`
+		Hints       []HintElement `json:"hints"`
+		Type        string        `json:"type"`
 	}
 
 	HintInfo struct {
-		Id          structs.Id `json:"id" bson:"id"`
-		Name        string     `json:"name" bson:"name"`
-		Description string     `json:"description" bson:"description"`
+		Id          structs.Id `json:"id"`
+		Name        string     `json:"name"`
+		Description string     `json:"description"`
 	}
 )
 

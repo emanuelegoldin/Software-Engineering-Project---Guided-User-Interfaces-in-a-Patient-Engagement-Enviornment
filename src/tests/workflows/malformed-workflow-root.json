@@ -1,5 +1,4 @@
 {
-  "_id": "some-mongo-id",
   "id": {
     "start-element-click": "on-load"
   },

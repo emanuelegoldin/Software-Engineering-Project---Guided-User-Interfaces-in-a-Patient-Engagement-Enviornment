@@ -4,7 +4,6 @@ import axios from "axios";
 import {getWorkflowById} from "../../structures/Endpoints";
 
 export type Workflow = {
-    _id?: string;
     id: {
         "page-location": string;
         "start-element-click": string;

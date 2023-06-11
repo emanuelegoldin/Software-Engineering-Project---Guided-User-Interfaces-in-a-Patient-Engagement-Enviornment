@@ -65,7 +65,7 @@ func loadIntroJSGenerationHintTemplate() (*template.Template, error) {
 	return tmpl, err
 }
 
-// TODO: check if it makes sense to export this function or rework tests
+// GenerateIntroJsHints TODO: check if it makes sense to export this function or rework tests
 func GenerateIntroJsHints(Hint *Hint, languageCode string) ([]IntroJSHint, error) {
 
 	if Hint == nil {

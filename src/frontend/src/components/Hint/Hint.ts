@@ -2,9 +2,9 @@ import {HintElement, HintPosition} from "./HintElement";
 import React, {useEffect, useState} from "react";
 import axios from "axios";
 import {getHintByIdEndpoint} from "../../structures/Endpoints";
+import {Step} from "../Workflow/Step";
 
 export type Hint = {
-    _id?: string;
     hints: HintElement[];
     id: {
         "page-location": string;
@@ -33,7 +33,6 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
                     });
                 } else {
                     setHint({
-                        _id: "",
                         id: {
                             "page-location": '',
                             "start-element-click": '',
@@ -100,9 +99,9 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
         setHint({...hint, hints: hints});
     };
 
-    const handleHintElementChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>, key: keyof HintElement, index: number) => {
+    const handleHintElementChange = (data: string, key: keyof Step, index: number) => {
         const hints = [...hint.hints];
-        hints[index] = {...hints[index], [key]: e.target.value};
+        hints[index] = {...hints[index], [key]: data};
         setHint({...hint, hints});
     }
 

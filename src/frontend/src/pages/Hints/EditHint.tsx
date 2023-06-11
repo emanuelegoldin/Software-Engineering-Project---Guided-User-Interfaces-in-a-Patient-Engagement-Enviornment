@@ -7,19 +7,20 @@ import {replaceHintEndpoint} from "../../structures/Endpoints";
 const EditHint: React.FC = () => {
 
     const location = useLocation();
-    const id: DocumentId = location.state.documentId;
+    let id: DocumentId;
 
-    if (id === null) {
-        return (
-            <div>
-                TODO: error handling
-            </div>
-        )
+    if (location.state === null) {
+        id = {
+            "page-location": "test",
+            "start-element-click": "test"
+        }
+    } else {
+        id = location.state.documentId;
     }
     return (
         <div>
             <HintForm startElement={id['start-element-click']} url={id['page-location']}
-                      onSubmitEndpoint={replaceHintEndpoint} title={"Edit Hint"}/>
+                      onSubmitEndpoint={replaceHintEndpoint} title={"Edit Hint"} canEditId={false}/>
         </div>
     );
 }

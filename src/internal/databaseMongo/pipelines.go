@@ -7,14 +7,14 @@ import (
 var (
 	matchPageLocation func(pageLocation string) bson.D = func(pageLocation string) bson.D {
 		return bson.D{
-			{Key: "id.pageLocation", Value: pageLocation},
+			{Key: "_id.pageLocation", Value: pageLocation},
 		}
 	}
 
 	matchId func(string, string) bson.D = func(pageLocation string, startElement string) bson.D {
 		return bson.D{
-			{Key: "id.pageLocation", Value: pageLocation},
-			{Key: "id.startElement", Value: startElement},
+			{Key: "_id.pageLocation", Value: pageLocation},
+			{Key: "_id.startElement", Value: startElement},
 		}
 	}
 
@@ -22,7 +22,7 @@ var (
 		return bson.D{
 			{Key: "name", Value: 1},
 			{Key: "labels", Value: 1},
-			{Key: "id", Value: 1},
+			{Key: "_id", Value: 1},
 			{Key: "itemType", Value: 1},
 			{Key: "description", Value: 1},
 			{Key: "steps.title." + lang, Value: 1},
@@ -37,14 +37,14 @@ var (
 	projectDocumentInfo func() bson.D = func() bson.D {
 		return bson.D{
 			{Key: "name", Value: 1},
-			{Key: "id", Value: 1},
+			{Key: "_id", Value: 1},
 			{Key: "description", Value: 1},
 		}
 	}
 
 	projectHintsLanguage func(string) bson.D = func(lang string) bson.D {
 		return bson.D{
-			{Key: "id", Value: 1},
+			{Key: "_id", Value: 1},
 			{Key: "itemType", Value: 1},
 			{Key: "name", Value: 1},
 			{Key: "description", Value: 1},
@@ -57,7 +57,7 @@ var (
 
 	sortDocumentsByPageLocation func() bson.D = func() bson.D {
 		return bson.D{
-			{Key: "id.pageLocation", Value: 1},
+			{Key: "_id.pageLocation", Value: 1},
 		}
 	}
 )

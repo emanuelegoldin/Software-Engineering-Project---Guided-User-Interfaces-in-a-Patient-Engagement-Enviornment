@@ -1,7 +1,7 @@
 import React from 'react';
 import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
-import EditWorkflow from "../../pages/Workflow/EditWorkflow";
+import EditWorkflow from "../../../pages/Workflow/EditWorkflow";
 import {MemoryRouter} from "react-router-dom";
 import userEvent from "@testing-library/user-event";
 import {setupServer} from "msw/node";
@@ -11,8 +11,10 @@ import {rest} from "msw";
 jest.mock('@ckeditor/ckeditor5-react');
 jest.mock('@ckeditor/ckeditor5-build-classic');
 
+
+
 // load workflow from json file
-const workflow = require('../workflowtestdata.json');
+const workflow = require('../../workflowtestdata.json');
 
 const server = setupServer(
     rest.get('http://localhost:8080/getWorkflowById', (req, res, ctx) => {
