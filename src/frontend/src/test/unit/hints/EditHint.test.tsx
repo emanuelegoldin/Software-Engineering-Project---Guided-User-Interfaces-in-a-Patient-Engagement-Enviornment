@@ -11,7 +11,7 @@ jest.mock('@ckeditor/ckeditor5-react');
 jest.mock('@ckeditor/ckeditor5-build-classic');
 
 // load hint from json file
-const hint = require('../../hinttestdata.json');
+const hint = require('./hinttestdata.json');
 
 const server = setupServer(
     rest.get('http://localhost:8080/getHintById', (req, res, ctx) => {

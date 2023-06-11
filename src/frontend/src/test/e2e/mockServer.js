@@ -10,7 +10,7 @@ expressMockServer.use(cors());
 expressMockServer.use(express.json());
 
 const workflow = require('../workflowtestdata.json');
-const hint = require('../hinttestdata.json');
+const hint = require('../unit/hints/hinttestdata.json');
 
 // Define a sample route
 expressMockServer.get('/getWorkflowById', (req, res) => {

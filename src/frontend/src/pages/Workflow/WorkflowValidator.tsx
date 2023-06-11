@@ -3,7 +3,7 @@ import {
     hasInvalidDescription,
     hasInvalidElementSelector,
     hasInvalidTitle,
-    isValidUrl
+    isValidUrl, validURLRegex
 } from "../FormValidatorHelper";
 import Notiflix from "notiflix";
 import {Workflow} from "../../components/Workflow/Workflow";
@@ -18,7 +18,7 @@ export function isFormValid(workflow: Workflow) {
         errorMsg += "The description can not be empty!<br>"
     }
     if (!isValidUrl(workflow?.id["page-location"])) {
-        errorMsg += "The page location is not a valid url! Should be in form <code>/^(\\/\\w+){2,10}$/i</code><br>"
+        errorMsg += `The page location is not a valid url! Should be in form <code>${validURLRegex}</code><br>`
     }
     if (workflow.steps.length === 0) {
         errorMsg += "The workflow must have at least one step! <br>"

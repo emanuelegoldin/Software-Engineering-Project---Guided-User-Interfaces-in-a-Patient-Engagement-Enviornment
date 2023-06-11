@@ -1,0 +1,10 @@
+{
+  "type": "hint-guidance",
+  "id": {
+    "page-location": "/valid/url",
+    "start-element-click": "on-load"
+  },
+  "name": "Laboratory Results",
+  "description": "Hints for the labortatory results",
+  "hints": []
+}

@@ -3,15 +3,21 @@ import {
     hasInvalidDescription,
     hasInvalidElementSelector,
     hasInvalidTitle,
-    isValidUrl
+    isValidUrl,
+    validURLRegex
 } from "../FormValidatorHelper";
 import Notiflix from "notiflix";
 import {Hint} from "../../components/Hint/Hint";
 
-export function isFormValid(hint: Hint) {
+export type FormValidation = {
+    isValid: boolean,
+    errorMsg?: string
+}
+
+export function isFormValid(hint: Hint): FormValidation {
     let errorMsg: string = '';
 
-    if(hasInvalidBaseInformation(hint)){
+    if (hasInvalidBaseInformation(hint)) {
         // only true when copying js code to clipboard
         errorMsg += "Please enter the base information of the hint!<br>"
     }
@@ -22,18 +28,18 @@ export function isFormValid(hint: Hint) {
         errorMsg += "The description can not be empty!<br>"
     }
     if (!isValidUrl(hint?.id["page-location"])) {
-        errorMsg += "The page location is not a valid url! Should be in form <code>/^(\\/\\w+){2,10}$/i</code><br>"
+        errorMsg += `The page location is not a valid url! Should be in form <code>${validURLRegex}</code><br>`
     }
     if (hint.hints.length === 0) {
         errorMsg += "Please add at least one hint! <br>"
     }
-    if(hasInvalidTitle(hint?.hints)){
+    if (hasInvalidTitle(hint?.hints)) {
         errorMsg += "All the hint elements steps must have a valid titles!<br>"
     }
     if (hasInvalidDescription(hint?.hints)) {
         errorMsg += "All the hint elements must have a valid description!<br>"
     }
-    if (hasInvalidElementSelector(hint.hints)){
+    if (hasInvalidElementSelector(hint.hints)) {
         errorMsg += "All the hint elements must have a element selector!<br>"
     }
 
@@ -43,7 +49,13 @@ export function isFormValid(hint: Hint) {
             errorMsg,
             "Okay"
         );
-        return false;
+        return {
+            isValid: false,
+            errorMsg: errorMsg
+        };
     }
-    return true;
+    return {
+        isValid: true,
+        errorMsg: undefined
+    };
 }
