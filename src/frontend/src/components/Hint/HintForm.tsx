@@ -106,6 +106,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title,
                         <Form.Control
                             type="text"
                             name="page-location"
+                            data-testid={"Hint URL"}
                             value={hint.id["page-location"]}
                             onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
                             className="form-control"
@@ -114,6 +115,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title,
                             required/>
                         <InputGroup.Text id="addon-wrapping">Start Element Selector</InputGroup.Text>
                         <Form.Control
+                            data-testid={"Hint Start Element Selector"}
                             type="text" name="start-element-click"
                             value={hint.id["start-element-click"]}
                             onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
