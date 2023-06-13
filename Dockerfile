@@ -6,10 +6,8 @@ WORKDIR /src
 RUN addgroup -S go && adduser -S -u 10000 -G go go
 
 COPY src/go.mod ./
-RUN <<EOF
-go mod download
-go mod verify
-EOF
+RUN go mod download && \
+    go mod verify
 
 COPY ./src/go.sum ./
 COPY ./src/cmd ./cmd/
