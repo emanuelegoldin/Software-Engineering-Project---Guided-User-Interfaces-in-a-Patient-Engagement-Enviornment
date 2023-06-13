@@ -8,11 +8,13 @@ import HintsPreview from './Hint/HintsPreview';
 const PreviewModal: React.FC<PreviewProps> = ({show, onHide, documentType, elements, language}) => {
 
     const [enabled, setEnabled] = useState<boolean>(false);
-    const [buttonLabel, setButtonLabel] = useState<string>('Activate hints');
+    const [buttonLabel, setButtonLabel] = useState<string>(documentType === DocumentType.WORKFLOW ? 'Start Workflow' : 'Activate hints');
 
     function startPreview(): void {
         setEnabled(!enabled);
-        buttonLabel === 'Activate hints' ? setButtonLabel('Deactivate hints') : setButtonLabel('Activate hints');
+        if (documentType === DocumentType.HINT) {
+            buttonLabel === 'Activate hints' ? setButtonLabel('Deactivate hints') : setButtonLabel('Activate hints}');
+        }
     }
 
     function onCloseModal(): void {
