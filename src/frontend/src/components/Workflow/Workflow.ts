@@ -53,7 +53,8 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
                 axios.get<Workflow>(getWorkflowById(encodeURIComponent(url), encodeURIComponent(startElement)))
                     .then(response => {
                         setWorkflow(response.data);
-                        // get available languages from the entries of the name object
+                        // get available languages from the entries of the first step title object. This could be improved
+                        // by saving a list of available languages in the database
                         setAvailableLanguages(Object.keys(response.data.steps[0].title));
                     }).catch(err => {
                     setError(err.message)
