@@ -1,0 +1,71 @@
+{
+  "type": "hint-guidance",
+  "id": {
+    "page-location": "/group/physician-portal/laboratory-results",
+    "start-element-click": "on-load"
+  },
+  "name": "Laboratory Results",
+  "description": "Hints for the labortatory results",
+  "hints": [
+    {
+      "element-selector": "#patient-list-scroll-target > div > div > div > form > div > div.ehs-input-field-wrapper.firstname > div > label > input",
+      "title": {
+        "en": "Search by First Name"
+      },
+      "description": {
+        "en": "Search the laboratory results by the patients first name"
+      },
+      "position": "middle-right"
+    },
+    {
+      "element-selector": "#patient-list-scroll-target > div > div > div > form > div > div.ehs-input-field-wrapper.lastname > div > label > input",
+      "title": {
+        "en": "Search By Last Name"
+      },
+      "description": {
+        "en": "Search the laboratory results by the patients last name"
+      },
+      "position": "middle-right"
+    },
+    {
+      "element-selector": "#patient-list-scroll-target > div > div > div > form > div > div:nth-child(4) > div > label > input",
+      "title": {
+        "en": "Selection of Date of Birth"
+      },
+      "description": {
+        "en": "Search the laboratory results by the patients birth date"
+      },
+      "position": "middle-right"
+    },
+    {
+      "element-selector": "#downshift-0-input",
+      "title": {
+        "en": "Search by Gender"
+      },
+      "description": {
+        "en": "Search the laboratory results by the patients gender"
+      },
+      "position": "middle-right"
+    },
+    {
+      "element-selector": "#patient-list-scroll-target > div > div > div > form > div > button.ehs-button.button-primary.button-default",
+      "title": {
+        "en": "Apply search criteria"
+      },
+      "description": {
+        "en": "Show all the patiens where the search criteria fits"
+      },
+      "position": "middle-right"
+    },
+    {
+      "element-selector": "#patient-list-scroll-target > div > div > div > form > div > button.ehs-button.button-gray.button-default",
+      "title": {
+        "en": "Create a new patient"
+      },
+      "description": {
+        "en": "Create a new patient with prefilled data, which was defined in the search criteria"
+      },
+      "position": "middle-right"
+    }
+  ]
+}

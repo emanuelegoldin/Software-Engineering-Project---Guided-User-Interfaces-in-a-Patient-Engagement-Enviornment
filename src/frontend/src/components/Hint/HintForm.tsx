@@ -10,15 +10,18 @@ import PreviewAndSaveComponent from "../PreviewAndSaveComponent";
 import LanguageNavigationComponent from "../../components/LanguageNavigationComponent";
 import {DocumentType} from '../../structures/Entities';
 import {Col, Container, Form, InputGroup, Row} from "react-bootstrap";
+import {generateHintsEndpoint} from "../../structures/Endpoints";
+import Accordion from "react-bootstrap/Accordion";
 
 interface HintId {
     startElement: string,
     url: string,
     onSubmitEndpoint: string;
     title: string;
+    canEditId: boolean;
 }
 
-const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}) => {
+const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title, canEditId}) => {
     const navigate = useNavigate();
 
     Notiflix.Report.init({
@@ -71,6 +74,25 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
         });
     };
 
+    const handleCopyJSCode = () => {
+        if(!isFormValid(hint)){ return}
+        axios.post(generateHintsEndpoint, hint)
+            .then(response => {
+                if (response.status === 200) {
+                    navigator.clipboard.writeText(response.data).then(() => Notiflix.Notify.info("JavaScript code for the hint has been saved copied to the clipboard!"))
+                } else if (response.status !== 200){
+                    Notiflix.Notify.warning(response.data)
+                }
+            }).catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
+        });
+    }
+
+
     return (
         <>
             <Container>
@@ -84,18 +106,22 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                         <Form.Control
                             type="text"
                             name="page-location"
+                            data-testid={"Hint URL"}
                             value={hint.id["page-location"]}
                             onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
                             className="form-control"
                             placeholder={"Please enter the url of the page"}
+                            disabled={!canEditId}
                             required/>
                         <InputGroup.Text id="addon-wrapping">Start Element Selector</InputGroup.Text>
                         <Form.Control
+                            data-testid={"Hint Start Element Selector"}
                             type="text" name="start-element-click"
                             value={hint.id["start-element-click"]}
                             onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
                             className="form-control"
                             placeholder={"Please enter the trigger element"}
+                            disabled={!canEditId}
                             required/>
                     </InputGroup>
                     <div className="mb-3">
@@ -106,7 +132,9 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                 id={"hint-name"}
                                 data-testid={"Hint Name"}
                                 value={hint.name || ''}
-                                onChange={(e) => handleChange(e.target.value, 'name')}/>
+                                placeholder={"Please enter the name of the hint"}
+                                onChange={(e) => handleChange(e.target.value, 'name')}
+                                required/>
                         </InputGroup>
                         <InputGroup className="mt-3">
                             <InputGroup.Text>Description</InputGroup.Text>
@@ -117,6 +145,8 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                 data-testid={"Hint Description"}
                                 rows={3}
                                 value={hint.description || ''}
+                                placeholder={"Please enter a description"}
+                                required
                                 onChange={(e) => handleChange(e.target.value, 'description')}/>
                         </InputGroup>
                     </div>
@@ -131,20 +161,24 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title}
                                             onClick={handleAddHintElement}>Add Hint Element
                                     </button>
                                     <button type={"button"} className="btn btn-danger something"
-                                            onClick={(e) => handleRemoveHintElement(hint.hints.length - 1)}>Remove Hint
+                                            onClick={() => handleRemoveHintElement(hint.hints.length - 1)}>Remove Hint
                                         Element
                                     </button>
                                 </div>
                             </Col>
                         </Row>
-                        {hint.hints.map((hint, index) => (
-                            <HintElementComponent key={`hint-element-selector-${index}`}
-                                                  hintElement={hint} index={index}
-                                                  handleHintElementChange={handleHintElementChange}
-                                                  handleNestedHintElementChange={handleNestedHintElementChange}/>))}
+                        <Accordion>
+                            {hint.hints.map((hint, index) => (
+                                <HintElementComponent key={`hint-element-selector-${index}`}
+                                                      hintElement={hint} index={index}
+                                                      handleHintElementChange={handleHintElementChange}
+                                                      handleNestedHintElementChange={handleNestedHintElementChange}
+                                                      language={selectedLanguage}/>))}
+                        </Accordion>
                     </div>
                     <PreviewAndSaveComponent previewElements={hint.hints} language={selectedLanguage}
-                                             documentType={DocumentType.HINT}/>
+                                             documentType={DocumentType.HINT}
+                                             handleJSCodeCopy={handleCopyJSCode}/>
                 </form>
             </Container>
         </>

@@ -12,15 +12,17 @@ import StepComponent from "./StepComponent";
 import PreviewAndSaveComponent from "../PreviewAndSaveComponent";
 import {DocumentType} from '../../structures/Entities';
 import Accordion from "react-bootstrap/Accordion";
+import {generateWorkflowsEndpoint} from "../../structures/Endpoints";
 
 interface WorkflowId {
     startElement: string,
     url: string,
     onSubmitEndpoint: string;
     title: string;
+    canEditId: boolean;
 }
 
-const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint, title}) => {
+const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint, title, canEditId}) => {
 
     const navigate = useNavigate();
 
@@ -77,6 +79,24 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
         plainText: false,
     });
 
+    const handleCopyJSCode = () => {
+        if(!isFormValid(workflow)){ return}
+        axios.post(generateWorkflowsEndpoint, workflow)
+            .then(response => {
+                if (response.status === 200) {
+                    navigator.clipboard.writeText(response.data).then(() => Notiflix.Notify.info("JavaScript code for the workflow has been saved copied to the clipboard!"))
+                } else if (response.status !== 200){
+                    Notiflix.Notify.warning(response.data)
+                }
+            }).catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
+        });
+    }
+
 
     return (
         <>
@@ -96,7 +116,8 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             data-testid={"Workflow URL"}
                             value={workflow.id["page-location"]}
                             onChange={(e) => handleNestedChange(e.target.value, 'page-location', 'id')}
-                            required={true}
+                            required
+                            disabled={!canEditId}
                         />
                         <InputGroup.Text>Start Element Selector</InputGroup.Text>
                         <Form.Control
@@ -105,7 +126,8 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             data-testid={"Workflow Start Element Selector"}
                             value={workflow.id["start-element-click"]}
                             onChange={(e) => handleNestedChange(e.target.value, 'start-element-click', 'id')}
-                            required={true}
+                            required
+                            disabled={!canEditId}
                         />
                     </InputGroup>
 
@@ -116,7 +138,8 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             id={"workflow-name"}
                             data-testid={"Workflow Name"}
                             value={workflow.name || ''}
-                            onChange={(e) => handleChange(e.target.value, 'name')}/>
+                            onChange={(e) => handleChange(e.target.value, 'name')}
+                            required/>
                     </InputGroup>
 
                     <InputGroup className="mt-3">
@@ -127,6 +150,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                             data-testid={"Workflow Description"}
                             value={workflow.description || ''}
                             rows={3}
+                            required
                             onChange={(e) => handleChange(e.target.value, 'description')}/>
                     </InputGroup>
                     <div className="mt-3">
@@ -145,7 +169,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
                         </Row>
                         <Accordion>
                             {workflow.steps.map((step, index) => (
-                                <StepComponent key={`step-coermponent-${step.step}`} step={step} index={index}
+                                <StepComponent key={`step-component-${step.step}`} step={step} index={index}
                                                handleStepChange={handleStepChange}
                                                handleNestedStepChange={handleNestedStepChange}
                                                language={selectedLanguage}/>
@@ -154,7 +178,8 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
 
 
                         <PreviewAndSaveComponent previewElements={workflow.steps} language={selectedLanguage}
-                                                 documentType={DocumentType.WORKFLOW}/>
+                                                 documentType={DocumentType.WORKFLOW}
+                                                 handleJSCodeCopy={handleCopyJSCode}/>
                     </div>
                 </Form>
             </Container>
