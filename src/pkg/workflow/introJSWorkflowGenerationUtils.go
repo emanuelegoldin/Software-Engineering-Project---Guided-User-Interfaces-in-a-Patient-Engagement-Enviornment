@@ -7,26 +7,36 @@ import (
 )
 
 const (
-	workflowTemplate = `<script>
-    var intro = introJs();
-    intro.setOptions({
-        steps: [{{range .Steps}}
-            {
-                "title": "{{.Title}}",
-                "intro": "{{.Intro}}",
-                "element": "{{.Element}}",
-                "position": "{{.Position}}",
-                "step": "{{.Step}}",
-                "tooltipClass": "{{.TooltipClass}}"
-            },{{end}}
-        ],
-        nextLabel: "{{.NextLabel}}",
-        prevLabel: "{{.PrevLabel}}",
-        doneLabel: "{{.DoneLabel}}"
-    });
-    intro.start();
-</script>
-`
+	workflowTemplate = `
+	<script>
+	  document.addEventListener('DOMContentLoaded', function() {
+      var startElement = document.getElementById({{.StartElement}});
+      startElement.addEventListener('click', function() {
+        showIntro();
+      });
+
+      function showIntro() {
+		var intro = introJs();
+			intro.setOptions({
+				steps: [{{range .Steps}}
+					{
+						"title": "{{.Title}}",
+						"intro": "{{.Intro}}",
+						"element": "{{.Element}}",
+						"position": "{{.Position}}",
+						"step": "{{.Step}}",
+						"tooltipClass": "{{.TooltipClass}}"
+					},{{end}}
+				],
+				nextLabel: "{{.NextLabel}}",
+				prevLabel: "{{.PrevLabel}}",
+				doneLabel: "{{.DoneLabel}}"
+			});
+			intro.start();
+		  }
+		});
+	</script>
+	`
 )
 
 func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow IntroJSWorkflow) (bytes.Buffer, error) {
@@ -47,13 +57,14 @@ func loadIntroJSGenerationTemplate() (*template.Template, error) {
 
 func generateInternalIntroJSWorkflowRepresentation(workflow *Workflow, introJSSteps []IntroJSStep) IntroJSWorkflow {
 	introJsWorkflow := IntroJSWorkflow{
-		Steps:       introJSSteps,
-		NextLabel:   workflow.Labels.NextLabel,
-		PrevLabel:   workflow.Labels.PrevLabel,
-		DoneLabel:   workflow.Labels.DoneLabel,
-		Name:        workflow.Name,
-		Description: workflow.Description,
-		WorkflowId:  workflow.WorkflowId,
+		Steps:        introJSSteps,
+		NextLabel:    workflow.Labels.NextLabel,
+		PrevLabel:    workflow.Labels.PrevLabel,
+		DoneLabel:    workflow.Labels.DoneLabel,
+		Name:         workflow.Name,
+		Description:  workflow.Description,
+		WorkflowId:   workflow.WorkflowId,
+		StartElement: workflow.WorkflowId.StartElementClick,
 	}
 	return introJsWorkflow
 }
