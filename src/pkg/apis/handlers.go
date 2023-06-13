@@ -114,8 +114,6 @@ func generateIntoJSCode[Doc utils.IntroEntity](w http.ResponseWriter, r *http.Re
 	buf.ReadFrom(r.Body)
 	body := buf.Bytes()
 
-	fmt.Println("Received POST request with body:", string(body))
-
 	document, err := utils.FromJson[Doc]([]byte(body))
 
 	if err != nil {
