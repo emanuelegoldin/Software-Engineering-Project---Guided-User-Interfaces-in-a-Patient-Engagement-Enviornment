@@ -4,7 +4,7 @@ import { IntroJSPreviewProps, PreviewElement} from '../../structures/Entities';
 
 const WorkflowViewer: React.FC<IntroJSPreviewProps> = ({ elements, language, enable, setEnable }) => {
     const [introSteps, setIntroSteps] = useState<IntroStep[]>([]);
-    const [initialStep, setInitialStep] = useState(0);
+    const initialStep = 0;
     const previewDummyId = "id"
 
     const onExit = () => {

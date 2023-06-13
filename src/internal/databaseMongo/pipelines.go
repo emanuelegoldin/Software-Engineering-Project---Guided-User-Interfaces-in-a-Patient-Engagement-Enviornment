@@ -4,17 +4,22 @@ import (
 	"go.mongodb.org/mongo-driver/bson"
 )
 
+const (
+	pageLocationKey = "_id.pageLocation"
+	startElementKey = "_id.startElement"
+)
+
 var (
 	matchPageLocation func(pageLocation string) bson.D = func(pageLocation string) bson.D {
 		return bson.D{
-			{Key: "_id.pageLocation", Value: pageLocation},
+			{Key: pageLocationKey, Value: pageLocation},
 		}
 	}
 
 	matchId func(string, string) bson.D = func(pageLocation string, startElement string) bson.D {
 		return bson.D{
-			{Key: "_id.pageLocation", Value: pageLocation},
-			{Key: "_id.startElement", Value: startElement},
+			{Key: pageLocationKey, Value: pageLocation},
+			{Key: startElementKey, Value: startElement},
 		}
 	}
 
@@ -57,7 +62,7 @@ var (
 
 	sortDocumentsByPageLocation func() bson.D = func() bson.D {
 		return bson.D{
-			{Key: "_id.pageLocation", Value: 1},
+			{Key: pageLocationKey, Value: 1},
 		}
 	}
 )

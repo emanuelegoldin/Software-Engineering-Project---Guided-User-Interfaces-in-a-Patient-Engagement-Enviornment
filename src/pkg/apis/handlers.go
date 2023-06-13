@@ -1,4 +1,3 @@
-// TODO: return response and/or error; handle error in root handler
 package apis
 
 import (

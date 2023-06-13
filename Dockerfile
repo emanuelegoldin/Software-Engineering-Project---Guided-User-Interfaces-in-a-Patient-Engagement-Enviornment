@@ -1,4 +1,4 @@
-FROM golang:1.20.3-alpine3.17 as build-satge
+FROM golang:1.20.3-alpine3.17 AS build-satge
 
 WORKDIR /src
 
@@ -19,7 +19,7 @@ COPY ./src/pkg ./pkg/
 # Build static binary
 RUN CGO_ENABLED=0 GOOS=linux go build -o ./app ./cmd
 
-FROM scratch as release
+FROM scratch AS release
 
 WORKDIR /
 USER go

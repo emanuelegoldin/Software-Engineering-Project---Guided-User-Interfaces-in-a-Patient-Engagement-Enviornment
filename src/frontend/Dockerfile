@@ -1,4 +1,4 @@
-FROM node:20-alpine3.16 as build-stage
+FROM node:20-alpine3.16 AS build-stage
 
 WORKDIR /react-ui
 

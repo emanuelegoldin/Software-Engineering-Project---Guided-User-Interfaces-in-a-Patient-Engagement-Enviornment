@@ -49,7 +49,7 @@ func getHintByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 
 	hint, err := Database.GetHintByIdAndLanguage(hintID, language)
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
+		http.Error(w, genericErrorMessage+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, hint)
@@ -72,7 +72,7 @@ func getHintById(w http.ResponseWriter, r *http.Request) {
 
 	hint, err := Database.GetHintById(hintID)
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
+		http.Error(w, genericErrorMessage+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, hint)
@@ -83,7 +83,7 @@ func getHintById(w http.ResponseWriter, r *http.Request) {
 func createHint(w http.ResponseWriter, r *http.Request) {
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
-		http.Error(w, "Error reading request body", http.StatusBadRequest)
+		http.Error(w, errorReadingBodyMessage, http.StatusBadRequest)
 		return
 	}
 
@@ -109,7 +109,7 @@ func createHint(w http.ResponseWriter, r *http.Request) {
 func deleteHint(w http.ResponseWriter, r *http.Request) {
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
-		http.Error(w, "Error reading request body", http.StatusBadRequest)
+		http.Error(w, errorReadingBodyMessage, http.StatusBadRequest)
 		return
 	}
 
@@ -134,7 +134,7 @@ func deleteHint(w http.ResponseWriter, r *http.Request) {
 	err = Database.DeleteHint(hintID)
 
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
+		http.Error(w, genericErrorMessage+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, "Hint has been deleted successfully")
@@ -143,7 +143,7 @@ func deleteHint(w http.ResponseWriter, r *http.Request) {
 func replaceHint(w http.ResponseWriter, r *http.Request) {
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
-		http.Error(w, "Error reading request body", http.StatusBadRequest)
+		http.Error(w, errorReadingBodyMessage, http.StatusBadRequest)
 		return
 	}
 	hint, err := Hint.FromJson([]byte(body))

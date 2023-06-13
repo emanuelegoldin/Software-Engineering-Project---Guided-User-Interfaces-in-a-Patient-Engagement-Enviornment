@@ -1,4 +1,3 @@
-// TODO: verify that the endpoints are correctly formatted (check api)
 const apiBase = process.env.API_BASE_URL || 'http://localhost:8080';
 
 // Workflow endpoints

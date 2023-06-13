@@ -43,7 +43,7 @@ func getWorkflowById(w http.ResponseWriter, r *http.Request) {
 
 	workflow, err := Database.GetWorkflowById(workflowID)
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
+		http.Error(w, genericErrorMessage+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, workflow)
@@ -69,7 +69,7 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 
 	workflow, err := Database.GetWorkflowByIdAndLanguage(workflowID, language)
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
+		http.Error(w, genericErrorMessage+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, workflow)
@@ -80,7 +80,7 @@ func getWorkflowByIdAndLanguage(w http.ResponseWriter, r *http.Request) {
 func createWorkflow(w http.ResponseWriter, r *http.Request) {
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
-		http.Error(w, "Error reading request body", http.StatusBadRequest)
+		http.Error(w, errorReadingBodyMessage, http.StatusBadRequest)
 		return
 	}
 
@@ -104,7 +104,7 @@ func createWorkflow(w http.ResponseWriter, r *http.Request) {
 func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
-		http.Error(w, "Error reading request body", http.StatusBadRequest)
+		http.Error(w, errorReadingBodyMessage, http.StatusBadRequest)
 		return
 	}
 	workflow, err := Workflow.FromJson([]byte(body))
@@ -129,7 +129,7 @@ func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
 func deleteWorkflow(w http.ResponseWriter, r *http.Request) {
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
-		http.Error(w, "Error reading request body", http.StatusBadRequest)
+		http.Error(w, errorReadingBodyMessage, http.StatusBadRequest)
 		return
 	}
 
@@ -154,7 +154,7 @@ func deleteWorkflow(w http.ResponseWriter, r *http.Request) {
 	err = Database.DeleteWorkflow(workflowID)
 
 	if err != nil {
-		http.Error(w, "Error occurred: "+err.Error(), http.StatusFailedDependency)
+		http.Error(w, genericErrorMessage+err.Error(), http.StatusFailedDependency)
 	}
 
 	SendResult(w, "Workflow has been deleted successfully")
