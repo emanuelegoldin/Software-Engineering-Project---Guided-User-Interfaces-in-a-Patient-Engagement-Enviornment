@@ -11,13 +11,12 @@ import (
 )
 
 const (
-	validWorkflowFile               = "../workflows/physician-overview-search-criteria.json"
-	validWorkflowFileWithExistingID = "../workflows/physician-overview-search-criteria-with-test-id.json"
-	malformedWorkflowFile           = "../workflows/malformed-workflow-steps.json"
-	validHintFile                   = "../hints/physician-laboratory-hints.json"
-	malformedHintFile               = "../hints/invalid-hint.json"
-	validPayload                    = `{"url": "/something", "startElement": "element"}`
-	malformedPayload                = `{"malformed": "/something", "malformed": "element"}`
+	validWorkflowFile     = "../workflows/physician-overview-search-criteria.json"
+	malformedWorkflowFile = "../workflows/malformed-workflow-steps.json"
+	validHintFile         = "../hints/physician-laboratory-hints.json"
+	malformedHintFile     = "../hints/invalid-hint.json"
+	validPayload          = `{"url": "/something", "startElement": "element"}`
+	malformedPayload      = `{"malformed": "/something", "malformed": "element"}`
 )
 
 func TestMain(m *testing.M) {
@@ -94,8 +93,6 @@ func TestSuiteWorkingDB(t *testing.T) {
 	t.Run("Replace an existing workflow with valid body", testReplaceWorkflow)
 	t.Run("Replace an existing workflow with malformed body should return bad request", testReplaceWorkflowMalformedBody)
 	t.Run("Replace an existing workflow with empty body should return bad request", testReplaceWorkflowEmptyBody)
-	t.Run("Replace an existing workflow with an id that already exist should return bad request", testReplaceWorkflowWithDifferentButExistingId)
-	t.Run("Replace an existing workflow with an id that does not already exist should return OK", testReplaceWorkflowWithDifferentButNonExistingId)
 	t.Run("Delete an existing workflow", testDeleteWorkflow)
 	t.Run("Delete a workflow with malformed body should return bad request", testDeleteWorkflowMalformedBody)
 	t.Run("Delete a workflow with empty body should return bad request", testDeleteWorkflowEmptyBody)
@@ -272,24 +269,18 @@ func testCreateWorkflowDBError(t *testing.T) {
 
 func testReplaceWorkflow(t *testing.T) {
 	jsonData, _ := os.ReadFile(validWorkflowFile)
-
-	replacementJson := `{"oldId": {"page-location": "group/physician-portal/overview", "start-element-click": "on-load"}, "workflow": ` + string(jsonData) + `}`
-
-	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte(replacementJson)))
+	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer(jsonData))
 	req.Header.Set("Content-Type", "application/json; charset=UTF-8")
 
 	response := executeRequest(req)
 	if response.Result().StatusCode != http.StatusOK {
-		t.Errorf("Expected status code %d. Got %d\n%s\n", http.StatusOK, response.Result().StatusCode, response.Body.String())
+		t.Errorf("Expected status code %d. Got %d\n", http.StatusOK, response.Result().StatusCode)
 	}
 }
 
 func testReplaceWorkflowMalformedBody(t *testing.T) {
 	jsonData, _ := os.ReadFile(malformedWorkflowFile)
-
-	replacementJson := `{"oldId": {"page-location": "group/physician-portal/overview", "start-element-click": "on-load"}, "workflow": ` + string(jsonData) + `}`
-
-	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte(replacementJson)))
+	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer(jsonData))
 	req.Header.Set("Content-Type", "application/json; charset=UTF-8")
 
 	response := executeRequest(req)
@@ -298,45 +289,8 @@ func testReplaceWorkflowMalformedBody(t *testing.T) {
 	}
 }
 
-func testReplaceWorkflowWithDifferentButExistingId(t *testing.T) {
-
-	// region replace workflow with different but existing id
-	jsonData, _ := os.ReadFile(validWorkflowFileWithExistingID)
-
-	replacementJson := `{"oldId": {"page-location": "/workflow/guidance", "start-element-click": "on-load"}, "workflow": ` + string(jsonData) + `}`
-
-	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte(replacementJson)))
-	req.Header.Set("Content-Type", "application/json; charset=UTF-8")
-
-	response := executeRequest(req)
-	if response.Result().StatusCode != http.StatusBadRequest {
-		t.Errorf("Expected status code %d. Got %d\n%s\n", http.StatusOK, response.Result().StatusCode, response.Body.String())
-	}
-	// endregion
-}
-
-func testReplaceWorkflowWithDifferentButNonExistingId(t *testing.T) {
-
-	// region replace workflow with different but existing id
-	jsonData, _ := os.ReadFile(validWorkflowFile)
-
-	replacementJson := `{"oldId": {"page-location": "non-existing", "start-element-click": "on-load"}, "workflow": ` + string(jsonData) + `}`
-
-	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte(replacementJson)))
-	req.Header.Set("Content-Type", "application/json; charset=UTF-8")
-
-	response := executeRequest(req)
-	if response.Result().StatusCode != http.StatusOK {
-		t.Errorf("Expected status code %d. Got %d\n%s\n", http.StatusOK, response.Result().StatusCode, response.Body.String())
-	}
-	// endregion
-}
-
 func testReplaceWorkflowEmptyBody(t *testing.T) {
-
-	replacementJson := `{"oldId": {"page-location": "group/physician-portal/overview", "start-element-click": "on-load"}, "workflow": {}}`
-
-	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte(replacementJson)))
+	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte{}))
 
 	response := executeRequest(req)
 	if response.Result().StatusCode != http.StatusBadRequest {
@@ -346,10 +300,7 @@ func testReplaceWorkflowEmptyBody(t *testing.T) {
 
 func testReplaceWorkflowDBError(t *testing.T) {
 	jsonData, _ := os.ReadFile(validWorkflowFile)
-
-	replacementJson := `{"oldId": {"page-location": "group/physician-portal/overview", "start-element-click": "on-load"}, "workflow": ` + string(jsonData) + `}`
-
-	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer([]byte(replacementJson)))
+	req, _ := http.NewRequest("POST", "/replaceWorkflow", bytes.NewBuffer(jsonData))
 	req.Header.Set("Content-Type", "application/json; charset=UTF-8")
 
 	response := executeRequest(req)
