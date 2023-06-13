@@ -23,10 +23,9 @@ const StepComponent: React.FC<StepProps> = ({
                                             }) => {
 
 
-
     return (
         <Accordion.Item className={"step-item"} eventKey={`${index}`} key={`step-item-${index}`}
-                        data-testid={'step-item'}
+                        data-testid={`step-item-${index}`}
                         id={`step-item-${index}`}>
             <Accordion.Header id={`accordion-step-${index}`}>Step {index + 1} {step["element-selector"] === '' ?
                 (<span></span>) : (
@@ -75,7 +74,7 @@ const StepComponent: React.FC<StepProps> = ({
                 <InputGroup className="mt-3">
                     <InputGroup.Text>Step Number</InputGroup.Text>
                     <Form.Control type="number" disabled={true} id={`step-${index}`} value={step.step}
-                                    data-testid={`step-${index}`}
+                                  data-testid={`step-${index}`}
                                   onChange={e => handleStepChange(e.target.value, 'step', index)}/>
                 </InputGroup>
             </Accordion.Body>

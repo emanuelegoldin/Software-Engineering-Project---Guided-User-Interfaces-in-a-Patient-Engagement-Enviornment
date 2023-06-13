@@ -54,7 +54,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title,
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
-        if (!isFormValid(hint)) {
+        if (!isFormValid(hint).isValid) {
             return
         }
         axios.post(onSubmitEndpoint, hint)
@@ -75,7 +75,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title,
     };
 
     const handleCopyJSCode = () => {
-        if(!isFormValid(hint)){ return}
+        if(!isFormValid(hint).isValid){ return}
         axios.post(generateHintsEndpoint, {document: hint, lang: selectedLanguage})
             .then(response => {
                 if (response.status === 200) {
@@ -86,7 +86,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title,
             }).catch((err) => {
             Notiflix.Report.failure(
                 "Error",
-                err.response.data,
+                err.response,
                 "Okay"
             );
         });

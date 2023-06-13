@@ -52,7 +52,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
     }
 
     const handleSubmit = (e: React.FormEvent) => {
-        console.log(workflow);
+
         e.preventDefault();
         if (!isFormValid(workflow)) {
             return
@@ -91,7 +91,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
             }).catch((err) => {
             Notiflix.Report.failure(
                 "Error",
-                err.response.data,
+                err.response,
                 "Okay"
             );
         });

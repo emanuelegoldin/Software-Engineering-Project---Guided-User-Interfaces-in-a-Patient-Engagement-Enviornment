@@ -8,6 +8,7 @@ import {deleteHintEndpoint, deleteWorkflowEndpoint} from '../structures/Endpoint
 
 const DesktopPage: React.FC<HintsAndWorkflowsInfo> = ({workflows, hints}) => {
 
+
     return (
         <>
             <Container className={"mt-3"}>
@@ -15,7 +16,7 @@ const DesktopPage: React.FC<HintsAndWorkflowsInfo> = ({workflows, hints}) => {
                     <Col>
                         <Row>
                             <Col>
-                                <h2>Workflows</h2>
+                                <h2 data-testid={'workflows'}>Workflows</h2>
                             </Col>
                             <Col>
                                 <div className='float-end'>

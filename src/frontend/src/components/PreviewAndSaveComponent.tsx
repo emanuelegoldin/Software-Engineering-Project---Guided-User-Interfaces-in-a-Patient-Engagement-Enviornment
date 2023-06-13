@@ -24,9 +24,9 @@ const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previ
             <Container>
                 <Navbar.Brand href=""></Navbar.Brand>
                 <div className={"d-flex gap-2"}>
-                    <Button id={"save-submit-button"} type="submit" className="btn-success float-end">Save</Button>
-                    <Button onClick={preview}>Preview</Button>
-                    <Button onClick={handleJSCodeCopy} className="btn-secondary float-end" >Copy JS Code</Button>
+                    <Button data-testid={"submit-button"} id={"save-submit-button"} type="submit" className="btn-success float-end">Save</Button>
+                    <Button data-testid={"preview-button"} onClick={preview}>Preview</Button>
+                    <Button data-testid={"copy-js-code-button"} onClick={handleJSCodeCopy} className="btn-secondary float-end" >Copy JS Code</Button>
                     <PreviewModal key={`preview-and-save-component`} show={showPreview} onHide={() => setShowPreview(false)} elements={previewElements} language={language} documentType={documentType}/>
                 </div>
             </Container>

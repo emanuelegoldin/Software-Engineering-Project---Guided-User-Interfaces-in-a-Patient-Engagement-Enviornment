@@ -24,6 +24,7 @@ const PreviewModal: React.FC<PreviewProps> = ({show, onHide, documentType, eleme
         <>
             <Modal
                 key={`preview-modal-${documentType}-${language}-${show}`}
+                data-testid={`preview-modal-${documentType}-${language}-${show}`}
                 show={show}
                 onHide={onCloseModal}
                 size="lg"

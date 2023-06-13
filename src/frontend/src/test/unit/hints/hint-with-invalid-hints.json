@@ -1,0 +1,59 @@
+{
+    "type": "hint-guidance",
+    "id": {
+        "page-location": "/group/physician-portal/laboratory-results",
+        "start-element-click": "on-load"
+    },
+    "name": "Laboratory Results",
+    "description": "Hints for the labortatory results",
+    "hints": [
+        {
+            "element-selector": "",
+            "title": {
+                "en": "Search by First Name",
+                "de": "Vorname"
+            },
+            "description": {
+                "en": "Search the laboratory results by the patients first name",
+                "de": "Nachname"
+            },
+            "position": "middle-right"
+        },
+        {
+            "element-selector": "#patient-list-scroll-target > div > div > div > form > div > div.ehs-input-field-wrapper.lastname > div > label > input",
+            "title": {
+                "en": "",
+                "de": "Nachname"
+            },
+            "description": {
+                "en": "Search the laboratory results by the patients last name",
+                "de": "Nachname"
+            },
+            "position": "middle-right"
+        },
+        {
+            "element-selector": "#patient-list-scroll-target > div > div > div > form > div > div:nth-child(4) > div > label > input",
+            "title": {
+                "en": "Selection of Date of Birth",
+                "de": "Geburtsdatum"
+            },
+            "description": {
+                "en": "Search the laboratory results by the patients birth date",
+                "de": "Geburtsdatum"
+            },
+            "position": "middle-right"
+        },
+        {
+            "element-selector": "#downshift-0-input",
+            "title": {
+                "en": "Search by Gender",
+                "de": "Geschlecht"
+            },
+            "description": {
+                "en": "Gender",
+                "de": ""
+            },
+            "position": "middle-right"
+        }
+    ]
+}
