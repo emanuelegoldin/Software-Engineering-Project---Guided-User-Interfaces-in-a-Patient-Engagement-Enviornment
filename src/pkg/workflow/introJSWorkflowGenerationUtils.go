@@ -28,9 +28,9 @@ const (
 						"tooltipClass": "{{.TooltipClass}}"
 					},{{end}}
 				],
-				nextLabel: "{{.NextLabel}}",
-				prevLabel: "{{.PrevLabel}}",
-				doneLabel: "{{.DoneLabel}}"
+				nextLabel: "→",
+				prevLabel: "←",
+				doneLabel: "×"
 			});
 			intro.start();
 		  }

@@ -3,7 +3,6 @@ package hint
 import (
 	"bytes"
 	"errors"
-	"fmt"
 	"html/template"
 )
 
@@ -69,7 +68,6 @@ func getIntroJSHintElementsFromHint(hint *Hint, languageCode string) ([]IntroJSH
 	if len(hint.Hints) == 0 {
 		return introJSHintElements, errors.New("no hintElements in given hint")
 	}
-	fmt.Print("*************************************HINT**********************\n", hint.Hints)
 	for _, hintElement := range hint.Hints {
 		introJSHintElement := IntroJSHintElement{
 			Element:  hintElement.ElementSelector,
