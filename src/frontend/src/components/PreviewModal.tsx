@@ -13,7 +13,7 @@ const PreviewModal: React.FC<PreviewProps> = ({show, onHide, documentType, eleme
     function startPreview(): void {
         setEnabled(!enabled);
         if (documentType === DocumentType.HINT) {
-            buttonLabel === 'Activate hints' ? setButtonLabel('Deactivate hints') : setButtonLabel('Activate hints}');
+            buttonLabel === 'Activate hints' ? setButtonLabel('Deactivate hints') : setButtonLabel('Activate hints');
         }
     }
 
