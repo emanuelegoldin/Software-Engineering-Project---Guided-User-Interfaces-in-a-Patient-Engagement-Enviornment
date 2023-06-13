@@ -8,14 +8,21 @@ COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/var/cache/npm\
     npm ci --ignore-scripts
 
-COPY . .
+COPY ./src ./src
+COPY ./public ./public
+COPY ./tsconfig.json ./
 
 RUN npm run build
 
 FROM nginx:1.23.4-alpine3.17-slim
-EXPOSE 3000 80
-ENTRYPOINT [ "nginx", "-g", "daemon off;" ]
+RUN addgroup -S nonroot \
+    && adduser -S nonroot -G nonroot
+
 RUN rm -rf /usr/share/nginx/html/*
 
 COPY ./nginx.conf /etc/nginx/nginx.conf
 COPY --from=build-stage /react-ui/build/ /usr/share/nginx/html
+
+USER nonroot
+EXPOSE 3000 80
+ENTRYPOINT [ "nginx", "-g", "daemon off;" ]
