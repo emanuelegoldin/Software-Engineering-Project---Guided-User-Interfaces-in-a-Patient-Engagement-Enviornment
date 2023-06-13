@@ -26,13 +26,13 @@ test('renders create workflow form and handles input', async () => {
 
 
         await driver.findElement(By.id('workflow-name')).sendKeys('Workflow test name english');
-        await driver.findElement(By.id('workflow-url')).sendKeys('/guidance/test/test');
+        await driver.findElement(By.id('workflow-url')).sendKeys('guidance/test/test');
         await driver.findElement(By.id('workflow-start-element-selector')).sendKeys('#on-load');
-        await driver.findElement(By.id("workflow-description")).sendKeys('Test description english');
+        await driver.findElement(By.css('body div#root div.container form div.mt-3 div.ck.ck-reset.ck-editor.ck-rounded-corners div.ck.ck-editor__main div.ck.ck-content.ck-editor__editable.ck-rounded-corners.ck-editor__editable_inline.ck-blurred')).sendKeys('Test description english');
 
 
-        // scroll to top
-        await driver.executeScript("window.scrollTo(0, 0)");
+        // scroll to bottom
+        await driver.executeScript("window.scrollTo(0, document.body.scrollHeight)");
         // click step
         await driver.findElement(By.id('add-step-button')).click();
         await driver.manage().setTimeouts({implicit: 500});
@@ -51,8 +51,13 @@ test('renders create workflow form and handles input', async () => {
 
         const workflow_start_element_selector = await driver.findElement(By.id('workflow-start-element-selector')).getAttribute('value');
 
-        expect(workflow_url).toBe('/guidance/test/test');
+        expect(workflow_url).toBe('guidance/test/test');
         expect(workflow_start_element_selector).toBe('#on-load');
+
+        await driver.findElement(By.id('workflow-name')).sendKeys('Workflow test name german');
+        await driver.findElement(By.id('workflow-url')).sendKeys('guidance/test/test');
+        await driver.findElement(By.id('workflow-start-element-selector')).sendKeys('#on-load');
+        await driver.findElement(By.css('body div#root div.container form div.mt-3 div.ck.ck-reset.ck-editor.ck-rounded-corners div.ck.ck-editor__main div.ck.ck-content.ck-editor__editable.ck-rounded-corners.ck-editor__editable_inline.ck-blurred')).sendKeys('Test description german');
 
         await driver.manage().setTimeouts({implicit: 500});
         const step_0_element_selector = await driver.findElement(By.id('element-selector-0')).getAttribute('value');
@@ -63,7 +68,7 @@ test('renders create workflow form and handles input', async () => {
         await driver.findElement(By.css('#step-item-0.accordion-item div.accordion-collapse.collapse.show div.accordion-body div.mt-3 div.ck.ck-reset.ck-editor.ck-rounded-corners div.ck.ck-editor__main div.ck.ck-content.ck-editor__editable.ck-rounded-corners.ck-editor__editable_inline.ck-blurred')).sendKeys('Step 0 description german');
 
         // scroll down to create workflow button
-        await driver.executeScript("window.scrollTo(0, 0)");
+        await driver.executeScript('window.scrollTo(0, document.body.scrollHeight);');
 
         await driver.sleep(1000);
 
@@ -72,12 +77,6 @@ test('renders create workflow form and handles input', async () => {
 
         await driver.findElement(By.id('add-step-button')).click();
         await driver.manage().setTimeouts({implicit: 500});
-
-        // scroll bottom
-        await driver.executeScript("window.scrollTo(0, document.body.scrollHeight)");
-
-        await driver.sleep(1000);
-
         await driver.findElement(By.css('#accordion-step-1 > button')).click();
         await driver.findElement(By.id('element-selector-1')).sendKeys('#step1-selector');
         await driver.findElement(By.id('title-de-1')).sendKeys('Step 1 title german');

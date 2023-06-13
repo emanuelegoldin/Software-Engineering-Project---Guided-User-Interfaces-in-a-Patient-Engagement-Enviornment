@@ -28,7 +28,8 @@ const (
 	workflowStartElement = "guidanceStart"
 	hintPageLocation     = "location"
 	hintStartElement     = "start-element"
-	expected             = "./dummies/expected"
+
+	expected = "./dummies/expected"
 )
 
 var (

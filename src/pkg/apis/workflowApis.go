@@ -107,39 +107,18 @@ func replaceWorkflow(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Error reading request body", http.StatusBadRequest)
 		return
 	}
-
-	replacementWorkflow, err := Workflow.FromReplacementJson([]byte(body))
+	workflow, err := Workflow.FromJson([]byte(body))
 
 	if err != nil {
 		http.Error(w, "Could not create workflow: "+err.Error(), http.StatusBadRequest)
 		return
 	}
 
-	if replacementWorkflow.OldId != replacementWorkflow.Workflow.WorkflowId {
-		if val, _ := Database.WorkflowByIdExists(replacementWorkflow.Workflow.WorkflowId); val {
-			http.Error(w, "Workflow with given ID already exists", http.StatusBadRequest)
-			return
-		}
+	err = Database.ReplaceWorkflow(workflow)
 
-		err = Database.DeleteWorkflow(replacementWorkflow.OldId)
-		if err != nil {
-			http.Error(w, "Could not delete old workflow: "+err.Error(), http.StatusFailedDependency)
-			return
-		}
-
-		err = Database.CreateWorkflow(replacementWorkflow.Workflow)
-
-		if err != nil {
-			http.Error(w, "Could not store workflow: "+err.Error(), http.StatusFailedDependency)
-			return
-		}
-	} else {
-		err = Database.ReplaceWorkflow(replacementWorkflow.Workflow)
-
-		if err != nil {
-			http.Error(w, "Could not store workflow: "+err.Error(), http.StatusFailedDependency)
-			return
-		}
+	if err != nil {
+		http.Error(w, "Could not store workflow: "+err.Error(), http.StatusFailedDependency)
+		return
 	}
 
 	SendResult(w, "Workflow has been created successfully")
