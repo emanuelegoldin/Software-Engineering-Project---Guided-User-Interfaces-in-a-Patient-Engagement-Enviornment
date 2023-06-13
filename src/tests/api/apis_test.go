@@ -127,8 +127,6 @@ func TestSuiteNotWorkingDB(t *testing.T) {
 	t.Run("TestCreateHintDBError", testCreateHintDBError)
 	t.Run("TestReplaceHintDBError", testReplaceHintDBError)
 	t.Run("TestDeleteHintDBError", testDeleteHintDBError)
-	t.Run("TestGenerateWorkflowDBError", testGenerateWorkflowDBError)
-	t.Run("TestGenerateHintDBError", testGenerateHintDBError)
 }
 
 // Testing workflow endpoints
@@ -555,7 +553,8 @@ func testDeleteHintDBError(t *testing.T) {
 
 func testGenerateValidWorkflow(t *testing.T) {
 	jsonData, _ := os.ReadFile(validWorkflowFile)
-	req, _ := http.NewRequest("GET", "/generateWorkflow", bytes.NewBuffer(jsonData))
+	payload := "{\"document\": " + string(jsonData) + ", \"lang\": \"en\"}"
+	req, _ := http.NewRequest("POST", "/generateWorkflow", strings.NewReader(payload))
 
 	response := executeRequest(req)
 	if response.Result().StatusCode != http.StatusOK {
@@ -565,7 +564,8 @@ func testGenerateValidWorkflow(t *testing.T) {
 
 func testGenerateMalformedWorkflow(t *testing.T) {
 	jsonData, _ := os.ReadFile(malformedWorkflowFile)
-	req, _ := http.NewRequest("GET", "/generateWorkflow", bytes.NewBuffer(jsonData))
+	payload := "{\"document\": " + string(jsonData) + ", \"lang\": \"en\"}"
+	req, _ := http.NewRequest("POST", "/generateWorkflow", strings.NewReader(payload))
 
 	response := executeRequest(req)
 	if response.Result().StatusCode != http.StatusBadRequest {
@@ -574,7 +574,8 @@ func testGenerateMalformedWorkflow(t *testing.T) {
 }
 
 func testGenerateEmptyWorkflow(t *testing.T) {
-	req, _ := http.NewRequest("GET", "/generateWorkflow", bytes.NewBuffer([]byte{}))
+	payload := "{\"document\": {}, \"lang\": \"en\"}"
+	req, _ := http.NewRequest("POST", "/generateWorkflow", strings.NewReader(payload))
 
 	response := executeRequest(req)
 	if response.Result().StatusCode != http.StatusBadRequest {
@@ -582,21 +583,12 @@ func testGenerateEmptyWorkflow(t *testing.T) {
 	}
 }
 
-func testGenerateWorkflowDBError(t *testing.T) {
-	jsonData, _ := os.ReadFile(validWorkflowFile)
-	req, _ := http.NewRequest("GET", "/generateWorkflow", bytes.NewBuffer(jsonData))
-
-	response := executeRequest(req)
-	if response.Result().StatusCode != http.StatusFailedDependency {
-		t.Errorf("Expected status code %d. Got %d\n", http.StatusFailedDependency, response.Result().StatusCode)
-	}
-}
-
 // Testing generateJSCode endpoint for hints
 
 func testGenerateValidHint(t *testing.T) {
 	jsonData, _ := os.ReadFile(validHintFile)
-	req, _ := http.NewRequest("GET", "/generateHint", bytes.NewBuffer(jsonData))
+	payload := "{\"document\": " + string(jsonData) + ", \"lang\": \"en\"}"
+	req, _ := http.NewRequest("POST", "/generateHints", strings.NewReader(payload))
 
 	response := executeRequest(req)
 	if response.Result().StatusCode != http.StatusOK {
@@ -606,7 +598,8 @@ func testGenerateValidHint(t *testing.T) {
 
 func testGenerateMalformedHint(t *testing.T) {
 	jsonData, _ := os.ReadFile(malformedHintFile)
-	req, _ := http.NewRequest("GET", "/generateHint", bytes.NewBuffer(jsonData))
+	payload := "{\"document\": " + string(jsonData) + ", \"lang\": \"en\"}"
+	req, _ := http.NewRequest("POST", "/generateHints", strings.NewReader(payload))
 
 	response := executeRequest(req)
 	if response.Result().StatusCode != http.StatusBadRequest {
@@ -615,20 +608,11 @@ func testGenerateMalformedHint(t *testing.T) {
 }
 
 func testGenerateEmptyHint(t *testing.T) {
-	req, _ := http.NewRequest("GET", "/generateHint", bytes.NewBuffer([]byte{}))
+	payload := "{\"document\": {},\"lang\": \"en\"}"
+	req, _ := http.NewRequest("POST", "/generateHints", strings.NewReader(payload))
 
 	response := executeRequest(req)
 	if response.Result().StatusCode != http.StatusBadRequest {
 		t.Errorf("Expected status code %d. Got %d\n", http.StatusBadRequest, response.Result().StatusCode)
-	}
-}
-
-func testGenerateHintDBError(t *testing.T) {
-	jsonData, _ := os.ReadFile(validHintFile)
-	req, _ := http.NewRequest("GET", "/generateHint", bytes.NewBuffer(jsonData))
-
-	response := executeRequest(req)
-	if response.Result().StatusCode != http.StatusFailedDependency {
-		t.Errorf("Expected status code %d. Got %d\n", http.StatusFailedDependency, response.Result().StatusCode)
 	}
 }

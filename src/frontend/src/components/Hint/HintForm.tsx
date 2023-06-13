@@ -76,7 +76,7 @@ const HintForm: React.FC<HintId> = ({startElement, url, onSubmitEndpoint, title,
 
     const handleCopyJSCode = () => {
         if(!isFormValid(hint)){ return}
-        axios.post(generateHintsEndpoint, hint)
+        axios.post(generateHintsEndpoint, {document: hint, lang: selectedLanguage})
             .then(response => {
                 if (response.status === 200) {
                     navigator.clipboard.writeText(response.data).then(() => Notiflix.Notify.info("JavaScript code for the hint has been saved copied to the clipboard!"))

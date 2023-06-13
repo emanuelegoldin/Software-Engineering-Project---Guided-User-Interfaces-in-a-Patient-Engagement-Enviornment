@@ -1,7 +1,7 @@
 package apis
 
 import (
-	"bytes"
+	"encoding/json"
 	"fmt"
 	"log"
 	"net/http"
@@ -109,21 +109,20 @@ func endpointHandler(w http.ResponseWriter, r *http.Request) error {
 }
 
 func generateIntoJSCode[Doc utils.IntroEntity](w http.ResponseWriter, r *http.Request) {
-	buf := new(bytes.Buffer)
-	buf.ReadFrom(r.Body)
-	body := buf.Bytes()
-
-	fmt.Println("Received POST request with body:", string(body))
-
-	document, err := utils.FromJson[Doc](body)
+	var payload struct {
+		Document Doc
+		Lang     string
+	}
+	err := json.NewDecoder(r.Body).Decode(&payload)
 
 	if err != nil {
 		w.WriteHeader(http.StatusBadRequest)
 		w.Write([]byte(err.Error()))
 	}
 
-	introJSCode, err := document.GenerateIntroJSCode("en")
+	introJSCode, err := payload.Document.GenerateIntroJSCode(payload.Lang)
 	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
 		w.Write([]byte(err.Error()))
 	}
 
