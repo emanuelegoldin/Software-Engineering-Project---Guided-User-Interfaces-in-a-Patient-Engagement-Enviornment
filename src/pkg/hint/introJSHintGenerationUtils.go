@@ -20,7 +20,7 @@ const (
 		intro.setOptions({
 			hints: [{{range .HintElements}}
 				{
-					"hint": "{{.Hint}}",
+					"hint": "<h1>{{.Title}}</h1>{{.Hint}}",
 					"element": "{{.Element}}",
 					"hintPosition": "{{.Position}}"
 				},{{end}}
@@ -73,6 +73,7 @@ func getIntroJSHintElementsFromHint(hint *Hint, languageCode string) ([]IntroJSH
 			Element:  hintElement.ElementSelector,
 			Position: hintElement.Position,
 			Hint:     hintElement.Description[languageCode],
+			Title:    hintElement.Title[languageCode],
 		}
 		introJSHintElements = append(introJSHintElements, introJSHintElement)
 	}
