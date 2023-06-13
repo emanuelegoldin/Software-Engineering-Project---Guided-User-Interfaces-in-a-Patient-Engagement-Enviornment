@@ -4,7 +4,7 @@ import {Workflow} from "../components/Workflow/Workflow";
 import {Hint} from "../components/Hint/Hint";
 
 
-export function hasInvalidBaseInformation(item: Workflow | Hint ){
+export function hasInvalidBaseInformation(item: Workflow | Hint) {
     return !(item.name && item.description && item.id["page-location"] && item.id["start-element-click"])
 }
 
@@ -18,7 +18,7 @@ export function mapHasInvalidValue(description: { [key: string]: string }): bool
 }
 
 export function hasInvalidDescription(items: HintElement[] | Step[] | undefined): boolean {
-    if(items === undefined) return true;
+    if (items === undefined) return true;
     for (const item of items) {
         if (mapHasInvalidValue(item.description)) {
             return true;
@@ -28,7 +28,7 @@ export function hasInvalidDescription(items: HintElement[] | Step[] | undefined)
 }
 
 export function hasInvalidTitle(items: HintElement[] | Step[] | undefined): boolean {
-    if(items === undefined) return true;
+    if (items === undefined) return true;
     for (const item of items) {
         if (mapHasInvalidValue(item.title)) {
             return true;
@@ -38,7 +38,7 @@ export function hasInvalidTitle(items: HintElement[] | Step[] | undefined): bool
 }
 
 export function hasInvalidElementSelector(items: HintElement[] | Step[] | undefined): boolean {
-    if(items === undefined) return true;
+    if (items === undefined) return true;
     for (const item of items) {
         if (!item["element-selector"]) {
             return true;
@@ -47,9 +47,11 @@ export function hasInvalidElementSelector(items: HintElement[] | Step[] | undefi
     return false;
 }
 
-export 	const isValidUrl = (urlString: string | undefined)=> {
-    if(urlString === undefined) return false;
+export const validURLRegex = /^(\/\w(\w|[-+_])*){2,10}$/i;
+
+export const isValidUrl = (urlString: string | undefined) => {
+    if (urlString === undefined) return false;
     // regex allows for 2-10 path segments (/test/whatever)
-    const urlPattern = /^(\/\w+){2,10}$/i; // validate fragment locator
-    return urlPattern.test(urlString);
+    // start with a /, then at least one word character, then any number of word characters, dashes, underscores, or plus signs
+    return validURLRegex.test(urlString);
 }

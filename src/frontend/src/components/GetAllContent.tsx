@@ -27,14 +27,18 @@ const GetAllContent: React.FC<GetAllContentProps> = ({documentsInfo, editPage, d
             {documentsInfo && documentsInfo.length > 0 && documentsInfo.map((documentInfo, index) => {
                 return (
                     <Card className={"gy-2"}
+                          data-testid={`card-${documentInfo.id["start-element-click"]}=${documentInfo.id["page-location"]}-click`}
                           key={`card-${documentInfo.id["start-element-click"]}=${documentInfo.id["page-location"]}`}
                           onClick={() => expand(index)}>
                         <Card.Body>
-                            <Card.Title>{documentInfo.name}</Card.Title>
-                            <Card.Subtitle>at {documentInfo.id['page-location']}</Card.Subtitle>
+                            <Card.Title
+                                data-testid={`card-${documentInfo.id["start-element-click"]}=${documentInfo.id["page-location"]}-name`}>{documentInfo.name}</Card.Title>
+                            <Card.Subtitle
+                                data-testid={`card-${documentInfo.id["start-element-click"]}=${documentInfo.id["page-location"]}-at`}>at {documentInfo.id['page-location']}</Card.Subtitle>
                             {showDetails && index === selectedElementIndex && (
                                 <>
-                                    <Card.Text>
+                                    <Card.Text
+                                        data-testid={`card-${documentInfo.id["start-element-click"]}=${documentInfo.id["page-location"]}-description`}>
                                         {documentInfo.description}
                                     </Card.Text>
                                     <ButtonGroup className={"float-end"}>
