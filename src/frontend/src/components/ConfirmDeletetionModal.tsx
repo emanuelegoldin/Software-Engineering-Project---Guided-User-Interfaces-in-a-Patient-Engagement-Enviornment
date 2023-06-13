@@ -12,7 +12,7 @@ export function showConfirmDeletionModal(documentId: DocumentId, endpoint: strin
         'No',
         function okCb() {
             console.log("DocumentID: ", documentId)
-            onDelete(documentId, endpoint);
+            onDelete(documentId, endpoint).then(() => window.location.reload());
         },
         function cancelCb() {
 
