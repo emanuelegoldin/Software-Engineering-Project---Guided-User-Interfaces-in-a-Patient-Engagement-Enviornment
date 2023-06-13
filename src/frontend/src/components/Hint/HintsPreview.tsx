@@ -15,14 +15,10 @@ const HintsPreview: React.FC<IntroJSPreviewProps> = ({ elements, language, enabl
         setIntroHints(newIntroHints);
       }
     }, [elements, language]);
-
-    function onClose(): void {
-      setEnable(false);
-    }
   
     return (
       <>
-        <IntroJSHints enabled={enable} hints={introHints} onClose={onClose}/>
+        <IntroJSHints enabled={enable} hints={introHints}/>
       </>
     );
   };
