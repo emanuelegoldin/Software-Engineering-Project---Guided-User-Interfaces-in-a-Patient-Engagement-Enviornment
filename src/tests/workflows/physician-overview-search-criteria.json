@@ -1,6 +1,6 @@
 {
   "id": {
-    "page-location": "group/physician-portal/overview",
+    "page-location": "/group/physician-portal/overview",
     "start-element-click": "on-load"
   },
   "type": "workflow-guidance",
