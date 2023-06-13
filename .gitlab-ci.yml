@@ -33,7 +33,7 @@ test-backend:
 test-frontend:
   before_script:
     - export CI_BUILD_NETWORK_ID="$HOSTNAME-job-$CI_JOB_ID-network"
-  image: node:latest
+  image: node:alpine
   stage: test
   script:
     - cd src/frontend
