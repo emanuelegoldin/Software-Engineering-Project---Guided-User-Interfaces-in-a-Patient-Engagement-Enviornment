@@ -52,7 +52,6 @@ func TestJavaScriptGeneration(t *testing.T) {
 	introJSCode = strings.TrimSpace(introJSCode)
 	// load comparison from file
 	compareString := strings.TrimSpace(string(comparisonBytes))
-
 	if strings.Compare(compareString, introJSCode) != 0 {
 		t.Errorf("Expected\n%s\n --- \ngot\n%s", compareString, introJSCode)
 		t.Errorf("First difference at index %d, which are characters %s and %s.", firstDifference(compareString, introJSCode), string(compareString[firstDifference(compareString, introJSCode)]), string(introJSCode[firstDifference(compareString, introJSCode)]))

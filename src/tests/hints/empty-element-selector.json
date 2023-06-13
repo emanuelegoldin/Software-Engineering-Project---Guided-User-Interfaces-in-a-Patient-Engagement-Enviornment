@@ -16,8 +16,7 @@
                 "en": "This field denotes a group of documents.",
                 "it": "Questo campo indica un gruppo di documenti."
               },
-            "position": "bottom_left",
-            "step": 1
+            "position": "bottom_left"
         },
         {
             "element-selector": "#test2",
@@ -29,8 +28,7 @@
                 "en": "This field denotes a group of documents.",
                 "it": "Questo campo indica un gruppo di documenti."
               },
-            "position": "bottom_left",
-            "step": 2
+            "position": "bottom_left"
         },
         {
             "element-selector": "#test3",
@@ -42,8 +40,7 @@
                 "en": "This field denotes a group of documents.",
                 "it": "Questo campo indica un gruppo di documenti."
               },
-            "position": "top_left",
-            "step": 3
+            "position": "top_left"
         }
     ]
 }

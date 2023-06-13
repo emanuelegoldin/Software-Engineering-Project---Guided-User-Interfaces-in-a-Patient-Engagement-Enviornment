@@ -1,14 +1,12 @@
 import React, {useState} from 'react';
-import {ButtonGroup, Card} from 'react-bootstrap';
+import {Button, ButtonGroup, Card} from 'react-bootstrap';
 import {DocumentId, GetAllContentProps} from '../structures/Entities';
 import EditButton from './EditEntityButton';
-import ConfirmDeletionModal from './ConfirmDeletetionModal';
-import DeleteButton from './DeleteEntityButton';
+import {showConfirmDeletionModal} from "./ConfirmDeletetionModal";
 
 const GetAllContent: React.FC<GetAllContentProps> = ({documentsInfo, editPage, deleteEndpoint}) => {
 
     const [showDetails, setShowDetails] = useState(false);
-    const [showConfirmDeletionModal, setShowConfirmDeletionModal] = useState(false);
     const [currentDocumentId, setCurrentDocumentId] = useState<DocumentId>({
         "page-location": '',
         "start-element-click": ''
@@ -20,6 +18,11 @@ const GetAllContent: React.FC<GetAllContentProps> = ({documentsInfo, editPage, d
             setShowDetails(false);
         else setShowDetails(true);
         setSelectedElementIndex(elementIndex);
+    }
+
+
+    function handleDelete(id: DocumentId) {
+        showConfirmDeletionModal(id, deleteEndpoint);
     }
 
     return (
@@ -43,9 +46,11 @@ const GetAllContent: React.FC<GetAllContentProps> = ({documentsInfo, editPage, d
                                     </Card.Text>
                                     <ButtonGroup className={"float-end"}>
                                         <EditButton redirectTo={editPage} documentId={documentInfo.id}/>
-                                        <DeleteButton
-                                            setId={() => setCurrentDocumentId(documentInfo.id)}
-                                            setShowConfirmModal={() => setShowConfirmDeletionModal(true)}/>
+                                        <Button
+                                            className={"btn-danger"}
+                                            onClick={() => handleDelete(documentInfo.id)}>
+                                            delete
+                                        </Button>
                                     </ButtonGroup>
                                 </>
                             )}
@@ -65,11 +70,6 @@ const GetAllContent: React.FC<GetAllContentProps> = ({documentsInfo, editPage, d
                     </Card.Body>
                 </Card>
             )}
-            <ConfirmDeletionModal
-                show={showConfirmDeletionModal}
-                onHide={() => setShowConfirmDeletionModal(false)}
-                documentId={currentDocumentId}
-                endpoint={deleteEndpoint}/>
         </>
     )
 };
