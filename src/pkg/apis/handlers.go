@@ -116,7 +116,7 @@ func generateIntoJSCode[Doc utils.IntroEntity](w http.ResponseWriter, r *http.Re
 
 	fmt.Println("Received POST request with body:", string(body))
 
-	document, err := utils.FromJson[Doc]([]byte(body))
+	document, err := utils.FromJson[Doc](body)
 
 	if err != nil {
 		w.WriteHeader(http.StatusBadRequest)

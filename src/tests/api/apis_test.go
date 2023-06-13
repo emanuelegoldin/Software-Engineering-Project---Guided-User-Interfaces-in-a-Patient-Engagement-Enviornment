@@ -42,15 +42,6 @@ func executeRequest(req *http.Request) *httptest.ResponseRecorder {
 	return rr
 }
 
-// When testing the application locally, we need to set the CORS headers
-/* func TestCORSPreflight(t *testing.T) {
-	req, _ := http.NewRequest("OPTIONS", "/getAllWorkflows", nil)
-	response := executeRequest(req)
-	if response.Result().StatusCode != http.StatusOK {
-		t.Errorf("Expected status code %d. Got %d\n", http.StatusOK, response.Result().StatusCode)
-	}
-} */
-
 func TestMethodNotAllowed(t *testing.T) {
 	req, _ := http.NewRequest("PUT", "/getAllWorkflows", nil)
 
@@ -111,7 +102,12 @@ func TestSuiteWorkingDB(t *testing.T) {
 	t.Run("TestDeleteHint", testDeleteHint)
 	t.Run("Delete a hint with malformed body should return bad request", testDeleteHintMalformedPayload)
 	t.Run("Delete a hint with empty body should return bad request", testDeleteHintMalformedPayload)
-
+	t.Run("Generating introJS code for a valid workflow should return status OK", testGenerateValidWorkflow)
+	t.Run("Generating introJS code for a malformed workflow should return bad request", testGenerateMalformedWorkflow)
+	t.Run("Generating introJS code for a workflow with empty body should return bad request", testGenerateEmptyWorkflow)
+	t.Run("Generating introJS code for a valid hint should return status OK", testGenerateValidHint)
+	t.Run("Generating introJS code for a malformed hint should return bad request", testGenerateMalformedHint)
+	t.Run("Generating introJS code for a hint with empty body should return bad request", testGenerateEmptyHint)
 }
 
 // Testing endpoints assuming the database is down
@@ -131,6 +127,8 @@ func TestSuiteNotWorkingDB(t *testing.T) {
 	t.Run("TestCreateHintDBError", testCreateHintDBError)
 	t.Run("TestReplaceHintDBError", testReplaceHintDBError)
 	t.Run("TestDeleteHintDBError", testDeleteHintDBError)
+	t.Run("TestGenerateWorkflowDBError", testGenerateWorkflowDBError)
+	t.Run("TestGenerateHintDBError", testGenerateHintDBError)
 }
 
 // Testing workflow endpoints
@@ -546,6 +544,88 @@ func testDeleteHintEmptyPayload(t *testing.T) {
 
 func testDeleteHintDBError(t *testing.T) {
 	req, _ := http.NewRequest("POST", "/deleteHint", strings.NewReader(validPayload))
+
+	response := executeRequest(req)
+	if response.Result().StatusCode != http.StatusFailedDependency {
+		t.Errorf("Expected status code %d. Got %d\n", http.StatusFailedDependency, response.Result().StatusCode)
+	}
+}
+
+// Testing generateJSCode endpoint for workflows
+
+func testGenerateValidWorkflow(t *testing.T) {
+	jsonData, _ := os.ReadFile(validWorkflowFile)
+	req, _ := http.NewRequest("GET", "/generateWorkflow", bytes.NewBuffer(jsonData))
+
+	response := executeRequest(req)
+	if response.Result().StatusCode != http.StatusOK {
+		t.Errorf("Expected status code %d. Got %d\n", http.StatusOK, response.Result().StatusCode)
+	}
+}
+
+func testGenerateMalformedWorkflow(t *testing.T) {
+	jsonData, _ := os.ReadFile(malformedWorkflowFile)
+	req, _ := http.NewRequest("GET", "/generateWorkflow", bytes.NewBuffer(jsonData))
+
+	response := executeRequest(req)
+	if response.Result().StatusCode != http.StatusBadRequest {
+		t.Errorf("Expected status code %d. Got %d\n", http.StatusBadRequest, response.Result().StatusCode)
+	}
+}
+
+func testGenerateEmptyWorkflow(t *testing.T) {
+	req, _ := http.NewRequest("GET", "/generateWorkflow", bytes.NewBuffer([]byte{}))
+
+	response := executeRequest(req)
+	if response.Result().StatusCode != http.StatusBadRequest {
+		t.Errorf("Expected status code %d. Got %d\n", http.StatusBadRequest, response.Result().StatusCode)
+	}
+}
+
+func testGenerateWorkflowDBError(t *testing.T) {
+	jsonData, _ := os.ReadFile(validWorkflowFile)
+	req, _ := http.NewRequest("GET", "/generateWorkflow", bytes.NewBuffer(jsonData))
+
+	response := executeRequest(req)
+	if response.Result().StatusCode != http.StatusFailedDependency {
+		t.Errorf("Expected status code %d. Got %d\n", http.StatusFailedDependency, response.Result().StatusCode)
+	}
+}
+
+// Testing generateJSCode endpoint for hints
+
+func testGenerateValidHint(t *testing.T) {
+	jsonData, _ := os.ReadFile(validHintFile)
+	req, _ := http.NewRequest("GET", "/generateHint", bytes.NewBuffer(jsonData))
+
+	response := executeRequest(req)
+	if response.Result().StatusCode != http.StatusOK {
+		t.Errorf("Expected status code %d. Got %d\n", http.StatusOK, response.Result().StatusCode)
+	}
+}
+
+func testGenerateMalformedHint(t *testing.T) {
+	jsonData, _ := os.ReadFile(malformedHintFile)
+	req, _ := http.NewRequest("GET", "/generateHint", bytes.NewBuffer(jsonData))
+
+	response := executeRequest(req)
+	if response.Result().StatusCode != http.StatusBadRequest {
+		t.Errorf("Expected status code %d. Got %d\n", http.StatusBadRequest, response.Result().StatusCode)
+	}
+}
+
+func testGenerateEmptyHint(t *testing.T) {
+	req, _ := http.NewRequest("GET", "/generateHint", bytes.NewBuffer([]byte{}))
+
+	response := executeRequest(req)
+	if response.Result().StatusCode != http.StatusBadRequest {
+		t.Errorf("Expected status code %d. Got %d\n", http.StatusBadRequest, response.Result().StatusCode)
+	}
+}
+
+func testGenerateHintDBError(t *testing.T) {
+	jsonData, _ := os.ReadFile(validHintFile)
+	req, _ := http.NewRequest("GET", "/generateHint", bytes.NewBuffer(jsonData))
 
 	response := executeRequest(req)
 	if response.Result().StatusCode != http.StatusFailedDependency {
