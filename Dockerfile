@@ -1,4 +1,4 @@
-FROM golang:1.20.3-alpine3.17@sha256:72eae4c801897511db78c94e94b4282ba5d8627637aa2126a593f12e0437add6 as build-satge
+FROM golang:1.20.3-alpine3.17 as build-satge
 
 WORKDIR /src
 
