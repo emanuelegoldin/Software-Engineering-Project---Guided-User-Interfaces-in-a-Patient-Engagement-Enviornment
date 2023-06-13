@@ -28,6 +28,9 @@ export const useHint = (initialState: Hint | null, url: string, startElement: st
                     axios.get<Hint>(getHintByIdEndpoint(encodeURIComponent(url), encodeURIComponent(startElement)))
                         .then(response => {
                             setHint(response.data);
+
+                            setAvailableLanguages(Object.keys(response.data.hints[0].title));
+
                         }).catch(err => {
                         setError(err.message)
                     });

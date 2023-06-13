@@ -54,7 +54,7 @@ export const useWorkflow = (initialState: Workflow | null, url: string, startEle
                     .then(response => {
                         setWorkflow(response.data);
                         // get available languages from the entries of the name object
-                        setAvailableLanguages(Object.keys(response.data.name));
+                        setAvailableLanguages(Object.keys(response.data.steps[0].title));
                     }).catch(err => {
                     setError(err.message)
                 });
