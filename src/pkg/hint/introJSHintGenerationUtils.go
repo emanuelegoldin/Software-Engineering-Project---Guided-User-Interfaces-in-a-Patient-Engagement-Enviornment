@@ -20,7 +20,7 @@ const (
 		intro.setOptions({
 			hints: [{{range .HintElements}}
 				{
-					"hint": "<h1 class="introjs-tooltip-title">{{.Title}}</h1>{{.Hint}}",
+					"hint": "<h1 class='introjs-tooltip-title'>{{.Title}}</h1>{{.Hint}}",
 					"element": "{{.Element}}",
 					"hintPosition": "{{.Position}}"
 				},{{end}}
