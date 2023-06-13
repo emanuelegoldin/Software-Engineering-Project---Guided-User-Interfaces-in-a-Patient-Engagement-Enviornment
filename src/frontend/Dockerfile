@@ -6,7 +6,7 @@ COPY package.json package-lock.json ./
 
 # Added cache for npm install to avoid downloading dependencies every time
 RUN --mount=type=cache,target=/var/cache/npm\
-    npm ci
+    npm ci --ignore-scripts
 
 COPY . .
 
