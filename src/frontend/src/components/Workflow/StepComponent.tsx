@@ -29,7 +29,7 @@ const StepComponent: React.FC<StepProps> = ({
                         id={`step-item-${index}`}>
             <Accordion.Header id={`accordion-step-${index}`}>Step {index + 1} {step["element-selector"] === '' ?
                 (<span></span>) : (
-                    <span>- Selector: {step["element-selector"]} - Title (en): {step.title['en']}</span>)}
+                    <span>- Selector: {step["element-selector"]} - Title ({language}): {step.title[language]}</span>)}
             </Accordion.Header>
             <Accordion.Body>
                 <InputGroup className="mt-3" key={`${index}-elementSelector`}>
@@ -53,7 +53,7 @@ const StepComponent: React.FC<StepProps> = ({
                     <Form.Label htmlFor={`description-${language}-${index}`}>Description {language}</Form.Label>
                     <CKEditor key={`${index}-ckeditor-${language}`} editor={ClassicEditor}
                               data-testid={`description-${language}-${index}`}
-                              data={step.description[language]} onChange={(event, editor) => {
+                              data={step.description[language]} onChange={(_, editor) => {
                         const data = editor.getData();
                         handleNestedStepChange(data, "description", language, index);
                     }}
