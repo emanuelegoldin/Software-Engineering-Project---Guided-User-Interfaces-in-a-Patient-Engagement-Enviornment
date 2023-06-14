@@ -1,5 +1,13 @@
 package workflow
 
+/*
+When copying the JS code while debugging this file, an exception will be thrown:
+"Document is not focused"
+The reason for this is the following:
+This error happens in Chrome when there is delay in writing to clipboard and user is not focusing on the window.
+(see https://medium.com/nerd-for-tech/navigator-clipboard-api-b96be187df5d for reference)
+A possible workaround would be to set a timer (contra productive if the user is not debugging)
+*/
 import (
 	"bytes"
 	"errors"
