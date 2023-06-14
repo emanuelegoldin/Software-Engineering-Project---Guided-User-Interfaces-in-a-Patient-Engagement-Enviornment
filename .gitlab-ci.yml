@@ -8,7 +8,7 @@ test-backend:
   services:
     - name: docker.uibk.ac.at:443/c7031416/guided-ui-patient-portal/mongodb:id
       alias: mongodb
-  image: golang:1.20
+  image: golang:1.20-alpine
   variables:
     CONN_STR: "mongodb://admin:admin@mongodb:27017"
   stage: test
