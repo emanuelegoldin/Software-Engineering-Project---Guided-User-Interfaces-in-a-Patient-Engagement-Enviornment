@@ -27,6 +27,7 @@ func TestJavaScriptGenerationForHint(t *testing.T) {
 	}
 	introJSCode := strings.TrimSpace(introJsCode)
 	comparisonBytes, err := os.ReadFile("GeneratedIntroJS/physician-laboratory-hints.html")
+
 	if err != nil {
 		panic(err)
 	}
@@ -55,15 +56,6 @@ func TestIfJavaScriptGeneratedCodeIsScript(t *testing.T) {
 	}
 }
 
-func TestJavaScriptGeneratedCodeNilHint(t *testing.T) {
-	_, err := Hint.GenerateIntroJsHints(nil, "en")
-
-	expectedError := "the hint is nil"
-	if err.Error() != expectedError {
-		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
-	}
-}
-
 func TestJavaScriptGeneratedCodeForEmptyHintList(t *testing.T) {
 	wd, _ := os.Getwd()
 	hint, _ := Hint.FromFile(path.Join(wd, "hints/empty-hint.json"))
@@ -72,7 +64,7 @@ func TestJavaScriptGeneratedCodeForEmptyHintList(t *testing.T) {
 	if introJsCode != "" {
 		t.Errorf("empty hint list not handled properly")
 	}
-	expectedError := "no hint in list"
+	expectedError := "no hintElements in given hint"
 	if err.Error() != expectedError {
 		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
 	}
@@ -80,27 +72,29 @@ func TestJavaScriptGeneratedCodeForEmptyHintList(t *testing.T) {
 
 func TestJavaScriptGeneratedCodeForEmptyPageLocation(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint, _ := Hint.FromFile(path.Join(wd, "hints/empty-page-location.json"))
+	_, err := Hint.FromFile(path.Join(wd, "hints/empty-page-location.json"))
 
-	introJsCode, err := hint.GenerateIntroJSCode("en")
-	if introJsCode != "" {
-		t.Errorf("empty page location not handled properly")
-	}
-	expectedError := "the page location of the hint should not be null"
+	expectedError := "missing information in fields '[id.pageLocation itemType]'"
 	if err.Error() != expectedError {
 		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
 	}
 }
 
-func TestJavaScriptGeneratedCodeForEmptyTitle(t *testing.T) {
+func TestJavaScriptGeneratedCodeForMalformedInput(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint, _ := Hint.FromFile(path.Join(wd, "hints/empty-titles.json"))
+	_, err := Hint.FromFile(path.Join(wd, "hints/malicious-input.json"))
 
-	introJsCode, err := hint.GenerateIntroJSCode("en")
-	if introJsCode != "" {
-		t.Errorf("empty titles not handled properly")
+	expectedError := "error parsing hint: json: unknown field \"step\""
+	if err.Error() != expectedError {
+		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
 	}
-	expectedError := "the map of titles of the hint should not be null"
+}
+
+func TestJavaScriptGeneratedCodeForMissingName(t *testing.T) {
+	wd, _ := os.Getwd()
+	_, err := Hint.FromFile(path.Join(wd, "hints/invalid-hint.json"))
+
+	expectedError := "missing information in fields '[name for the hints is missing]'"
 	if err.Error() != expectedError {
 		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
 	}
@@ -108,16 +102,13 @@ func TestJavaScriptGeneratedCodeForEmptyTitle(t *testing.T) {
 
 func TestJavaScriptGeneratedCodeForEmptyElementSelector(t *testing.T) {
 	wd, _ := os.Getwd()
-	hint, _ := Hint.FromFile(path.Join(wd, "hints/empty-element-selector.json"))
+	_, err := Hint.FromFile(path.Join(wd, "hints/empty-element-selector.json"))
 
-	introJsCode, err := hint.GenerateIntroJSCode("en")
-	if introJsCode != "" {
-		t.Errorf("empty element selector not handled properly")
-	}
-	expectedError := "the element selector of the hint should not be null"
+	expectedError := "missing information in fields '[itemType hint[0].elementSelector]'"
 	if err.Error() != expectedError {
 		t.Error("incorrect error message.\nExpected:\n", expectedError, "\ngot:\n", err.Error())
 	}
+
 }
 
 func TestJavaScriptGeneratedCodeForHintWithInvalidLanguage(t *testing.T) {

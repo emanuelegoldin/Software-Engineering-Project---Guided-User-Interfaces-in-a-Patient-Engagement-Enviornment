@@ -31,10 +31,6 @@ const StarterPage: React.FC = () => {
         });
     }, [workflows, hints]);
 
-    if (workflows.length === 0 || hints.length === 0) {
-        return (<div>Loading...</div>)
-    }
-
     return (
         <>
             {width < breakpoint ? (

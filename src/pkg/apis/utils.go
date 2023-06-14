@@ -7,6 +7,11 @@ import (
 	db "src/pkg/db"
 )
 
+const (
+	genericErrorMessage     = "Error occurred"
+	errorReadingBodyMessage = "Error reading request body"
+)
+
 var (
 	Database db.DB
 )

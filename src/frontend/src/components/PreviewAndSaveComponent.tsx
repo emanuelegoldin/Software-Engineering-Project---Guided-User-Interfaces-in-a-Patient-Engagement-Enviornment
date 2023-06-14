@@ -8,7 +8,7 @@ type PreviewAndSaveComponentProps = {
     previewElements: PreviewElement[];
     language: string;
     documentType: DocumentType;
-    handleJSCodeCopy: any
+    handleJSCodeCopy: () => void;
 };
 
 const PreviewAndSaveComponent: React.FC<PreviewAndSaveComponentProps> = ({ previewElements, language, documentType, handleJSCodeCopy }) => {

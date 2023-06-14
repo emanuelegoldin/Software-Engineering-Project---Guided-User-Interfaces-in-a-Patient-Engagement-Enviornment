@@ -53,3 +53,16 @@ For instance:
 ```bash
 docker rmi $(docker images -f "dangling=true" -q)
 ```
+
+## heredocs syntax
+
+To enable execution of multiple command with a single RUN statement inside a Dockerfile with the following syntax:
+
+```Dockerfile
+RUN <<EOF
+command_1
+command_2
+EOF
+```
+
+Need to update docker or [setup buildkit properly](https://www.docker.com/blog/introduction-to-heredocs-in-dockerfiles/#:~:text=With%20buildkit%20properly,on%20Docker%20Hub.)

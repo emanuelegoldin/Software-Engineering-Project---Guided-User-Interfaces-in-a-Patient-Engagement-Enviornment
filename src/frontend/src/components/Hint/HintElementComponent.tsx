@@ -27,7 +27,7 @@ const HintElementComponent: React.FC<HintElementProps> = ({
                     id={`hintElement-item-${index}`}>
         <Accordion.Header id={`accordion-hintElement-${index}`}>HintElement {index + 1} {hintElement["element-selector"] === '' ?
             (<span></span>) : (
-                <span>- Selector: {hintElement["element-selector"]} - Title (en): {hintElement.title['en']}</span>)}
+                <span>- Selector: {hintElement["element-selector"]} - Title ({language}): {hintElement.title[language]}</span>)}
         </Accordion.Header>
         <Accordion.Body>
             <InputGroup className="mt-3" key={`${index}-elementSelector`}>
@@ -51,7 +51,7 @@ const HintElementComponent: React.FC<HintElementProps> = ({
                 <Form.Label htmlFor={`description-${language}-${index}`}>Description {language}</Form.Label>
                 <CKEditor key={`${index}-ckeditor-${language}`} editor={ClassicEditor}
                           data-testid={`description-${language}-${index}`}
-                          data={hintElement.description[language]} onChange={(event, editor) => {
+                          data={hintElement.description[language]} onChange={(_, editor) => {
                     const data = editor.getData();
                     handleNestedHintElementChange(data, "description", language, index);
                 }}

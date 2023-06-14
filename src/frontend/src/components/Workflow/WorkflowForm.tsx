@@ -81,7 +81,7 @@ const WorkflowForm: React.FC<WorkflowId> = ({startElement, url, onSubmitEndpoint
 
     const handleCopyJSCode = () => {
         if(!isFormValid(workflow)){ return}
-        axios.post(generateWorkflowsEndpoint, workflow)
+        axios.post(generateWorkflowsEndpoint, {document: workflow, lang: selectedLanguage})
             .then(response => {
                 if (response.status === 200) {
                     navigator.clipboard.writeText(response.data).then(() => Notiflix.Notify.info("JavaScript code for the workflow has been saved copied to the clipboard!"))

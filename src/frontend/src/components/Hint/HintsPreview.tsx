@@ -9,20 +9,16 @@ const HintsPreview: React.FC<IntroJSPreviewProps> = ({ elements, language, enabl
       if (elements) {
         const newIntroHints = elements.map((hint: PreviewElement, index) => ({
           element: '#' + previewDummyId + '-' + index,
-          hint: hint.description[language],
+          hint: "<h1 class='introjs-tooltip-title'>" + hint.title[language] + '</h1>' + hint.description[language],
           hintPosition: hint.position,
         }));
         setIntroHints(newIntroHints);
       }
     }, [elements, language]);
-
-    function onClose(): void {
-      setEnable(false);
-    }
   
     return (
       <>
-        <IntroJSHints enabled={enable} hints={introHints} onClose={onClose}/>
+        <IntroJSHints enabled={enable} hints={introHints}/>
       </>
     );
   };

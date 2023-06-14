@@ -1,44 +1,43 @@
 import React from 'react';
-import { Modal } from 'react-bootstrap';
-import { ConfirmDeletionProps } from '../structures/Entities';
 import axios from 'axios';
+import Notiflix from "notiflix";
+import {DocumentId} from "../structures/Entities";
 
-const ConfirmDeletionModal: React.FC<ConfirmDeletionProps> = ({show, onHide, documentId, endpoint}) => {
+export function showConfirmDeletionModal(documentId: DocumentId, endpoint: string){
+    Notiflix.Confirm.show(
+        'Confirmation',
+        'Are you sure you want to delete this element?',
+        'Yes',
+        'No',
+        function okCb() {
+            onDelete(documentId, endpoint)
+        },
+        function cancelCb() {
 
-    const onDelete= async () => {
-        await axios.post(endpoint, {url: documentId['page-location'], startElement: documentId['start-element-click']})
-            .then((response) => {
-                console.log(response.data);
-            })
-            .catch((error) => {
-                console.log(error);
-            });
-        onHide();
-    }
-
-    return (
-        <>
-        <Modal
-        show={show}
-        onHide={onHide}
-        size="lg"
-        aria-labelledby="contained-modal-title-vcenter"
-        centered
-        backdrop="static"
-        keyboard={false}
-        >
-        <Modal.Header closeButton>
-            <Modal.Title id="contained-modal-title-vcenter">
-                Are you sure you want to delete this element?
-            </Modal.Title>
-        </Modal.Header>
-        <Modal.Footer>
-            <button onClick={onHide}>Cancel</button>
-            <button onClick={onDelete}>Delete</button>
-        </Modal.Footer>
-        </Modal>
-        </>
+        },
+        {
+            width: '320px',
+            borderRadius: '8px',
+            // etc...
+        },
     );
-};
+}
 
-export default ConfirmDeletionModal;
+async function onDelete(documentId: any, endpoint: string) {
+    await axios.post(endpoint, {url: documentId['page-location'], startElement: documentId['start-element-click']})
+        .then((response) => {
+           if(response.status == 200){
+               window.location.reload();
+               Notiflix.Notify.success("Item has been deleted successfully!")
+           } else if (response.status !== 200) {
+               Notiflix.Notify.warning(response.data)
+           }
+        })
+        .catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
+        });
+}
