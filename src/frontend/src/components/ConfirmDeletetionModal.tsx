@@ -4,15 +4,13 @@ import Notiflix from "notiflix";
 import {DocumentId} from "../structures/Entities";
 
 export function showConfirmDeletionModal(documentId: DocumentId, endpoint: string){
-    console.log("DocumentID: ", documentId)
     Notiflix.Confirm.show(
         'Confirmation',
         'Are you sure you want to delete this element?',
         'Yes',
         'No',
         function okCb() {
-            console.log("DocumentID: ", documentId)
-            onDelete(documentId, endpoint).then(() => window.location.reload());
+            onDelete(documentId, endpoint)
         },
         function cancelCb() {
 
@@ -28,9 +26,18 @@ export function showConfirmDeletionModal(documentId: DocumentId, endpoint: strin
 async function onDelete(documentId: any, endpoint: string) {
     await axios.post(endpoint, {url: documentId['page-location'], startElement: documentId['start-element-click']})
         .then((response) => {
-            console.log(response.data);
+           if(response.status == 200){
+               window.location.reload();
+               Notiflix.Notify.success("Item has been deleted successfully!")
+           } else if (response.status !== 200) {
+               Notiflix.Notify.warning(response.data)
+           }
         })
-        .catch((error) => {
-            console.log(error);
+        .catch((err) => {
+            Notiflix.Report.failure(
+                "Error",
+                err.response.data,
+                "Okay"
+            );
         });
 }
