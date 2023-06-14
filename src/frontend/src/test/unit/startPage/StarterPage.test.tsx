@@ -104,7 +104,7 @@ test('renders start page with mocked documents', async () => {
     );
 
     // wait for the data to load
-    await screen.findByText('Workflows', undefined, {timeout: 10000});
+    await screen.findByTestId('card-on-load=/hint/test0-name', undefined, {timeout: 10000});
 
     // hints
 
