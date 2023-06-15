@@ -44,3 +44,12 @@
     transition: all .25s ease-out;
     background-color: rgba(255, 0, 0, 0.55);
 }
+
+.introjs-tooltiptext > p {
+    margin-top: 0;
+    padding-bottom: 10px;
+}
+
+.introjs-tooltiptext {
+    padding-bottom: 30px;
+}
