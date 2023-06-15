@@ -144,11 +144,6 @@ func TestCloseConnection(t *testing.T) {
 }
 
 func TestSuiteDbInteractions(t *testing.T) {
-
-	// Init
-	c.Connect()
-
-	// Tests
 	t.Run("Store valid workflow", testStoreValidWorkflowIntoDb)
 	t.Run("Store valid hints", testStoreValidHintsIntoDb)
 	t.Run("Get existing workflow (by id)", testGetExistingWorkflowById)
