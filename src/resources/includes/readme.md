@@ -11,3 +11,7 @@ The additional CSS is based on a GitHub issue from the intro.js project. The iss
 
 **_Make sure to include the js file after the intro.js file and the CSS file after the introjs.css file._**
 **_The last included JS code should be the guidance code!_**
+
+## Note on multiple workflows on the same page
+
+The application will generate the same function (showIntro()) for each created workflow on a page. These functions have to be renamed to be unique if multiple workflows are added to the same page. 
