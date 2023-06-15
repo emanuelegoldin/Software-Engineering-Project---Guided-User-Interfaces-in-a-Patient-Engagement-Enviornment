@@ -3,6 +3,7 @@ import HintForm from '../../components/Hint/HintForm';
 import React from "react";
 import {useLocation} from 'react-router-dom';
 import {replaceHintEndpoint} from "../../structures/Endpoints";
+import {Helmet} from "react-helmet";
 
 const EditHint: React.FC = () => {
 
@@ -18,10 +19,13 @@ const EditHint: React.FC = () => {
         id = location.state.documentId;
     }
     return (
-        <div>
+        <>
+            <Helmet>
+                <title>Guidance Generation | Edit Hint</title>
+            </Helmet>
             <HintForm startElement={id['start-element-click']} url={id['page-location']}
                       onSubmitEndpoint={replaceHintEndpoint} title={"Edit Hint"} canEditId={false}/>
-        </div>
+        </>
     );
 }
 

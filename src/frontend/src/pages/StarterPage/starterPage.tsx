@@ -6,6 +6,7 @@ import {DocumentInfo} from '../../structures/Entities';
 import {getAllHintsInfoEndpoint, getAllWorkflowsInfoEndpoint} from '../../structures/Endpoints';
 import "intro.js/introjs.css";
 import "./starterPage.css";
+import {Helmet} from "react-helmet";
 
 const StarterPage: React.FC = () => {
 
@@ -33,6 +34,9 @@ const StarterPage: React.FC = () => {
 
     return (
         <>
+            <Helmet>
+                <title>Guidance Generation | Home</title>
+            </Helmet>
             {width < breakpoint ? (
                 <MobilePage workflows={workflows} hints={hints}/>
             ) : (
