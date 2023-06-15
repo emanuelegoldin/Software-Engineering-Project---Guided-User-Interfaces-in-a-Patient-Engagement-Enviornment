@@ -2,13 +2,13 @@ stages:
   - test
   - sonarqube
 
-test:
+test-backend:
   before_script:
     - export CI_BUILD_NETWORK_ID="$HOSTNAME-job-$CI_JOB_ID-network"
   services:
-    - name: docker.uibk.ac.at:443/c7031416/guided-ui-patient-portal/mongodb
+    - name: docker.uibk.ac.at:443/c7031416/guided-ui-patient-portal/mongodb:id
       alias: mongodb
-  image: golang:1.20
+  image: golang:1.20-alpine
   variables:
     CONN_STR: "mongodb://admin:admin@mongodb:27017"
   stage: test
@@ -30,6 +30,21 @@ test:
     reports:
       junit: report.xml
 
+test-frontend:
+  before_script:
+    - export CI_BUILD_NETWORK_ID="$HOSTNAME-job-$CI_JOB_ID-network"
+  image: node:alpine
+  stage: test
+  script:
+    - cd src/frontend
+    - npm install
+    - npm run test-coverage
+  artifacts:
+    when: always
+    paths:
+      - src/frontend/coverage/lcov.info
+    expire_in: 1 week
+
 sonarqube-check:
   stage: sonarqube
   image:
@@ -45,5 +60,6 @@ sonarqube-check:
   script:
     - sonar-scanner
   dependencies:
-    - test
+    - test-backend
+    - test-frontend
   allow_failure: true

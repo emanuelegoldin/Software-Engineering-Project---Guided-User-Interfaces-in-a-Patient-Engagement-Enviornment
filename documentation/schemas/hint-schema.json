@@ -2,7 +2,7 @@
   "type": "hints",
   "page-location": "/group/patient-portal/health-record",
   "start-element-click": "#hintStart",
-  "hints-description": "Hints for the health record",
+  "description": "Hints for the health record",
   "hints": [
     {
       // If the filter selection is collapsed or unselectable, the user can click on the title to expand it. We might have to do this programmatically. (https://introjs.com/docs/intro/api#introjsonchangeprovidedcallback)

@@ -1,9 +1,50 @@
 package workflow
 
+/*
+When copying the JS code while debugging this file, an exception will be thrown:
+"Document is not focused"
+The reason for this is the following:
+This error happens in Chrome when there is delay in writing to clipboard and user is not focusing on the window.
+(see https://medium.com/nerd-for-tech/navigator-clipboard-api-b96be187df5d for reference)
+A possible workaround would be to set a timer (contra productive if the user is not debugging)
+*/
 import (
 	"bytes"
 	"errors"
 	"html/template"
+)
+
+const (
+	workflowTemplate = `
+	<script>
+	  document.addEventListener('DOMContentLoaded', function() {
+      var startElement = document.getElementById({{.StartElement}});
+      startElement.addEventListener('click', function() {
+        showIntro();
+      });
+
+      function showIntro() {
+		var intro = introJs();
+			intro.setOptions({
+				steps: [{{range .Steps}}
+					{
+						"title": "{{.Title}}",
+						"intro": "{{.Intro}}",
+						"element": "{{.Element}}",
+						"position": "{{.Position}}",
+						"step": "{{.Step}}",
+						"tooltipClass": "{{.TooltipClass}}"
+					},{{end}}
+				],
+				nextLabel: "→",
+				prevLabel: "←",
+				doneLabel: "×"
+			});
+			intro.start();
+		  }
+		});
+	</script>
+	`
 )
 
 func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow IntroJSWorkflow) (bytes.Buffer, error) {
@@ -15,7 +56,7 @@ func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow IntroJSWork
 
 func loadIntroJSGenerationTemplate() (*template.Template, error) {
 
-	tmpl, err := template.ParseFiles("../resources/templates/introjs-workflow.tmpl")
+	tmpl, err := template.New("introJSWorkflow").Parse(workflowTemplate)
 	if err != nil {
 		panic(err)
 	}
@@ -24,13 +65,14 @@ func loadIntroJSGenerationTemplate() (*template.Template, error) {
 
 func generateInternalIntroJSWorkflowRepresentation(workflow *Workflow, introJSSteps []IntroJSStep) IntroJSWorkflow {
 	introJsWorkflow := IntroJSWorkflow{
-		Steps:       introJSSteps,
-		NextLabel:   workflow.Labels.NextLabel,
-		PrevLabel:   workflow.Labels.PrevLabel,
-		DoneLabel:   workflow.Labels.DoneLabel,
-		Name:        workflow.Name,
-		Description: workflow.Description,
-		WorkflowId:  workflow.WorkflowId,
+		Steps:        introJSSteps,
+		NextLabel:    workflow.Labels.NextLabel,
+		PrevLabel:    workflow.Labels.PrevLabel,
+		DoneLabel:    workflow.Labels.DoneLabel,
+		Name:         workflow.Name,
+		Description:  workflow.Description,
+		WorkflowId:   workflow.WorkflowId,
+		StartElement: workflow.WorkflowId.StartElementClick,
 	}
 	return introJsWorkflow
 }

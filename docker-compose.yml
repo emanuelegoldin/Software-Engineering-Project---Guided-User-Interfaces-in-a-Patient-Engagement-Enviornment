@@ -1,6 +1,6 @@
 version: '3.7'
 services:
-  js-generator:
+  backend:
     depends_on:
       mongodb:
         condition: service_healthy
@@ -9,6 +9,8 @@ services:
       dockerfile: Dockerfile
     environment:
       - CONN_STR=${CONN_STR}
+    ports:
+      - 8080:8080
   mongodb:
     image: mongodb/mongodb-community-server:6.0-ubi8
     ports:
@@ -26,6 +28,17 @@ services:
     volumes:
       - mongodb-data:/data/db
       - ${PWD}/docker-entrypoint-initdb.d/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+  frontend:
+    depends_on:
+      - backend
+    build:
+      context: ./src/frontend
+      dockerfile: Dockerfile
+    #      https://stackoverflow.com/a/58923844
+    ports:
+      - 80:80
+    environment:
+      - API_BASE_URL=${API_BASE_URL}
 
 volumes:
   mongodb-data:

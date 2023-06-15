@@ -1,51 +1,60 @@
 <script>
-    var intro = introJs();
-    intro.setOptions({
-        steps: [
-            {
-                "title": "Search by first name",
-                "intro": "Enter the name of the physician you are looking for",
-                "element": "div.ehs-input-field-wrapper:nth-child(1)",
-                "position": "right",
-                "step": "1",
-                "tooltipClass": ""
-            },
-            {
-                "title": "Search by last name",
-                "intro": "Enter the last name of the physician you are looking for",
-                "element": "div.ehs-input-field-wrapper:nth-child(2)",
-                "position": "right",
-                "step": "2",
-                "tooltipClass": ""
-            },
-            {
-                "title": "Search by gender",
-                "intro": "Search by gender of the physician you are looking for",
-                "element": "div.ehs-input-field-wrapper:nth-child(3)",
-                "position": "right",
-                "step": "3",
-                "tooltipClass": ""
-            },
-            {
-                "title": "Search by date of birth",
-                "intro": "Search by date of birth of the physician you are looking for",
-                "element": "div.ehs-input-field-wrapper:nth-child(4)",
-                "position": "right",
-                "step": "4",
-                "tooltipClass": ""
-            },
-            {
-                "title": "Submit search",
-                "intro": "Click to submit your search",
-                "element": "form.ehs-panel \u003e div:nth-child(3) \u003e button:nth-child(1)",
-                "position": "right",
-                "step": "5",
-                "tooltipClass": ""
-            },
-        ],
-        nextLabel: "\u003e",
-        prevLabel: "\u003c",
-        doneLabel: "Finish"
-    });
-    intro.start();
-</script>
+	  document.addEventListener('DOMContentLoaded', function() {
+      var startElement = document.getElementById("on-load");
+      startElement.addEventListener('click', function() {
+        showIntro();
+      });
+
+      function showIntro() {
+		var intro = introJs();
+			intro.setOptions({
+				steps: [
+					{
+						"title": "Search by first name",
+						"intro": "Enter the name of the physician you are looking for",
+						"element": "div.ehs-input-field-wrapper:nth-child(1)",
+						"position": "right",
+						"step": "1",
+						"tooltipClass": ""
+					},
+					{
+						"title": "Search by last name",
+						"intro": "Enter the last name of the physician you are looking for",
+						"element": "div.ehs-input-field-wrapper:nth-child(2)",
+						"position": "right",
+						"step": "2",
+						"tooltipClass": ""
+					},
+					{
+						"title": "Search by gender",
+						"intro": "Search by gender of the physician you are looking for",
+						"element": "div.ehs-input-field-wrapper:nth-child(3)",
+						"position": "right",
+						"step": "3",
+						"tooltipClass": ""
+					},
+					{
+						"title": "Search by date of birth",
+						"intro": "Search by date of birth of the physician you are looking for",
+						"element": "div.ehs-input-field-wrapper:nth-child(4)",
+						"position": "right",
+						"step": "4",
+						"tooltipClass": ""
+					},
+					{
+						"title": "Submit search",
+						"intro": "Click to submit your search",
+						"element": "form.ehs-panel \u003e div:nth-child(3) \u003e button:nth-child(1)",
+						"position": "right",
+						"step": "5",
+						"tooltipClass": ""
+					},
+				],
+				nextLabel: "→",
+				prevLabel: "←",
+				doneLabel: "×"
+			});
+			intro.start();
+		  }
+		});
+	</script>

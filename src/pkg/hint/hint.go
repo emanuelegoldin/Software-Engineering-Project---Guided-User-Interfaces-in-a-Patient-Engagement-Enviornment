@@ -2,18 +2,49 @@ package hint
 
 import (
 	"fmt"
+	"src/pkg/structs"
 	load "src/pkg/utils"
 )
 
 type (
 	Hint struct {
-		MongoId     string            `json:"_id" bson:"_id,omitempty"`
-		Hints       []HintElement     `json:"hints" bson:"hints"`
-		HintId      HintId            `json:"id" bson:"id"`
-		Type        string            `json:"type" bson:"itemType"`
-		Description map[string]string `json:"hints-description" bson:"description"`
+		HintId      structs.Id    `json:"id"`
+		Name        string        `json:"name"`
+		Description string        `json:"description"`
+		Hints       []HintElement `json:"hints"`
+		Type        string        `json:"type"`
+	}
+
+	HintInfo struct {
+		Id          structs.Id `json:"id"`
+		Name        string     `json:"name"`
+		Description string     `json:"description"`
 	}
 )
+
+func (hint Hint) GenerateIntroJSCode(languageCode string) (string, error) {
+	introJSHintElements, err := getIntroJSHintElementsFromHint(&hint, languageCode)
+
+	if err != nil {
+		return "", err
+	}
+	introJSHint := generateInternalIntroJSHintRepresentation(&hint, introJSHintElements)
+
+	// Generate the JavaScript code using a template
+	tmpl, err := loadIntroJSGenerationTemplate()
+
+	if err != nil {
+		return "", err
+	}
+
+	jsCode, err := executeIntroJSTemplate(tmpl, introJSHint)
+
+	if err != nil {
+		return "", err
+	}
+
+	return jsCode.String(), nil
+}
 
 func FromFile(filePath string) (Hint, error) {
 	return load.FromFile[Hint](filePath)
@@ -23,21 +54,24 @@ func FromJson(content []byte) (Hint, error) {
 	return load.FromJson[Hint](content)
 }
 
-func (h Hint) CheckRequiredFields() error {
+func (hint Hint) CheckRequiredFields() error {
 	var missingFields []string
-	if h.HintId.PageLocation == "" {
+	if hint.HintId.PageLocation == "" {
 		missingFields = append(missingFields, "id.pageLocation")
 	}
-	if h.HintId.StartElementClick == "" {
+	if hint.HintId.StartElementClick == "" {
 		missingFields = append(missingFields, "id.startElementClick")
 	}
-	if h.Type == "" {
+	if hint.Type == "" {
 		missingFields = append(missingFields, "itemType")
 	}
-	if len(h.Description) == 0 {
-		missingFields = append(missingFields, "description (at least one language)")
+	if hint.Name == "" {
+		missingFields = append(missingFields, "name for the hints is missing")
 	}
-	checkHintElements(h.Hints, &missingFields)
+	if hint.Description == "" {
+		missingFields = append(missingFields, "description for the hints is missing")
+	}
+	checkHintElements(hint.Hints, &missingFields)
 	if len(missingFields) > 0 {
 		return fmt.Errorf("missing information in fields '%v'", missingFields)
 	}
@@ -61,6 +95,6 @@ func checkHintElements(hints []HintElement, missingFields *[]string) {
 	}
 }
 
-func (h Hint) ErrParsing(err error) error {
+func (hint Hint) ErrParsing(err error) error {
 	return fmt.Errorf("error parsing hint: %w", err)
 }

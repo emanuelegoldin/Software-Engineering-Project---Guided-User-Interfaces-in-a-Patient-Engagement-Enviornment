@@ -4,13 +4,12 @@
       "page-location": "location",
       "start-element-click": "start-element"
     },
-    "hints-description": {
-      "it": "Descrizione aiuti"
-    },
+    "name": "Hints name",
+    "description": "Hints description",
     "type": "hints",
     "hints": [
       {
-        "element-selector": "selectro",
+        "elementSelector": "#selector",
         "title": {
           "it": "Primo aiuto"
         },

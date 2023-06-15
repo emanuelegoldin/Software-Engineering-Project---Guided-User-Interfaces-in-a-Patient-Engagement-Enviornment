@@ -7,15 +7,22 @@ import (
 )
 
 // Workflow is a struct that contains the information from a user generated custom workflow.
-type Workflow struct {
-	MongoID     string            `json:"_id" bson:"_id,omitempty"`
-	WorkflowId  WorkflowId        `json:"id" bson:"id,omitempty"`
-	Type        string            `json:"type" bson:"itemType,omitempty"`
-	Name        map[string]string `json:"name" bson:"name,omitempty"`
-	Description map[string]string `json:"description" bson:"description,omitempty"`
-	Steps       []Step            `json:"steps" bson:"steps,omitempty"`
-	Labels      structs.Labels    `json:"labels" bson:"labels,omitempty"`
-}
+type (
+	Workflow struct {
+		WorkflowId  structs.Id     `json:"id"`
+		Type        string         `json:"type"`
+		Name        string         `json:"name"`
+		Description string         `json:"description"`
+		Steps       []Step         `json:"steps"`
+		Labels      structs.Labels `json:"labels"`
+	}
+
+	WorkflowInfo struct {
+		Id          structs.Id `json:"id"`
+		Name        string     `json:"name"`
+		Description string     `json:"description"`
+	}
+)
 
 func (workflow Workflow) GenerateIntroJSCode(languageCode string) (string, error) {
 	introJSSteps, err := getIntroJSStepsFromWorkflow(&workflow, languageCode)
@@ -70,11 +77,11 @@ func checkRequiredFieldsInJsonRoot(workflow Workflow) error {
 		return fmt.Errorf("malformed workflow: workflow is missing information in field 'id'")
 	}
 
-	if workflow.Name == nil || len(workflow.Name) == 0 {
+	if workflow.Name == "" {
 		return fmt.Errorf("malformed workflow: workflow is missing information in field 'name'")
 	}
 
-	if workflow.Description == nil || len(workflow.Description) == 0 {
+	if workflow.Description == "" {
 		return fmt.Errorf("malformed workflow: workflow is missing information in field 'description'")
 	}
 

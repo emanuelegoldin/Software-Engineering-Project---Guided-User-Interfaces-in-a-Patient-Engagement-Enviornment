@@ -1,7 +1,9 @@
 {
-    "_id": "some-id",
+  "id": {
+    "page-location": "group/patient-portal/providers",
+    "start-element-click": "on-load"
+  },
     "type": "hints",
-    "hints-description": "Hints for the health record",
-    "hints": []
+    "description": "Hints for the health record"
   }
   
