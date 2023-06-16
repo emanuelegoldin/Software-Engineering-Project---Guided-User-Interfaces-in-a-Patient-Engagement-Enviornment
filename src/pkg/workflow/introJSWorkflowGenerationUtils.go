@@ -38,7 +38,7 @@ const (
 				],
 				nextLabel: "→",
 				prevLabel: "←",
-				doneLabel: "×"
+				doneLabel: "✓"
 			});
 			if (typeof startIntro === typeof Function) {
 				startIntro(intro);
