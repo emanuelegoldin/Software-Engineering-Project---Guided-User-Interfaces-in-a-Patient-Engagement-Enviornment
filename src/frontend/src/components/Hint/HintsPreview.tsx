@@ -18,7 +18,7 @@ const HintsPreview: React.FC<IntroJSPreviewProps> = ({ elements, language, enabl
   
     return (
       <>
-        <IntroJSHints enabled={enable} hints={introHints}/>
+        <IntroJSHints enabled={enable} hints={introHints} options={{hintButtonLabel : "✓"}}/>
       </>
     );
   };
