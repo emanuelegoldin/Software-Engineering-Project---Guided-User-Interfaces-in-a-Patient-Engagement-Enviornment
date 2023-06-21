@@ -16,9 +16,8 @@ import (
 
 const (
 	workflowTemplate = `
-	<script>
 	  document.addEventListener('DOMContentLoaded', function() {
-      var startElement = document.getElementById({{.StartElement}});
+      var startElement = document.getElementById("{{.StartElement}}");
       startElement.addEventListener('click', function() {
         showIntro();
       });
@@ -48,7 +47,6 @@ const (
 			}
 		  }
 		});
-	</script>
 	`
 )
 

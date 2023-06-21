@@ -16,9 +16,8 @@ import (
 
 const (
 	hintTemplate = `
-	<script>
 	  document.addEventListener('DOMContentLoaded', function() {
-      var startElement = document.getElementById({{.StartElement}});
+      var startElement = document.getElementById("{{.StartElement}}");
       startElement.addEventListener('click', function() {
         showIntro();
       });
@@ -38,7 +37,6 @@ const (
 			intro.addHints();
 		  }
 		});
-	</script>
 	`
 )
 

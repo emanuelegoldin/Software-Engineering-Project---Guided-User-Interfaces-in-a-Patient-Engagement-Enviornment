@@ -51,8 +51,8 @@ func TestIfJavaScriptGeneratedCodeIsScript(t *testing.T) {
 	}
 	introJSCode := strings.TrimSpace(introJsCode)
 
-	if !strings.HasPrefix(introJSCode, "<script>") && !strings.HasSuffix(introJSCode, "</script>") {
-		t.Errorf("Generated code is not a script: %s", introJSCode)
+	if strings.HasPrefix(introJSCode, "<script>") && strings.HasSuffix(introJSCode, "</script>") {
+		t.Errorf("Generated code should not have script tags: %s", introJSCode)
 	}
 }
 
