@@ -35,7 +35,7 @@ const WorkflowViewer: React.FC<IntroJSPreviewProps> = ({elements, language, enab
                     {
                         nextLabel: "→",
                         prevLabel: "←",
-                        doneLabel: "×"
+                        doneLabel: "✓"
                     }
                 }
             />

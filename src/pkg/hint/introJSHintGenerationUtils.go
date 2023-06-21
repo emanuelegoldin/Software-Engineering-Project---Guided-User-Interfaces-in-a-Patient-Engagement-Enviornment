@@ -34,6 +34,7 @@ const (
 				},{{end}}
 			]
 		});
+			intro.setOption("hintButtonLabel", "✓");
 			intro.addHints();
 		  }
 		});
