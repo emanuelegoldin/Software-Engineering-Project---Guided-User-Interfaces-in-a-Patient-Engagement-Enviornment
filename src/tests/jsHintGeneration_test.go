@@ -41,21 +41,6 @@ func TestJavaScriptGenerationForHint(t *testing.T) {
 	}
 }
 
-func TestIfJavaScriptGeneratedCodeIsScript(t *testing.T) {
-	wd, _ := os.Getwd()
-	hint, _ := Hint.FromFile(path.Join(wd, "hints/physician-laboratory-hints.json"))
-
-	introJsCode, err := hint.GenerateIntroJSCode("en")
-	if err != nil {
-		t.Errorf("An unexpected error occurred: %s", err.Error())
-	}
-	introJSCode := strings.TrimSpace(introJsCode)
-
-	if !strings.HasPrefix(introJSCode, "<script>") && !strings.HasSuffix(introJSCode, "</script>") {
-		t.Errorf("Generated code is not a script: %s", introJSCode)
-	}
-}
-
 func TestJavaScriptGeneratedCodeForEmptyHintList(t *testing.T) {
 	wd, _ := os.Getwd()
 	hint, _ := Hint.FromFile(path.Join(wd, "hints/empty-hint.json"))

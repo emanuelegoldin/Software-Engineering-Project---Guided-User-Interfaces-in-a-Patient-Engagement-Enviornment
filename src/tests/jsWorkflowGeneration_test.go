@@ -58,27 +58,6 @@ func TestJavaScriptGeneration(t *testing.T) {
 	}
 }
 
-func TestIfJavaScriptGeneratedWorkflowIsReturningWithScriptTags(t *testing.T) {
-	wd, _ := os.Getwd()
-	workflow, err := Workflow.FromFile(path.Join(wd, "workflows/physician-overview-search-criteria.json"))
-
-	if err != nil {
-		t.Errorf("Error while parsing json: %s", err)
-	}
-
-	introJSCode, err := workflow.GenerateIntroJSCode("en")
-
-	if err != nil {
-		t.Errorf("Error while generating code: %s", err)
-	}
-
-	introJSCode = strings.TrimSpace(introJSCode)
-
-	if !strings.HasPrefix(introJSCode, "<script>") && !strings.HasSuffix(introJSCode, "</script>") {
-		t.Errorf("Generated code is not a script: %s", introJSCode)
-	}
-}
-
 func TestJavaScriptGeneratedCodeForEmptyWorkflowList(t *testing.T) {
 	wd, _ := os.Getwd()
 	workflow, err := Workflow.FromFile(path.Join(wd, "workflows/empty-steps.json"))

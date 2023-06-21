@@ -1,6 +1,9 @@
 package workflow
 
-import "src/pkg/structs"
+import (
+	"html/template"
+	"src/pkg/structs"
+)
 
 // IntroJSWorkflow is a struct that represents the IntroJS javascript code that will be generated.
 type IntroJSWorkflow struct {
@@ -11,5 +14,5 @@ type IntroJSWorkflow struct {
 	NextLabel    string        `json:"nextLabel"`
 	PrevLabel    string        `json:"prevLabel"`
 	DoneLabel    string        `json:"doneLabel"`
-	StartElement string        `json:"start-element"`
+	StartElement template.HTML `json:"start-element"`
 }

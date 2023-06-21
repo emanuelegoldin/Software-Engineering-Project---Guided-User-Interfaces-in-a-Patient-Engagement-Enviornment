@@ -1,8 +1,10 @@
 package hint
 
+import "html/template"
+
 type IntroJSHintElement struct {
-	Hint     string       `json:"hint"`
-	Title    string       `json:"title"`
-	Element  string       `json:"element"`
-	Position HintPosition `json:"hintPosition"`
+	Hint     template.HTML `json:"hint"`
+	Title    string        `json:"title"`
+	Element  template.HTML `json:"element"`
+	Position HintPosition  `json:"hintPosition"`
 }

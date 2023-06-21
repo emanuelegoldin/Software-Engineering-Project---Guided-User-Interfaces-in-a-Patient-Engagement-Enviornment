@@ -16,7 +16,6 @@ import (
 
 const (
 	hintTemplate = `
-	<script>
 	  document.addEventListener('DOMContentLoaded', function() {
       var startElement = document.getElementById({{.StartElement}});
       startElement.addEventListener('click', function() {
@@ -38,7 +37,6 @@ const (
 			intro.addHints();
 		  }
 		});
-	</script>
 	`
 )
 
@@ -79,9 +77,9 @@ func getIntroJSHintElementsFromHint(hint *Hint, languageCode string) ([]IntroJSH
 	}
 	for _, hintElement := range hint.Hints {
 		introJSHintElement := IntroJSHintElement{
-			Element:  hintElement.ElementSelector,
+			Element:  template.HTML(hintElement.ElementSelector),
 			Position: hintElement.Position,
-			Hint:     hintElement.Description[languageCode],
+			Hint:     template.HTML(hintElement.Description[languageCode]),
 			Title:    hintElement.Title[languageCode],
 		}
 		introJSHintElements = append(introJSHintElements, introJSHintElement)

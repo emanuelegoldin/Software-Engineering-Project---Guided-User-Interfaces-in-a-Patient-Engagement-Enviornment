@@ -16,7 +16,6 @@ import (
 
 const (
 	workflowTemplate = `
-	<script>
 	  document.addEventListener('DOMContentLoaded', function() {
       var startElement = document.getElementById({{.StartElement}});
       startElement.addEventListener('click', function() {
@@ -48,7 +47,6 @@ const (
 			}
 		  }
 		});
-	</script>
 	`
 )
 
@@ -77,7 +75,7 @@ func generateInternalIntroJSWorkflowRepresentation(workflow *Workflow, introJSSt
 		Name:         workflow.Name,
 		Description:  workflow.Description,
 		WorkflowId:   workflow.WorkflowId,
-		StartElement: workflow.WorkflowId.StartElementClick,
+		StartElement: template.HTML(workflow.WorkflowId.StartElementClick),
 	}
 	return introJsWorkflow
 }
@@ -97,8 +95,8 @@ func getIntroJSStepsFromWorkflow(workflow *Workflow, languageCode string) ([]Int
 	for _, step := range workflow.Steps {
 		introJSStep := IntroJSStep{
 			Title:    step.Title[languageCode],
-			Intro:    step.Description[languageCode],
-			Element:  step.ElementSelector,
+			Intro:    template.HTML(step.Description[languageCode]),
+			Element:  template.HTML(step.ElementSelector),
 			Position: step.Position,
 			Step:     step.Step,
 		}
