@@ -40,7 +40,12 @@ const (
 				prevLabel: "←",
 				doneLabel: "×"
 			});
-			intro.start();
+			if (typeof startIntro === typeof Function) {
+				startIntro(intro);
+			} else {
+				console.warn("startIntro function not found. Accessing input elements will be limited! Please include 'introjsExtensions.js' before this snippet!");
+				intro.start();
+			}
 		  }
 		});
 	</script>
