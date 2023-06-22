@@ -38,6 +38,6 @@ describe('HintValidator', () => {
     const invalidHintsHint = require('./hint-with-invalid-hints.json');
     test('hint with invalid hints should return false', async () => {
         expect(isFormValid(invalidHintsHint).isValid).toBe(false);
-        expect(isFormValid(invalidHintsHint).errorMsg).toContain("All the hint elements steps must have a valid titles!<br>All the hint elements must have a valid description!<br>All the hint elements must have a element selector!<br>");
+        expect(isFormValid(invalidHintsHint).errorMsg).toContain("All the hint elements must have a valid title!<br>All the hint elements must have a valid description!<br>All the hint elements must have an element selector!<br>");
     });
 });
