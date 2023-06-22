@@ -34,13 +34,13 @@ export function isFormValid(hint: Hint): FormValidation {
         errorMsg += "Please add at least one hint! <br>"
     }
     if (hasInvalidTitle(hint?.hints)) {
-        errorMsg += "All the hint elements steps must have a valid titles!<br>"
+        errorMsg += "All the hint elements must have a valid title!<br>"
     }
     if (hasInvalidDescription(hint?.hints)) {
         errorMsg += "All the hint elements must have a valid description!<br>"
     }
     if (hasInvalidElementSelector(hint.hints)) {
-        errorMsg += "All the hint elements must have a element selector!<br>"
+        errorMsg += "All the hint elements must have an element selector!<br>"
     }
 
     if (errorMsg !== '') {

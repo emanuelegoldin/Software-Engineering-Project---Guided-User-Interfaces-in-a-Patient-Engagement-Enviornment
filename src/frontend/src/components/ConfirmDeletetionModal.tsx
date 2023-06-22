@@ -27,7 +27,6 @@ async function onDelete(documentId: any, endpoint: string) {
     await axios.post(endpoint, {url: documentId['page-location'], startElement: documentId['start-element-click']})
         .then((response) => {
            if(response.status == 200){
-               window.location.reload();
                Notiflix.Notify.success("Item has been deleted successfully!")
            } else if (response.status !== 200) {
                Notiflix.Notify.warning(response.data)

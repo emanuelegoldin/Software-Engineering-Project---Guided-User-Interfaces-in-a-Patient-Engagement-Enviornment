@@ -24,13 +24,13 @@ export function isFormValid(workflow: Workflow) {
         errorMsg += "The workflow must have at least one step! <br>"
     }
     if(hasInvalidTitle(workflow?.steps)){
-        errorMsg += "All the workflow steps must have a valid titles!<br>"
+        errorMsg += "All the workflow steps must have a valid title!<br>"
     }
     if (hasInvalidDescription(workflow?.steps)) {
         errorMsg += "All the workflow steps must have a valid description!<br>"
     }
     if (hasInvalidElementSelector(workflow?.steps)){
-        errorMsg += "All the workflow steps must have a element selector!<br>"
+        errorMsg += "All the workflow steps must have an element selector!<br>"
     }
 
     if (errorMsg !== '') {
