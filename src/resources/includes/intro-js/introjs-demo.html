@@ -19,7 +19,7 @@
 
 <div class="container mt-3">
 
-    <h1>Press ? on the keyboard for Tour, Press ! for Hints?</h1>
+    <h1 id="clickme" class="btn btn-success">Click to open workflow</h1>
 
     <form>
         <div class="form-group mb-3">
@@ -42,31 +42,7 @@
             <label for="city">City</label>
             <input type="text" class="form-control" name="city" id="city" placeholder="City">
         </div>
-        <div class="form-group mb-3">
-            <label for="state">State</label>
-            <input type="text" class="form-control" name="state" id="state" placeholder="State">
-        </div>
-        <div class="form-group mb-3">
-            <label for="zip">Zip</label>
-            <input type="text" class="form-control" name="zip" id="zip" placeholder="Zip">
-        </div>
-        <div class="form-group mb-3">
-            <label for="country">Country</label>
-            <input type="text" class="form-control" name="country" id="country" placeholder="Country">
-        </div>
-        <div class="form-group mb-3">
-            <label for="company">Company</label>
-            <input type="text" class="form-control" name="company" id="company" placeholder="Company">
-        </div>
-        <div class="form-group mb-3">
-            <label for="website">Website</label>
-            <input type="text" class="form-control" name="website" id="website" placeholder="Website">
-        </div>
-        <div class="form-group mb-3">
-            <label for="message">Message</label>
-            <textarea class="form-control" name="message" id="message" placeholder="Message"></textarea>
-        </div>
-        <input type="submit" class="btn btn-primary" value="Submit">
+        <input type="submit" id="submitButton" class="btn btn-primary" value="Submit">
     </form>
 </div>
 
@@ -105,32 +81,7 @@
                         intro: 'Get it, use it.'
                     },
                     {
-                        element: '#state',
-                        intro: 'Can be position left, right, bottom, top.'
-                    },
-                    {
-                        element: '#zip',
-                        intro: 'Or auto.'
-                    },
-                    {
-                        element: '#country',
-                        intro: 'Another step.',
-                        hintPosition: 'middle-right'
-                    },
-                    {
-                        element: '#company',
-                        intro: 'Get it, use it.'
-                    },
-                    {
-                        element: '#website',
-                        intro: 'Can be position left, right, bottom, top.'
-                    },
-                    {
-                        element: '#message',
-                        intro: 'Or auto.'
-                    },
-                    {
-                        element: 'input[type="submit"]',
+                        element: '#submitButton',
                         intro: 'More features, more fun.',
                         hintPosition: 'top-middle'
                     }
@@ -179,12 +130,6 @@
 
         }
     };
-
-//     on window size change
-    window.addEventListener('resize', function () {
-        console.log('resize');
-        intro.refresh();
-    });
 
 
 </script>
