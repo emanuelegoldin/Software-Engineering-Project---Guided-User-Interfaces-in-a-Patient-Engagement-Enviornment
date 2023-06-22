@@ -16,9 +16,8 @@ import (
 
 const (
 	workflowTemplate = `
-	<script>
 	  document.addEventListener('DOMContentLoaded', function() {
-      var startElement = document.getElementById({{.StartElement}});
+      var startElement = document.getElementById("{{.StartElement}}");
       startElement.addEventListener('click', function() {
         showIntro();
       });
@@ -30,7 +29,7 @@ const (
 					{
 						"title": "{{.Title}}",
 						"intro": "{{.Intro}}",
-						"element": "{{.Element}}",
+						"element": "{{jsEscape .Element}}",
 						"position": "{{.Position}}",
 						"step": "{{.Step}}",
 						"tooltipClass": "{{.TooltipClass}}"
@@ -48,7 +47,6 @@ const (
 			}
 		  }
 		});
-	</script>
 	`
 )
 
@@ -61,7 +59,11 @@ func executeIntroJSTemplate(tmpl *template.Template, introJsWorkflow IntroJSWork
 
 func loadIntroJSGenerationTemplate() (*template.Template, error) {
 
-	tmpl, err := template.New("introJSWorkflow").Parse(workflowTemplate)
+	tmpl, err := template.New("introJSWorkflow").Funcs(template.FuncMap{
+		"jsEscape": func(s string) string {
+			return template.JSEscapeString(s)
+		},
+	}).Parse(workflowTemplate)
 	if err != nil {
 		panic(err)
 	}

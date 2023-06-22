@@ -11,14 +11,13 @@ A possible workaround would be to set a timer (contra productive if the user is 
 import (
 	"bytes"
 	"errors"
-	"html/template"
+	"text/template"
 )
 
 const (
 	hintTemplate = `
-	<script>
 	  document.addEventListener('DOMContentLoaded', function() {
-      var startElement = document.getElementById({{.StartElement}});
+      var startElement = document.getElementById("{{.StartElement}}");
       startElement.addEventListener('click', function() {
         showIntro();
       });
@@ -29,7 +28,7 @@ const (
 			hints: [{{range .HintElements}}
 				{
 					"hint": "<h1 class='introjs-tooltip-title'>{{.Title}}</h1>{{.Hint}}",
-					"element": "{{.Element}}",
+					"element": "{{jsEscape  .Element}}",
 					"hintPosition": "{{.Position}}"
 				},{{end}}
 			]
@@ -38,7 +37,6 @@ const (
 			intro.addHints();
 		  }
 		});
-	</script>
 	`
 )
 
@@ -51,7 +49,11 @@ func executeIntroJSTemplate(tmpl *template.Template, introJsHint IntroJSHint) (b
 
 func loadIntroJSGenerationTemplate() (*template.Template, error) {
 
-	tmpl, err := template.New("introJSHint").Parse(hintTemplate)
+	tmpl, err := template.New("introJSHint").Funcs(template.FuncMap{
+		"jsEscape": func(s string) string {
+			return template.JSEscapeString(s)
+		},
+	}).Parse(hintTemplate)
 	if err != nil {
 		panic(err)
 	}

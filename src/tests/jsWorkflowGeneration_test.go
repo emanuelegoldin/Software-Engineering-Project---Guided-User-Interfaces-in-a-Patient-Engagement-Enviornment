@@ -58,7 +58,7 @@ func TestJavaScriptGeneration(t *testing.T) {
 	}
 }
 
-func TestIfJavaScriptGeneratedWorkflowIsReturningWithScriptTags(t *testing.T) {
+func TestIfJavaScriptGeneratedWorkflowDoesNotHaveScriptTags(t *testing.T) {
 	wd, _ := os.Getwd()
 	workflow, err := Workflow.FromFile(path.Join(wd, "workflows/physician-overview-search-criteria.json"))
 
@@ -74,8 +74,8 @@ func TestIfJavaScriptGeneratedWorkflowIsReturningWithScriptTags(t *testing.T) {
 
 	introJSCode = strings.TrimSpace(introJSCode)
 
-	if !strings.HasPrefix(introJSCode, "<script>") && !strings.HasSuffix(introJSCode, "</script>") {
-		t.Errorf("Generated code is not a script: %s", introJSCode)
+	if strings.HasPrefix(introJSCode, "<script>") && strings.HasSuffix(introJSCode, "</script>") {
+		t.Errorf("Generated code should not have script tags: %s", introJSCode)
 	}
 }
 
